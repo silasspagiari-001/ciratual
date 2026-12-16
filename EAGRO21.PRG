@@ -5,6 +5,56 @@
 =>       @ <row> , <col>  GET <var> [<clauses>] SEND reader := {|oGet| Getf2(oGet,<func>,<Variavel>) } [<moreClauses>]
 
 
+FUNCTION TestarIBSCBSComValor()
+
+   LOCAL aResultado
+
+   // Base R$ 100,00; reducao simulada de 50% para IBS e CBS.
+   aResultado := IBSCalculaValorTeste( ;
+      14737, STOD("20261216"), 100.00, 50, 50 )
+
+   IF !aResultado[1]
+      msgbox1("Erro IBS/CBS: " + aResultado[2])
+      RETURN .F.
+   ENDIF
+
+   msgbox1({ ;
+      "Teste IBS/CBS com valor", ;
+      "CST: " + aResultado[3], ;
+      "Classificacao: " + aResultado[4], ;
+      "Valor IBS UF: " + ALLTRIM(STR(aResultado[16], 12, 2)), ;
+      "Valor IBS Municipio: " + ALLTRIM(STR(aResultado[17], 12, 2)), ;
+      "Valor CBS: " + ALLTRIM(STR(aResultado[18], 12, 2)) ;
+   })
+
+RETURN .T.
+
+FUNCTION TestarIBSCBS()
+
+   LOCAL aResultado
+
+   // Produto 14737: cadeira de rodas
+   // Data dentro da vigencia cadastrada
+   // Base de teste: R$ 100,00
+   aResultado := IBSCalculaTeste(14737, STOD("20261216"), 100.00)
+
+   IF !aResultado[1]
+      msgbox1("Erro IBS/CBS: " + aResultado[2])
+      RETURN .F.
+   ENDIF
+
+   msgbox1({ ;
+      "Teste IBS/CBS", ;
+      "CST: " + aResultado[3], ;
+      "Classificacao: " + aResultado[4], ;
+      "Valor IBS UF: " + ALLTRIM(STR(aResultado[16], 12, 2)), ;
+      "Valor IBS Municipio: " + ALLTRIM(STR(aResultado[17], 12, 2)), ;
+      "Valor CBS: " + ALLTRIM(STR(aResultado[18], 12, 2)) ;
+   })
+
+RETURN .T.
+
+
 ***************
 function MANNFS
 ***************
@@ -2033,6 +2083,30 @@ endif
   if !lNFSSER
     if !F_TIPO == "INCLUSAO"
       if !lIncluindoManual
+
+
+      // TESTE TEMPORARIO - SOMENTE EM HOMOLOGACAO
+      aTesteItensIBS := IBSPreparaItensTeste(M_NFSDTE)
+
+      IF !aTesteItensIBS[1]
+         msgbox1("Teste IBS/CBS: " + aTesteItensIBS[2])
+      ELSE
+         msgbox1({ ;
+            "Teste IBS/CBS - totais dos itens", ;
+            "Quantidade de itens: " + ;
+               ALLTRIM(STR(LEN(aTesteItensIBS[3]), 6, 0)), ;
+            "Base de teste: " + ;
+               ALLTRIM(STR(aTesteItensIBS[4], 12, 2)), ;
+            "IBS UF: " + ;
+               ALLTRIM(STR(aTesteItensIBS[5], 12, 2)), ;
+            "IBS Municipio: " + ;
+               ALLTRIM(STR(aTesteItensIBS[6], 12, 2)), ;
+            "CBS: " + ;
+               ALLTRIM(STR(aTesteItensIBS[7], 12, 2)) ;
+         })
+      ENDIF
+
+
         geraxml()
         M_NOAR = ""  // se retornar 100 grava normal
         if !novo_xml()
