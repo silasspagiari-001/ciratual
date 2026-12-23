@@ -2084,30 +2084,18 @@ endif
     if !F_TIPO == "INCLUSAO"
       if !lIncluindoManual
 
+        // Prepara o IBS/CBS dos itens antes de gerar o XML.
+        // Somente para homologacao nesta versao.
+        aTesteItensIBS := IBSPreparaItensTeste(M_NFSDTE)
 
-      // TESTE TEMPORARIO - SOMENTE EM HOMOLOGACAO
-      aTesteItensIBS := IBSPreparaItensTeste(M_NFSDTE)
+        IF !aTesteItensIBS[1]
+           msgbox1("Erro IBS/CBS: " + aTesteItensIBS[2])
+           RETURN ""
+        ENDIF
 
-      IF !aTesteItensIBS[1]
-         msgbox1("Teste IBS/CBS: " + aTesteItensIBS[2])
-      ELSE
-         msgbox1({ ;
-            "Teste IBS/CBS - totais dos itens", ;
-            "Quantidade de itens: " + ;
-               ALLTRIM(STR(LEN(aTesteItensIBS[3]), 6, 0)), ;
-            "Base de teste: " + ;
-               ALLTRIM(STR(aTesteItensIBS[4], 12, 2)), ;
-            "IBS UF: " + ;
-               ALLTRIM(STR(aTesteItensIBS[5], 12, 2)), ;
-            "IBS Municipio: " + ;
-               ALLTRIM(STR(aTesteItensIBS[6], 12, 2)), ;
-            "CBS: " + ;
-               ALLTRIM(STR(aTesteItensIBS[7], 12, 2)) ;
-         })
-      ENDIF
-
-
-        geraxml()
+        IF !geraxml()
+           RETURN ""
+        ENDIF
         M_NOAR = ""  // se retornar 100 grava normal
         if !novo_xml()
           if !lTemerro  // se tiver erro gravamos na empres 66 para pegar depois

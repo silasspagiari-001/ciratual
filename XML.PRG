@@ -990,6 +990,65 @@ return ""
 function GERAXML
 ****************
 
+// ALTERACAO PROVISORIA: EXCLUSIVAMENTE PARA HOMOLOGACAO.
+// IBSPreparaItensTeste deve ter sido executada imediatamente antes da chamada.
+LOCAL nIbsChk := 0, nIbsMunTotal := 0, aIbsItem
+IF !("TESTE" $ M_LOGNOM)
+  msgbox1("IBS/CBS de teste: emissao em producao bloqueada neste XML.PRG.")
+  RETURN .F.
+ENDIF
+IF !EMPTY(ANFSAA->FINNFE)
+  msgbox1("IBS/CBS de teste: somente nota normal; finalidade nao suportada.")
+  RETURN .F.
+ENDIF
+IF TYPE("aTesteItensIBS") != "A"
+  msgbox1("IBS/CBS: calculo dos itens nao preparado.")
+  RETURN .F.
+ENDIF
+IF LEN(aTesteItensIBS) < 7
+  msgbox1("IBS/CBS: resultado incompleto.")
+  RETURN .F.
+ENDIF
+IF !aTesteItensIBS[1]
+  msgbox1("IBS/CBS: " + aTesteItensIBS[2])
+  RETURN .F.
+ENDIF
+select ANFSAB
+go top
+DO WHILE !EOF()
+  nIbsChk ++
+  IF nIbsChk > LEN(aTesteItensIBS[3])
+    msgbox1("IBS/CBS: quantidade de itens divergente.")
+    RETURN .F.
+  ENDIF
+  IF aTesteItensIBS[3][nIbsChk][1] != RECNO() .OR. ;
+     aTesteItensIBS[3][nIbsChk][2] != NFSMAT
+    msgbox1("IBS/CBS: ordem ou produto divergente; refaca o calculo.")
+    RETURN .F.
+  ENDIF
+  aIbsItem := aTesteItensIBS[3][nIbsChk][3]
+  IF LEN(aIbsItem) < 18
+    msgbox1("IBS/CBS: calculo de item incompleto.")
+    RETURN .F.
+  ENDIF
+  IF !aIbsItem[1] .OR. ROUND(aIbsItem[7],2) != ROUND(NFSLIQ,2)
+    msgbox1("IBS/CBS: base ou calculo divergente; refaca o calculo.")
+    RETURN .F.
+  ENDIF
+  IF aIbsItem[6] != 1 .OR. aIbsItem[8] != 0.1 .OR. ;
+     aIbsItem[9] != 0 .OR. aIbsItem[10] != 0.9
+    msgbox1("IBS/CBS: aliquota nao corresponde a configuracao isolada de teste.")
+    RETURN .F.
+  ENDIF
+  skip
+ENDDO
+IF nIbsChk == 0 .OR. nIbsChk != LEN(aTesteItensIBS[3])
+  msgbox1("IBS/CBS: nota sem itens ou quantidade divergente.")
+  RETURN .F.
+ENDIF
+select ANFSAB
+go top
+
 M_ARQX = "C:\CIRUR\NFE\XML.INI"
 
 set print on
@@ -1316,7 +1375,7 @@ if ANFSAA->FINNFE == "2" // complementar
       endif
     endif
   endif
-  
+
   ? "Modalidade=3"
   ? "PercentualReducao=0"
   ? "ModalidadeST=0"
@@ -1601,7 +1660,7 @@ else
   else
     ? "CSOSN=0"
   endif
-  
+
     ? "Modalidade=3"
     ? "PercentualReducao=0"
     ? "ModalidadeST=0"
@@ -1693,50 +1752,46 @@ else
       ? "Valor=" + alltrim(strtran(str(nValcof,12,2),".",","))
     endif
 
-    nValCBS  = round(((NFSLIQ/100) * 0.1),2)
-    nValgCBS = round(((NFSLIQ/100) * 0.9),2)
-
-
-    tValCBS  += nValCBS
+    // Resultado preparado antes de gerar o XML. Somente homologacao.
+    aIbsItem := aTesteItensIBS[3][nSeq][3]
+    nValCBS  = aIbsItem[16]  // IBS UF
+    nValgCBS = aIbsItem[18]  // CBS
+    tValCBS += nValCBS
+    nIbsMunTotal += aIbsItem[17]
     tValgCBS += nValgCBS
-    nValBICCBS += NFSLIQ
-
+    nValBICCBS += aIbsItem[7]
 
     ? "[IBSCBS" + strzero(nSeq,3) + "]"
-    ? "CST=000"
-    ? "cClassTrib=000001"
+    ? "CST=" + aIbsItem[3]
+    ? "cClassTrib=" + aIbsItem[4]
     ? "indDoacao="
-
     ? "[gIBSCBS" + strzero(nSeq,3) + "]"
-    ? "vBC=" + alltrim(strtran(str(NFSLIQ,12,2),".",","))
-    ? "vIBS=" + alltrim(strtran(str(nValCBS,12,2),".",","))
-
+    ? "vBC=" + alltrim(strtran(str(aIbsItem[7],18,2),".",","))
+    ? "vIBS=" + alltrim(strtran(str(aIbsItem[16]+aIbsItem[17],18,2),".",","))
     ? "[gIBSUF" + strzero(nSeq,3) + "]"
-    ? "pIBSUF=0,1"
-    ? "vIBSUF=" + alltrim(strtran(str(nValCBS,12,2),".",","))
+    ? "pIBSUF=" + alltrim(strtran(str(aIbsItem[8],12,4),".",","))
+    ? "vIBSUF=" + alltrim(strtran(str(aIbsItem[16],18,2),".",","))
     ? "pDif=0"
     ? "vDif=0"
     ? "vDevTrib=0"
-    ? "pRedAliq=0"
-    ? "pAliqEfet=0"
-
+    ? "pRedAliq=" + alltrim(strtran(str(aIbsItem[11],12,4),".",","))
+    ? "pAliqEfet=" + alltrim(strtran(str(aIbsItem[13],12,4),".",","))
     ? "[gIBSMun" + strzero(nSeq,3) + "]"
-    ? "pIBSMun=0"
-    ? "vIBSMun=0"
+    ? "pIBSMun=" + alltrim(strtran(str(aIbsItem[9],12,4),".",","))
+    ? "vIBSMun=" + alltrim(strtran(str(aIbsItem[17],18,2),".",","))
     ? "pDif=0"
     ? "vDif=0"
     ? "vDevTrib=0"
-    ? "pRedAliq=0"
-    ? "pAliqEfet=0"
-
+    ? "pRedAliq=" + alltrim(strtran(str(aIbsItem[11],12,4),".",","))
+    ? "pAliqEfet=" + alltrim(strtran(str(aIbsItem[14],12,4),".",","))
     ? "[gCBS" + strzero(nSeq,3) + "]"
-    ? "pCBS=0,9"
-    ? "vCBS=" + alltrim(strtran(str(nValgCBS,12,2),".",","))
+    ? "pCBS=" + alltrim(strtran(str(aIbsItem[10],12,4),".",","))
+    ? "vCBS=" + alltrim(strtran(str(aIbsItem[18],18,2),".",","))
     ? "pDif=0"
     ? "vDif=0"
     ? "vDevTrib=0"
-    ? "pRedAliq=0"
-    ? "pAliqEfet=0"
+    ? "pRedAliq=" + alltrim(strtran(str(aIbsItem[12],12,4),".",","))
+    ? "pAliqEfet=" + alltrim(strtran(str(aIbsItem[15],12,4),".",","))
 
     skip
     nSeq ++
@@ -1789,7 +1844,7 @@ endif
 ? "[IBSCBSTot]"
 ? "vBCIBSCBS="			+ alltrim(strtran(str(nValBICCBS,12,2),".",","))
 ? "[gIBS]"
-? "vIBS="			+ alltrim(strtran(str(tValCBS,12,2),".",","))
+? "vIBS="			+ alltrim(strtran(str(tValCBS+nIbsMunTotal,12,2),".",","))
 ? "vCredPres=0"
 ? "vCredPresCondSus=0"
 ? "[gIBSUFTot]"
@@ -1799,7 +1854,7 @@ endif
 ? "[gIBSMunTot]"
 ? "vDif=0"
 ? "vDevTrib=0"
-? "vIBSMun=0"
+? "vIBSMun=" + alltrim(strtran(str(nIbsMunTotal,12,2),".",","))
 ? "[gCBSTot]"
 ? "vDif=0"
 ? "vDevTrib=0"
