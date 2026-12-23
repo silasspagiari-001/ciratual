@@ -93,11 +93,11 @@ zPCACSP=" "
 zPCACOU=" "
 zPCARG1=0
 zPCARG2=0
-zPCARG0=0 
+zPCARG0=0
 zPCAIC1=0
 zPCAIC2=0
-zPCAIC0=0 
-zPCAIPI=0 
+zPCAIC0=0
+zPCAIPI=0
 zPCAPRB=0
 zPCAEMB=space(3)
 zPCADOS=0
@@ -152,7 +152,7 @@ M_NFSCOMP = "N" // COMPLEMENTO
       zCLIEND3  = space(15)
       zCLIUF3   = space(2)
       zCLIBAI3  = space(15)
-      zCLICEP3  = 0 
+      zCLICEP3  = 0
       zCLIMUN3  = space(20)
       zCLITEL3  = space(15)
       zCLIFAX3  = space(15)
@@ -163,7 +163,7 @@ M_NFSCOMP = "N" // COMPLEMENTO
       zCLISITE = space(40)
       zCLIEMAIL = space(40)
       zINDICADO = space(20)
-      zREVENDA = " " 
+      zREVENDA = " "
       zNOMEPAI = space(20)
 
 #include "ptmenu.ch"
@@ -292,10 +292,10 @@ do while .t.
   set key 275 to NUMNFS()
   set key 304 to BOLNFS()
 
-  rodape("EMISSAO","NOTA FISCAL",M_FAN,"EAGRO21","Mem: " + str(memory(0), 5),M_EMP) 
+  rodape("EMISSAO","NOTA FISCAL",M_FAN,"EAGRO21","Mem: " + str(memory(0), 5),M_EMP)
 
   tlnfs01()
-  
+
 *    if lPaint
       aLastPaint1 := WvtSetBlocks( aBlocks1 )
  *     lPaint = .f.
@@ -304,7 +304,7 @@ do while .t.
   M_NFSEMP  = ME_EMP
   M_NFSNUM  = AEMP00->EMPNFS + 1
   M_NFSSER  = AEMP00->EMPSER
-         
+
   do while .t.
 
     fecha_arq()
@@ -314,14 +314,14 @@ do while .t.
 
     set color to I
       @ 04, 15 say M_NFSNUM picture "######"
-      @ 04, 22 say M_NFSSER picture "@!" 
+      @ 04, 22 say M_NFSSER picture "@!"
     set color to
 
     if lIncluindoManual
       @ 04, 15 get M_NFSNUM picture "######"
       read
     endif
-    
+
     if BUSCAREGISTRO("ANFS00",1,{str(M_NFSEMP, 2, 0),str(M_NFSNUM, 6, 0),aspas(M_NFSSER)},"SELECT")
       if lIncluindoManual
         msg("NUMERO DE NF JA INCLUIDO")
@@ -377,7 +377,7 @@ do while .t.
   M_NFSVLN = 0
   M_NFSSUB = 0
   M_NFSAGR = " "
-  M_FISINT = " " 
+  M_FISINT = " "
   M_NFSREF = space(44)
   M_NFSCHAV = space(44) // chave nota complementar
 
@@ -386,7 +386,7 @@ do while .t.
   M_APC    = 1
   lSosub = .t.  // so substituicao sim ou nao
   lSoser = .f.
- 
+
   M_NFSDEV = 0
   M_NFSSDE  = AEMP00->EMPSER
   M_NFSTDC = "   "
@@ -402,16 +402,16 @@ do while .t.
   M_DUPDP1 = 0
   M_DUPDP2 = 0
   M_DUPDP3 = 0
-  M_DUPDP4 = 0 
+  M_DUPDP4 = 0
   M_DUPDP5 = 0
   M_DUPDP6 = 0
- 
+
   M_DUPVC1 = ctod("  /  /  ")
   M_DUPVC2 = ctod("  /  /  ")
   M_DUPVC3 = ctod("  /  /  ")
   M_DUPVC4 = ctod("  /  /  ")
   M_DUPVC5 = ctod("  /  /  ")
-  M_DUPVC6 = ctod("  /  /  ") 
+  M_DUPVC6 = ctod("  /  /  ")
 
   M_CPL[1] = "                                        "
   M_CPL[2] = "                                        "
@@ -445,7 +445,7 @@ do while .t.
   M_CLIDCC   = 1
   M_CLIREV   = " "
 
-  ednfs01()     
+  ednfs01()
 
   if lastkey() = 27
     exit
@@ -513,7 +513,7 @@ do while .t.
 
   for R = 1 to 26
     M_MSG[R] = 0
-  next 
+  next
 
   M_LIMITE = 13
   lJachamou = .f.
@@ -555,7 +555,7 @@ do while .t.
   if !lJachamou
     R = 1        // sequencia
     L = 11       // linha inicial
-    do while .t. 
+    do while .t.
 
 
 *                    1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16                     17       18  19    20      21   22  23   24     25
@@ -594,7 +594,7 @@ do while .t.
 
       num_mens()                      && conta mensagens
 
-*      if zPCAIPI  > 0 
+*      if zPCAIPI  > 0
  *       LNPRO = LNPRO + 1
  *     endif
 
@@ -634,7 +634,7 @@ do while .t.
 
   M_LINPOS = 0
   nPosach  = 1
- 
+
   do while .t.
 
 
@@ -664,8 +664,8 @@ do while .t.
       set color to
       M_TECLA = lastkey()
       if M_TECLA = 27
-        loop 
-      endif 
+        loop
+      endif
     endif
 
     if len(M_NFSMAT) = 0
@@ -681,7 +681,7 @@ do while .t.
 
     if M_TECLA = 49
       M_TELAP = savescreen(07, 20, 16, 60)
-      totitenfs() && total  
+      totitenfs() && total
       msg("* * * PRESSIONE QUALQUER TECLA * * *")
       restscreen(07, 20, 16, 60, M_TELAP)
       loop
@@ -693,12 +693,12 @@ do while .t.
     endif
 
     if M_TECLA = 51
-      delitenfs() && deleta item 
+      delitenfs() && deleta item
       loop
     endif
 
     if M_TECLA = 52
-      additenfs() && adiciona itens 
+      additenfs() && adiciona itens
       loop
     endif
 
@@ -727,8 +727,8 @@ do while .t.
 
   if lastkey() = 27
     loop
-  endif 
-  
+  endif
+
   emissao(TIPO)
 
   msg("* * * FIM DE EMISSAO * * *")
@@ -835,7 +835,7 @@ for AXS = 1 to len(M_PEDMAT)
   num_mens()
 
 next
-   
+
 return .t.
 
 ******************
@@ -891,7 +891,7 @@ private R,S
   M_NFSMAT[M_OPC, 1] = R                 && SEQ
   M_NFSMAT[M_OPC,18] = M_NFSNATN
 
-  for S = 1 to len(M_NFSMAT) 
+  for S = 1 to len(M_NFSMAT)
     M_NFSMAT[S,1] = S
   next
 
@@ -917,7 +917,7 @@ private R,S
     setemlote(M_R)
   endif
 
-  for S = 1 to len(M_NFSMAT) 
+  for S = 1 to len(M_NFSMAT)
     M_VETORITE[S] = str(M_NFSMAT[S, 1], 2, 0) + " " + ;
                     str(M_NFSMAT[S, 3], 6, 0) + " " + ;
                     str(M_NFSMAT[S, 4], 8, 0) + " " + ;
@@ -994,7 +994,7 @@ function ADDITENFS && insere item na nota
     ednfs04(L,R)
     M_R = R
 
-    if lastkey() = 27 
+    if lastkey() = 27
       adel(M_NFSMAT,R)
       asize(M_NFSMAT,len(M_NFSMAT) - 1)
       exit
@@ -1037,7 +1037,7 @@ function ADDITENFS && insere item na nota
 
   ains(M_VETORITE, len(M_VETORITE))
 
-  for S = 1 to len(M_NFSMAT) 
+  for S = 1 to len(M_NFSMAT)
     M_VETORITE[S] = str(M_NFSMAT[S, 1], 2, 0) + " " + ;
                     str(M_NFSMAT[S, 3], 6, 0) + " " + ;
                     str(M_NFSMAT[S, 4], 8, 0) + " " + ;
@@ -1124,9 +1124,9 @@ do case
    case M_ALT = 4 ; nfsalt2("RELATORIO")
    case M_ALT = 5 ; nfsalt2("NESTLE")
 
-   
+
    */*/*/
-   
+
 endcase
 
 return ""
@@ -1141,9 +1141,9 @@ private M_TELA ,;
         M_ALT ,;
         M_OPC
 
-private  M_NFSEMP ,;  
+private  M_NFSEMP ,;
          M_NFSCLI ,;
-         M_NFSDTE 
+         M_NFSDTE
 
   aAdd( aBlocks1, {|| aEval( GetList, {|oGet| Wvt_DrawBoxGet( oGet:Row, oGet:Col, Len( Transform( oGet:VarGet(), oGet:Picture ) ) ) } ) } )
   aAdd( aBlocks1, {|| Wvt_DRAWBOXRECESSED( 03, 04, 20, 76) } )
@@ -1230,7 +1230,7 @@ private  M_NFSEMP ,;
   msg("* * * NOTA ALTERADA * * *")
 
   exit
-    
+
 enddo
 
 WvtSetBlocks( aLastPaint1 )
@@ -1294,9 +1294,9 @@ private M_FLAG ,;
          msnfs03()
          msnfs04()
 
-         select ANFS00 
+         select ANFS00
 
-         if !rlock() 
+         if !rlock()
            msg("* * * (ANFS00) REGISTRO SENDO USADO * * *")
            loop
          endif
@@ -1311,7 +1311,7 @@ private M_FLAG ,;
          M_NFSTDC  = NFSTDC
          M_NFSDOC  = NFSDOC
          M_NFSDSE  = NFSDSE
-         M_FISINT  = " " 
+         M_FISINT  = " "
          M_NFSNEB = NFSNEB
          M_NFSESP = NFSESP
          M_NFSMAR = NFSMAR
@@ -1324,7 +1324,7 @@ private M_FLAG ,;
          M_NFSSDE  = AEMP00->EMPSER
          M_NFSSUB = 0
          M_DSCNFS  = NFSVLD
-         M_NFSDSS  = NFSDSS 
+         M_NFSDSS  = NFSDSS
          M_NFSVEN  = NFSVEN
          M_NFSCOM  = NFSCOM
          M_NFSCPG  = NFSCPG
@@ -1391,7 +1391,7 @@ private M_FLAG ,;
 
          M_APC    = 2
 
-         ednfs02()     
+         ednfs02()
 
          if lastkey() = 27
            msg("* * * NOTA NAO ALTERADA * * *")
@@ -1409,7 +1409,7 @@ private M_FLAG ,;
          aadd(M_NFSMAT,{0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, "                   ",space(5)  ,0,space(40)," ",0,space(10),ctod("  /  /  "),0})
 
          valorespro(NFSMAT)
- 
+
          M_NFSMAT[NFSSEQ,  1] = NFSSEQ
          M_NFSMAT[NFSSEQ,  2] = NFSPSQ
          M_NFSMAT[NFSSEQ,  3] = NFSMAT
@@ -1476,7 +1476,7 @@ private M_FLAG ,;
       @ 21, 74-4 say "6"
     set color to N/W,W+/N
       M_OPC = achoice(11, 5,19,75,M_VETORITE,,"mosnfs")
-    set color to 
+    set color to
 
     if lastkey() = 13
       altitenfs() && altera item
@@ -1484,7 +1484,7 @@ private M_FLAG ,;
     endif
 
     if lastkey() = 49
-      totitenfs() && total   
+      totitenfs() && total
       loop
     endif
 
@@ -1494,12 +1494,12 @@ private M_FLAG ,;
     endif
 
     if lastkey() = 51
-      delitenfs() && deleta item 
+      delitenfs() && deleta item
       loop
     endif
 
     if lastkey() = 52
-      additenfs() && adiciona itens 
+      additenfs() && adiciona itens
       loop
     endif
 
@@ -1529,7 +1529,7 @@ private M_FLAG ,;
   endif
 
      msw("* * * GRAVANDO NOTA FISCAL * * *")
- 
+
      grnfs00("UPDATE")                        && regrava nota mestre
 
      grnfs01("UPDATE")                        && regrava nota itens
@@ -1566,16 +1566,19 @@ function EMISSAO(F_TIPO)                  && emissao de nfs revenda
 ****************
 
 LOCAL cInf:=""   // Variavel de Resposta das Informacoes Geradas.
+// Estado valido somente para esta chamada de EMISSAO.
+LOCAL lIBSAtivo := .F., aIBSMapa := {}, nIBSPos := 0
+LOCAL nIBSArea := 0, nIBSRec := 0, aIBSCalc := {}
 
 private M_CGCNFS,;
         M_LP    ,;
         M_PROC  ,;
         R       ,;
-        S       ,;  
+        S       ,;
         M_IND   ,;
         M_IDF   ,;
         M_EST   ,;
-        M_TELA  
+        M_TELA
 
 private M_MENS[26] ,;
         M_VMEN[26] ,;
@@ -1583,9 +1586,9 @@ private M_MENS[26] ,;
 
 declare M_MENS[26] ,;
         M_VMEN[26] ,;
-        M_FMEN[26]  
+        M_FMEN[26]
 
-declare VAL_EXT[ 1 ] 
+declare VAL_EXT[ 1 ]
 
 do while .t.
   select 0
@@ -1619,7 +1622,7 @@ else
     msg("* * * FORNECEDOR NAO CADASTRADO * * *")
     return ""
   endif
-endif	
+endif
 
 BUSCAREGISTRO("ACVE00",0,,"SELECT")
 
@@ -1627,7 +1630,7 @@ BUSCAREGISTRO("ACVE00",0,,"SELECT")
     M_MENS[ R] = space(62)
   next
 
-  go top                   
+  go top
 
   if zCLIUF2 = "SP"
     M_EST = "SP"
@@ -1701,11 +1704,11 @@ endif
         enddo
       endif
   endif
-  
+
   set color to I
     @ 04, 15 say M_NFSNUM picture "######"
-    @ 04, 22 say M_NFSSER picture "@!" 
-  set color to 
+    @ 04, 22 say M_NFSSER picture "@!"
+  set color to
 
 
 seexistesql("ANFE00")
@@ -1871,8 +1874,8 @@ cCODCLI = 0
       replace NATOP  with "Complementar"
     else
       replace NATOP  with ACPG00->CPGDES
-      replace FINNFE with "" 
-     
+      replace FINNFE with ""
+
       if M_NFSDEV > 0 .or. M_NFSCPG = 3 // devolucao
         replace FINNFE with "4"
         replace NFSREF with M_NFSREF
@@ -1959,7 +1962,7 @@ cCODCLI = 0
     replace NFSIESN  with M_CLIIES2
     replace NFSIPL   with "I"
     replace NFSHOR   with time()
-  
+
     for AB = 1 to 6
       MS = str(AB,1)
       MS1 = strzero(AB,2)
@@ -2093,9 +2096,56 @@ endif
            RETURN ""
         ENDIF
 
+        // Confere a correspondencia entre a ordem do XML e os itens que
+        // serao gravados. Nao procura apenas por codigo de produto.
+        aIBSMapa := Array(Len(M_NFSMAT))
+        nIBSPos := 0
+        nIBSArea := Select()
+        nIBSRec := ANFSAB->(RecNo())
+        FOR R := 1 TO Len(M_NFSMAT)
+           IF M_NFSMAT[R,3] != 0
+              nIBSPos ++
+              IF nIBSPos > Len(aTesteItensIBS[3])
+                 msgbox1("IBS/CBS: quantidade de itens divergente.")
+                 RETURN ""
+              ENDIF
+              ANFSAB->(dbGoTo(aTesteItensIBS[3][nIBSPos][1]))
+              IF ANFSAB->(Eof()) .OR. ;
+                 ANFSAB->NFSSEQ != M_NFSMAT[R,1] .OR. ;
+                 ANFSAB->NFSMAT != M_NFSMAT[R,3] .OR. ;
+                 aTesteItensIBS[3][nIBSPos][2] != M_NFSMAT[R,3] .OR. ;
+                 Round(ANFSAB->NFSLIQ,2) != Round(M_NFSMAT[R,7],2)
+                 ANFSAB->(dbGoTo(nIBSRec))
+                 dbSelectArea(nIBSArea)
+                 msgbox1("IBS/CBS: divergencia de sequencia, produto ou base.")
+                 RETURN ""
+              ENDIF
+              aIBSMapa[R] := aTesteItensIBS[3][nIBSPos][3]
+           ENDIF
+        NEXT
+        ANFSAB->(dbGoTo(nIBSRec))
+        dbSelectArea(nIBSArea)
+        IF nIBSPos == 0 .OR. nIBSPos != Len(aTesteItensIBS[3])
+           msgbox1("IBS/CBS: quantidade de itens divergente.")
+           RETURN ""
+        ENDIF
+
         IF !geraxml()
            RETURN ""
         ENDIF
+
+        // Espelha os totais no DBF NOTA0, antes de seu INSERT no Firebird.
+        // Somente homologacao. A transmissao ainda antecede a gravacao final.
+        nIBSArea := Select()
+        select ANFS00
+        dbgoto(lRecnota)
+        replace NFSBCIBS  with aTesteItensIBS[4]
+        replace NFSVIBSUF with aTesteItensIBS[5]
+        replace NFSVIBSMUN with aTesteItensIBS[6]
+        replace NFSVIBS   with aTesteItensIBS[5] + aTesteItensIBS[6]
+        replace NFSVCBS   with aTesteItensIBS[7]
+        dbSelectArea(nIBSArea)
+        lIBSAtivo := .T.
         M_NOAR = ""  // se retornar 100 grava normal
         if !novo_xml()
           if !lTemerro  // se tiver erro gravamos na empres 66 para pegar depois
@@ -2169,7 +2219,17 @@ endif
       aadd(sqlCAMPO,{"NFSVCT",formatdta(M_NFSMAT[R,24]),.t.})
       aadd(sqlCAMPO,{"NFSPIP",str1(iif(AFIS00->FISIPI=="S",zPCAIPI,0),2),.t.})
       aadd(sqlCAMPO,{"PACIENTE",M_CLINOM,.t.})
-      executasql()
+      IF lIBSAtivo
+         aIBSCalc := aIBSMapa[R]
+         IF !IBSCamposItem(sqlCAMPO, aIBSCalc)
+            msgbox1("IBS/CBS: nao foi possivel preparar os campos do item.")
+            RETURN ""
+         ENDIF
+      ENDIF
+      IF !executasql()
+         msgbox1("Falha ao gravar item. Verifique a situacao da NF-e antes de qualquer reenvio.")
+         RETURN ""
+      ENDIF
     else
       sqlCAMPO = {}
       sqlCHAVE =  {}
@@ -2341,7 +2401,10 @@ endif
       sqlCHAVE =  {}
       sqlARQUI = {"ANFS00","INSERT"}
       DBFTOSQL("NOTA0")
-      executasql()
+      IF !executasql()
+         msgbox1("Falha ao gravar cabecalho. Confira NF-e e itens antes de qualquer reenvio.")
+         RETURN ""
+      ENDIF
       select NOTA0
       skip
     enddo
@@ -2369,8 +2432,8 @@ endif
   set margin to 0
   set print off
   set printer to
-  set console on 
-  set cursor on 
+  set console on
+  set cursor on
   set relation to
 
   restscreen(08, 15, 13, 51,M_TELA)
@@ -2393,7 +2456,7 @@ go top
 do while !eof()
 
   R = ANFS02->POSICAO
-  
+
   if M_NFSMAT[R][3] = 0 .or. M_NFSMAT[R][3] = 1 // FRETE
     M_NFSMAT[R,18] = "5.102"
     skip
@@ -2530,9 +2593,9 @@ private M_TELA ,;
         M_ALT ,;
         M_OPC
 
-private  M_NFSEMP ,;  
+private  M_NFSEMP ,;
          M_NFSCLI ,;
-         M_NFSDTE 
+         M_NFSDTE
 
 lPaint = .t.
 
@@ -2729,9 +2792,9 @@ LOCAL aBlocks1 := {}
 
 *  aLastPaint1 := WvtSetBlocks( aBlocks1 )
 
-private  M_NFSEMP ,;  
+private  M_NFSEMP ,;
          M_NFSCLI ,;
-         M_NFSDTE 
+         M_NFSDTE
 
     do while .t.
 
@@ -2764,7 +2827,7 @@ private  M_NFSEMP ,;
          msnfs04()
 
          select ANFS00
- 
+
          if !rlock()
            msg("* * * (ANFS00) REGISTRO SENDO USADO * * *")
            loop
@@ -2786,15 +2849,15 @@ private  M_NFSEMP ,;
          if !rlock()
            msg("* * * (ANFS00) REGISTRO SENDO USADO * * *")
            loop
-         endif       
+         endif
 
-         AFIS00->(dbseek(ANFS00->NFSNATN)) 
+         AFIS00->(dbseek(ANFS00->NFSNATN))
          MS = strzero(ME_EMP,2)
 
          select ANFS01
 
          do while .t.
-  
+
            dbseek(str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER,.t.)
 
            if !str(NFSEMP, 2, 0) + str(NFSNUM, 6, 0) + NFSSER == str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER
@@ -2824,26 +2887,26 @@ private  M_NFSEMP ,;
 
            select AKAR00
 
-           dbseek(str(ANFS01->NFSEMP, 2, 0) + str(ANFS01->NFSMAT, 6, 0) + dtos(ANFS00->NFSDTE) + ANFS00->NFSNATN + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER,.t.)      
+           dbseek(str(ANFS01->NFSEMP, 2, 0) + str(ANFS01->NFSMAT, 6, 0) + dtos(ANFS00->NFSDTE) + ANFS00->NFSNATN + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER,.t.)
 
            if str(ANFS01->NFSEMP, 2, 0) + str(ANFS01->NFSMAT, 6, 0) + dtos(ANFS00->NFSDTE) + ANFS00->NFSNATN + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER == str(KAREMP, 2, 0) +  str(KARMAT, 6, 0) + dtos(KARDTA) + KARFISN + str(KARDOC, 6, 0) + KARSER
              elimina()
            endif
 
            select ANFS01
-           elimina() 
+           elimina()
          enddo
 
          select ADCR00
 
          M_PRI = .t.
- 
+
          do while .t.
            dbseek(str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSNUM, 6, 0), .t.)
            if !str(DUPEMP, 2, 0) + str(DUPNUM, 6, 0) == str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSNUM, 6, 0)
              if M_PRI = .t.
                msg("* * * DUPLICATA NAO ENCONTRADA * * *")
-             endif 
+             endif
              exit
            endif
            M_PRI = .f.
@@ -2852,7 +2915,7 @@ private  M_NFSEMP ,;
                replace DUPEMP with 99
                replace DUPUSU with M_LOGNOM
                unlock
-               exit 
+               exit
              endif
            enddo
          enddo
@@ -2896,7 +2959,7 @@ declare MT_CLIQDE[10] ,;
 
      M_MATNFS = {}
 
-     rodape("LISTA","NFS",M_FAN,"EAGRO21","Mem: " + str(memory(0), 5),M_EMP) 
+     rodape("LISTA","NFS",M_FAN,"EAGRO21","Mem: " + str(memory(0), 5),M_EMP)
 
 *        @ 04, 25 prompt "Sintetica Notas Ficais     " POSITION 11 HIGHLITE R/BG
 *        @ 05, 25 prompt "Cliente Analitica          " POSITION 1  HIGHLITE R/BG
@@ -2940,7 +3003,7 @@ return ""
 
 *****************
 function LISNFS_A
-***************** 
+*****************
 
 private M_REQ1 ,;
         M_REQ2 ,;
@@ -2949,10 +3012,10 @@ private M_REQ1 ,;
         LN     ,;
         PG     ,;
         M_TELA
- 
+
     do while .t.
 
-        rodape("SINTETICO","NF SAIDA",M_FAN,"EAGRO23","Mem: " + str(memory(0), 5),M_EMP) 
+        rodape("SINTETICO","NF SAIDA",M_FAN,"EAGRO23","Mem: " + str(memory(0), 5),M_EMP)
 
         store 0         to M_REQ1 ,;
                            M_REQ2
@@ -2961,17 +3024,17 @@ private M_REQ1 ,;
                                 M_SER2
 
         store date()           to M_DTA1 ,;
-                                  M_DTA2 
+                                  M_DTA2
 
         store "3"              to M_REQIPL
 
        sombra(14, 41, 17, 73,_SOMBRA_)
 
        set color to GR/W
-         @ 14, 41 say                  "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-         @ 15, 41 say                  "³   Data Emissao Inicial:           ³" 
-         @ 16, 41 say                  "³                  Final:           ³" 
-         @ 17, 41 say                  "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
+         @ 14, 41 say                  "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+         @ 15, 41 say                  "³   Data Emissao Inicial:           ³"
+         @ 16, 41 say                  "³                  Final:           ³"
+         @ 17, 41 say                  "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
      SetColor(_COREDICAO_)
          @ 15, 67 get M_DTA1
          @ 16, 67 get M_DTA2
@@ -2983,16 +3046,16 @@ private M_REQ1 ,;
         endif
 
         M_DTA1 = iif(dtoc(M_DTA1) = "  /  /  ",ctod("01/01/80"),M_DTA1)
-        M_DTA2 = iif(dtoc(M_DTA2) = "  /  /  ",ctod("31/12/79"),M_DTA2) 
+        M_DTA2 = iif(dtoc(M_DTA2) = "  /  /  ",ctod("31/12/79"),M_DTA2)
 
         select ANFS00
 
-        set relation to NFSNATN into AFIS00 
+        set relation to NFSNATN into AFIS00
 
         set order to 2
 
         dbseek(str(ME_EMP, 2, 0) + dtos(M_DTA1), .t.)
-       
+
         if eof()  .or. NFSEMP != ME_EMP
           msg( "* * * NADA A SER LISTADO NO INTERVALO * * *")
           loop
@@ -3023,17 +3086,17 @@ private M_REQ1 ,;
             loop
           endif
 
-          if NFSCAN == "C"   
+          if NFSCAN == "C"
             skip
-            loop 
+            loop
           endif
 
-          if NFSCPG > 2 
+          if NFSCPG > 2
             if NFSCPG < 21
               skip
               loop
             endif
-          endif       
+          endif
 
 *          ? "DOCTO  SE CODFIS                       EMISSAO CLIENTE                                     PRODUTOS    ALUGUEIS    FRETE    TOTAL"
 *             999999 99 999.99 AAAAAAAAAAAAAAAAAAAA 99/99/99 9999999 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 9999,999.99 9999,999.99 99999.99 9999,999.99
@@ -3046,21 +3109,21 @@ private M_REQ1 ,;
             ?? " "
             ?? NFSNATN
             ?? " "
-            ?? pad(AFIS00->FISNOM, 20) 
-            ?? " " 
+            ?? pad(AFIS00->FISNOM, 20)
+            ?? " "
             ?? NFSDTE
             ?? " "
             ?? str(NFSCLI, 7, 0)
             ?? " "
             ?? left(zCLINOM, 32)
-            ?? " " 
-            ?? transform(NFSVLM,"@E@Z ####,###.##") 
             ?? " "
-            ?? transform(NFSVLS,"@E@Z ####,###.##") 
+            ?? transform(NFSVLM,"@E@Z ####,###.##")
             ?? " "
-            ?? transform(NFSFRE,"@E@Z #9###.##") 
+            ?? transform(NFSVLS,"@E@Z ####,###.##")
             ?? " "
-            ?? transform(NFSVLM+NFSVLS+NFSFRE,"@E@Z ####,###.##") 
+            ?? transform(NFSFRE,"@E@Z #9###.##")
+            ?? " "
+            ?? transform(NFSVLM+NFSVLS+NFSFRE,"@E@Z ####,###.##")
 
             M_TOTPRO += NFSVLM
             M_TOTSER += NFSVLS
@@ -3071,11 +3134,11 @@ private M_REQ1 ,;
             if LN > 60
               cab_nfs10()
               cab_req2()
-            endif  
+            endif
 
             select ANFS00
 
-            skip 
+            skip
 
             if inkey() = 27
                 if susimp()
@@ -3097,34 +3160,34 @@ private M_REQ1 ,;
             ?? space(06)
             ?? " "
             ?? space(20)
-            ?? " " 
+            ?? " "
             ?? space(08)
             ?? " "
             ?? space(07)
             ?? " "
             ?? pad("               TOTAL GERAL -=> ",31)
-            ?? " " 
-            ?? transform(M_TOTPRO,"@E@Z ####,###.##") 
             ?? " "
-            ?? transform(M_TOTSER,"@E@Z ####,###.##") 
+            ?? transform(M_TOTPRO,"@E@Z ####,###.##")
             ?? " "
-            ?? transform(M_TOTFRE,"@E@Z #####.##") 
+            ?? transform(M_TOTSER,"@E@Z ####,###.##")
             ?? " "
-            ?? transform(M_TOTPRO+M_TOTSER+M_TOTFRE,"@E@Z ####,###.##") 
+            ?? transform(M_TOTFRE,"@E@Z #####.##")
+            ?? " "
+            ?? transform(M_TOTPRO+M_TOTSER+M_TOTFRE,"@E@Z ####,###.##")
 
        eject
 
 desliga()
 
-enddo 
+enddo
 
-return "" 
+return ""
 
 *******************
 function CAB_NFS10A
 *******************
 
- ? replicate("-",132)  
+ ? replicate("-",132)
  ? "DOCTO  SE CODFIS                       EMISSAO CLIENTE                                     PRODUTOS    ALUGUEIS    FRETE       TOTAL"
 
 
@@ -3163,7 +3226,7 @@ lTelaloc = savescreen(07,29,18,70)
 nbox(07,29,17,69,"W/W+",.t.)
 setcolor("B/W")
 @ 16, 31 say "<T>odos  <ENTER>-Seleciona  <ESC>-SAI"
-@ 07, 45 say  " Tipo Cliente " 
+@ 07, 45 say  " Tipo Cliente "
 
 set color to N/W,W+/N
 M_OP = achoice(08, 31, 16, 68,aTIPCLI,,"SELE_DU")
@@ -3212,7 +3275,7 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
+        M_TELA
 
 select 0         && nfs temporario
 M_IND = ""
@@ -3225,7 +3288,7 @@ if "SCILAS" $ M_LOGNOM
 endif
 
 
-    rodape("ANALITICO","CLIENTE",M_FAN,"EAGRO21","Mem: " + str(memory(0), 5),M_EMP) 
+    rodape("ANALITICO","CLIENTE",M_FAN,"EAGRO21","Mem: " + str(memory(0), 5),M_EMP)
 
     store date() to M_DATA1 ,;
                     M_DATA2
@@ -3237,7 +3300,7 @@ endif
                     M_CODFIN,;
                     M_NFSFOR
 
-     M_MOEDA = "R" 
+     M_MOEDA = "R"
      M_CLITIP = ""
      M_QUEBRA = " "
      M_REGIAO = 0
@@ -3315,8 +3378,8 @@ endif
      else
        set order to 1
      endif
-  
-  
+
+
   sqlRELATION = {}
   sqlCAMPO = {}
   sqlCHAVE =  {}
@@ -3381,7 +3444,7 @@ endif
 *         use
 *          return ""
 *        endif
-                
+
         msw("* * * PROCESSANDO ... (ESC) Cancela * * *")
 
           do while !eof()
@@ -3389,15 +3452,15 @@ endif
             M_MESANO = strzero(month(ANFS00->NFSDTE),2) + strzero(year(ANFS00->NFSDTE),4)
 
             select ANFS02
-       
-            if M_QUEBRA == "S"     
+
+            if M_QUEBRA == "S"
               dbseek(str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSCLI, 7, 0) + M_MESANO + str(ANFS00->NFSMAT, 6, 0))
             else
               dbseek(str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSCLI, 7, 0) + str(ANFS00->NFSMAT, 6, 0))
             endif
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ANFS00->NFSEMP
               replace NFSCLI with ANFS00->NFSCLI
               replace CLITIP with ANFS00->CLITIP
@@ -3422,7 +3485,7 @@ endif
             else
               replace NFSPRZ with NFSPRZ + M_LIQ
               replace NFSVLN with NFSVLN + M_LIQ
-            endif            
+            endif
 
             M_TOTGER = M_TOTGER + M_LIQ
 
@@ -3438,7 +3501,7 @@ endif
             endif
 
             skip
- 
+
           enddo
 
 
@@ -3507,15 +3570,15 @@ endif
             M_MESANO = strzero(month(ACUP00->CUPDTE),2) + strzero(year(ACUP00->CUPDTE),4)
 
             select ANFS02
-     
-            if M_QUEBRA == "S"     
+
+            if M_QUEBRA == "S"
               dbseek(str(ACUP00->CUPEMP, 2, 0) + str(ACUP00->CUPCLI, 7, 0) + M_MESANO + str(ACUP00->CUPMAT, 6, 0))
             else
               dbseek(str(ACUP00->CUPEMP, 2, 0) + str(ACUP00->CUPCLI, 7, 0) + str(ACUP00->CUPMAT, 6, 0))
             endif
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ACUP00->CUPEMP
               replace NFSCLI with ACUP00->CUPCLI
               replace CLITIP with ACUP00->CLITIP
@@ -3547,7 +3610,7 @@ endif
             endif
 
             skip
- 
+
         enddo
 
         M_IMPRE = imprelaser()
@@ -3581,8 +3644,8 @@ endif
                     T_CLIVIS ,;
                     T_CLIPRZ ,;
                     M_CLIANT
-          
-        
+
+
         select ANFS02
 
         if M_QUEBRA == "S"
@@ -3601,8 +3664,8 @@ endif
 
         select ANFS02
 
-        do while !eof() 
-               
+        do while !eof()
+
           if LN > nTAMLIN
              if !lExcel
               cab_nfsb()
@@ -3631,7 +3694,7 @@ endif
                 ?? transform((P_CLIVIS + P_CLIPRZ),"@E ###,###,###.##")
                 ? replicate("-", 96)
                 endif
-                
+
                 LN += 2
               endif
 
@@ -3645,7 +3708,7 @@ endif
               M_MESANO = MESANO
               P_CLIVIS = 0
               P_CLIPRZ = 0
-            endif       
+            endif
           endif
 
           if NFSCLI != M_CLIANT
@@ -3659,7 +3722,7 @@ endif
 
         if !lExcel
 
-              ? space(02) 
+              ? space(02)
               ?? "                                                                        TOTAL: "
               ?? transform((M_CLIVIS + M_CLIPRZ),"@E ###,###,###.##")
               ? replicate("=", 96)
@@ -3677,7 +3740,7 @@ endif
               select ANFS02
             endif
 
-            if !M_CLITIP == ANFS02->CLITIP 
+            if !M_CLITIP == ANFS02->CLITIP
               if (T_CLIVIS + T_CLIPRZ) > 0
                 if LN > 58
              if !lExcel
@@ -3685,7 +3748,7 @@ endif
 endif
                   select ANFS02
 
-                endif 
+                endif
 
                 if !lExcel
 
@@ -3705,7 +3768,7 @@ endif
                 LN += 2
               endif
 
-              ? " TIPO DE CLIENTE: " 
+              ? " TIPO DE CLIENTE: "
               for A = 1 to len(aTIPCLI)
                if substr(aTIPCLI[A],3,1) == ANFS02->CLITIP
                  ?? substr(aTIPCLI[A],3,30)
@@ -3729,25 +3792,25 @@ endif
         else
             ?
        endif
-       
+
             ?? str(NFSCLI, 7, 0)
             ?? " "
             ?? pad(zCLINOM,30)
             ?? " "
             ?? pad(zCLIMUN3,20)
             ?? " "
-            ?? zCLIUF3 
+            ?? zCLIUF3
         if !lExcel
             ?? " "
             ?? zCLITEL3
             ?
 endif
             LN = LN + 2
-          endif       
+          endif
 
 *         valorespro(ANFS02->NFSMAT)
 
-          ? " " 
+          ? " "
           ?? transform(str(NFSMAT, 6, 0),"@R 999999")
           ?? " "
           ?? pad(NFSDES, 40)
@@ -3757,13 +3820,13 @@ endif
           ?? NFSSER
           ?? " "
           ?? transform(NFSVLI/NFSQDE,"@E@Z ####,###.##")
-          ?? " " 
+          ?? " "
           ?? str(NFSQDE, 8, 0)
           ?? " "
           ?? transform(NFSVLN,"@E@Z ####,###,###.##")
 
           LN++
-                                
+
           M_CLIVIS = M_CLIVIS + NFSVIS
           M_CLIPRZ = M_CLIPRZ + NFSPRZ
           P_CLIVIS = P_CLIVIS + NFSVIS
@@ -3773,8 +3836,8 @@ endif
           T_CLIVIS = T_CLIVIS + NFSVIS
           T_CLIPRZ = T_CLIPRZ + NFSPRZ
 
-          skip 
-         
+          skip
+
           if inkey() = 27
             if susimp()
               ? replicate("-", 132)
@@ -3791,11 +3854,11 @@ endif
           if LN > nTAMLIN-2
              if !lExcel
 
-            cab_nfsb()   
+            cab_nfsb()
 endif
             select ANFS02
 
-          endif 
+          endif
 
              if !lExcel
      ? space(02)
@@ -3816,7 +3879,7 @@ endif
 
         if !lExcel
       if (M_CLIVIS + M_CLIPRZ) > 0
-        ? space(02) 
+        ? space(02)
         ?? "TOTAL CLIENTE . . . . . . . .                                           TOTAL: "
         ?? transform((M_CLIVIS + M_CLIPRZ),"@E ###,###,###.##")
       endif
@@ -3831,7 +3894,7 @@ endif
               endif
         if !lExcel
                 ? replicate("=", 96)
-                ? space(02) 
+                ? space(02)
                 ?? "TOTAL "
                 for A = 1 to len(aTIPCLI)
                  if substr(aTIPCLI[A],3,1) == M_CLITIP
@@ -3847,7 +3910,7 @@ endif
                 LN += 2
               endif
 
-      ? space(02) 
+      ? space(02)
        ?? "TOTAL GERAL . . . . . . . . .                                           TOTAL: "
         ?? transform((M_TOTVIS + M_TOTPRZ),"@E ###,###,###.##")
 
@@ -3878,24 +3941,24 @@ if PG > 1
 endif
 
 if M_REGIAO = 4
-  ? cent_cab(AEMP00->EMPFAN,"RELACAO ANALITICA POR CLIENTE","REGIAO: PRUDENTE",96) 
+  ? cent_cab(AEMP00->EMPFAN,"RELACAO ANALITICA POR CLIENTE","REGIAO: PRUDENTE",96)
 else
   if M_REGIAO = 5
-    ? cent_cab(AEMP00->EMPFAN,"RELACAO ANALITICA POR CLIENTE","REGIAO: MARILIA",96) 
+    ? cent_cab(AEMP00->EMPFAN,"RELACAO ANALITICA POR CLIENTE","REGIAO: MARILIA",96)
   else
     if M_REGIAO = 10
-      ? cent_cab(AEMP00->EMPFAN,"RELACAO ANALITICA POR CLIENTE","REGIAO: ARACATUBA",96) 
+      ? cent_cab(AEMP00->EMPFAN,"RELACAO ANALITICA POR CLIENTE","REGIAO: ARACATUBA",96)
     else
-      ? cent_cab(AEMP00->EMPFAN,"RELACAO ANALITICA POR CLIENTE","REGIAO: TODAS",96) 
+      ? cent_cab(AEMP00->EMPFAN,"RELACAO ANALITICA POR CLIENTE","REGIAO: TODAS",96)
     endif
   endif
 endif
-  
-? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),96) 
+
+? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),96)
 ? "*------*----------------------------------------*------*--*-----------*--------*---------------*"
 ? "* PROD *        DESCRICAO DO PRODUTO            * NFS  *SE* ULT PRECO *QT TOTAL* TOTAL VENDIDO *"
 ? "*------*----------------------------------------*------*--*-----------*--------*---------------*"
-*   999999 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 999999 XX ####,###.## 99999.99 ####,###,###.## 
+*   999999 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 999999 XX ####,###.## 99999.99 ####,###,###.##
 
 LN = 5
 
@@ -3921,8 +3984,8 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
-                   
+        M_TELA
+
 select 0         && nfs temporario
 
 M_IND = ""
@@ -3946,18 +4009,18 @@ acha_livre()
 
      sombra(14, 35, 16, 72,_SOMBRA_)
      set color to GR/W
-       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-       @ 15, 35 say   "³Periodo Inicial:          a         ³" 
-       @ 16, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
-     set color to 
+       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+       @ 15, 35 say   "³Periodo Inicial:          a         ³"
+       @ 16, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
+     set color to
 
      SetColor(_COREDICAO_)
      @ 15, 53 get     M_DATA1
      @ 15, 64 get     M_DATA2
      read
 
-     set key -3 to 
-     set key -4 to 
+     set key -3 to
+     set key -4 to
 
      if lastkey() = 27
        select ANFS02
@@ -3978,14 +4041,14 @@ acha_livre()
 
      index on str(NFSEMP, 2, 0) + str(NFSNUM,6,0)  tag 1 to &M_IND
 
-     set index to &M_IND       
-  
+     set index to &M_IND
+
      select ANFS00
 
      go top
 
-        set order to 2 
-         
+        set order to 2
+
         dbseek(str(ME_EMP, 2, 0) + dtos(M_DATA1), .t.)
 
         if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2) .or. str(NFSEMP, 2, 0) + dtos(NFSDTE) < str(ME_EMP, 2, 0) + dtos(M_DATA1)
@@ -3994,23 +4057,23 @@ acha_livre()
           use
           return ""
         endif
-                
+
         msw("* * * PROCESSANDO ... (ESC) Cancela * * *")
 
         do while !eof()
 
           if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2)
             exit
-          endif 
+          endif
 
           if !NFSNATN $ "5.933#6.933"
             skip
             loop
           endif
 
-          valorescli(NFSCLI)           
+          valorescli(NFSCLI)
 
-          if NFSCAN = "C" 
+          if NFSCAN = "C"
             skip
             loop
           endif
@@ -4025,18 +4088,18 @@ acha_livre()
               exit
             endif
 
-            valorespro(ANFS01->NFSMAT)     
+            valorespro(ANFS01->NFSMAT)
 
             select ANFS02
-     
+
             seek str(ANFS01->NFSEMP, 2, 0) + str(ANFS00->NFSNUM, 6, 0)
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ANFS01->NFSEMP
-              replace NFSNUM with ANFS00->NFSNUM 
+              replace NFSNUM with ANFS00->NFSNUM
               replace NFSCLI with ANFS00->NFSCLI
-              replace NFSDTE with ANFS00->NFSDTE 
+              replace NFSDTE with ANFS00->NFSDTE
             endif
 
             replace NFSVLN with NFSVLN + ANFS01->NFSLIQ
@@ -4055,15 +4118,15 @@ acha_livre()
             endif
 
             skip
- 
+
           enddo
- 
+
           select ANFS00
- 
+
           skip
 
         enddo
-  
+
         M_IMPRE = impresn()
 
         if M_IMPRE = "N"
@@ -4081,16 +4144,16 @@ acha_livre()
                     M_TOTPRZ ,;
                     M_VENVIS ,;
                     M_VENPRZ ,;
-                    M_SOMPER 
+                    M_SOMPER
 
         store space(20) to M_MUNANT
-          
+
         select ANFS02
         go top
-                 
+
         do while !eof()
-                              
-            store PG + 1 to  PG 
+
+            store PG + 1 to  PG
 
             if PG > 1
               eject
@@ -4102,7 +4165,7 @@ acha_livre()
             ? alltrim(AEMP00->EMPEND) + " - " + alltrim(AEMP00->EMPBAI)
             ? strzero(AEMP00->EMPCEP,5) + "-" + strzero(AEMP00->EMPCCE,3) + "  " + AEMP00->EMPMUN
             ? "Fone: " + AEMP00->EMPTEL
-            ? 
+            ?
             ? "RELACAO DE NOTAS FISCAIS DE SERVICO"
             ?? "  -  PERIODO DE " + dtoc(M_DATA1) + " a " + dtoc(M_DATA2)
             ?? chr(27) + "F"
@@ -4112,16 +4175,16 @@ acha_livre()
             ? "+--------+------+-------------------+----------------------------------------+--------------+"
 
             store 9 to LN
-  
-            do while !eof() 
-               
+
+            do while !eof()
+
               if LN > 60
                 exit
-              endif 
+              endif
 
               valorescli(NFSCLI)
-            
-              ? " " 
+
+              ? " "
                ?? NFSDTE
                ?? " "
                ?? str(NFSNUM,6)
@@ -4137,11 +4200,11 @@ acha_livre()
                ?? transform(NFSVLN,"@E@Z ###,###,###.##")
 
             LN = LN + 1
-                                
+
             M_VENVIS = M_VENVIS + NFSVLN
 
-            skip 
-         
+            skip
+
             if inkey() = 27
                 if susimp()
                   ? replicate("-", 132)
@@ -4158,10 +4221,10 @@ acha_livre()
       ? replicate("-", 93)
 
       if (M_VENVIS + M_VENPRZ) > 0
-        ? space(43) 
+        ? space(43)
         ?? "        TOTAL DO PERIODO  . . . . ."
         ?? transform(M_VENVIS,"@E ###,###,###.##")
-      endif 
+      endif
 
       ? replicate("-", 93)
 
@@ -4177,7 +4240,7 @@ desliga()
 return ""
 
 *****************
-function LISNFS_D                      && relacao de notas por vendedor    
+function LISNFS_D                      && relacao de notas por vendedor
 *****************
 
 private M_TOTAL ,;
@@ -4188,8 +4251,8 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
-                   
+        M_TELA
+
 select 0         && nfs temporario
 
 M_IND = ""
@@ -4209,17 +4272,17 @@ acha_livre()
                     M_CODINI,;
                     M_CODFIN
 
-     M_MOEDA = "R" 
+     M_MOEDA = "R"
 
      sombra(14, 35, 19, 72,_SOMBRA_)
      set color to GR/W
-       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-       @ 15, 35 say   "³Periodo Inicial:          a         ³" 
-       @ 16, 35 say   "³       Vendedor:                    ³" 
-       @ 17, 35 say   "³     Fornecedor:          a         ³" 
-       @ 18, 35 say   "³          Moeda:                    ³" 
-       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
-     set color to 
+       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+       @ 15, 35 say   "³Periodo Inicial:          a         ³"
+       @ 16, 35 say   "³       Vendedor:                    ³"
+       @ 17, 35 say   "³     Fornecedor:          a         ³"
+       @ 18, 35 say   "³          Moeda:                    ³"
+       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
+     set color to
 
      SetColor(_COREDICAO_)
      @ 15, 53 get     M_DATA1
@@ -4249,13 +4312,13 @@ acha_livre()
 
      index on str(NFSEMP, 2, 0) + str(NFSVEN, 3, 0) + str(NFSNUM, 6, 0) + NFSSER + dtos(NFSDTE) tag 1 to &M_IND
      set index to &M_IND
-  
+
      select ANFS00
 
      go top
 
-        set order to 2 
-         
+        set order to 2
+
         dbseek(str(ME_EMP, 2) + dtos(M_DATA1), .t.)
 
         if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2) .or. str(NFSEMP, 2, 0) + dtos(NFSDTE) < str(ME_EMP, 2, 0) + dtos(M_DATA1)
@@ -4264,15 +4327,15 @@ acha_livre()
           use
           return ""
         endif
-                
+
         msw("* * * PROCESSANDO ... (ESC) Cancela * * *")
 
         do while !eof()
 
           if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2)
             exit
-          endif 
-           
+          endif
+
           if M_NFSVEN > 0
             if NFSVEN != M_NFSVEN
               skip
@@ -4280,7 +4343,7 @@ acha_livre()
             endif
           endif
 
-          AVEN00->(dbseek(str(ANFS00->NFSVEN, 3, 0))) 
+          AVEN00->(dbseek(str(ANFS00->NFSVEN, 3, 0)))
 
           if !M_LOGPRV == "S"
             if !alltrim(M_LOGNOM) $ AVEN00->VENNOM
@@ -4289,18 +4352,18 @@ acha_livre()
             endif
           endif
 
-          if NFSCAN = "C" 
+          if NFSCAN = "C"
             skip
             loop
           endif
 
-          if NFSCPG > 2 
+          if NFSCPG > 2
             if NFSCPG <= 20
               skip
               loop
             endif
-          endif       
-  
+          endif
+
           select ANFS01
 
           dbseek(str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER, .t.)
@@ -4311,7 +4374,7 @@ acha_livre()
               exit
             endif
 
-            valorespro(ANFS01->NFSMAT)     
+            valorespro(ANFS01->NFSMAT)
 
             if (M_CODINI + M_CODFIN) > 0
               if zPCAFOR < M_CODINI .or. zPCAFOR > M_CODFIN
@@ -4321,8 +4384,8 @@ acha_livre()
             endif
 
             select ANFS02
-     
-            append blank         
+
+            append blank
 
             replace NFSEMP with ANFS01->NFSEMP
             replace NFSVEN with ANFS00->NFSVEN
@@ -4337,12 +4400,12 @@ acha_livre()
             if ANFS00->NFSCPG = 1 .or. ANFS00->NFSCPG = 2
               replace NFSVIS with NFSVIS + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
               replace NFSVLN with NFSVLN + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
-            endif            
+            endif
 
             if ANFS00->NFSCPG > 20
               replace NFSPRZ with NFSPRZ + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
               replace NFSVLN with NFSVLN + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
-            endif            
+            endif
 
             M_TOTGER = M_TOTGER + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
 
@@ -4358,15 +4421,15 @@ acha_livre()
             endif
 
             skip
- 
+
           enddo
- 
+
           select ANFS00
- 
+
           skip
 
         enddo
-  
+
         M_IMPRE = impresn()
 
         if M_IMPRE = "N"
@@ -4388,46 +4451,46 @@ acha_livre()
                     M_VENANT
 
         store "  " to M_NOTSER
-          
+
         select ANFS02
 
         set order to 2
 
         go top
-                 
+
         do while !eof()
-                              
-            store PG + 1 to  PG 
+
+            store PG + 1 to  PG
 
             if PG > 1
               eject
             endif
 
-            ? cent_cab(AEMP00->EMPFAN,"RELACAO DE VENDAS/NOTAS POR VENDEDOR - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21",132) 
-            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132) 
+            ? cent_cab(AEMP00->EMPFAN,"RELACAO DE VENDAS/NOTAS POR VENDEDOR - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21",132)
+            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132)
             ? "*-----*--*--------*------------------------------*------*----------------------------*------*------*-----------*-----------*-------*"
             ? "* NOTA*SE*EMISSAO * C L I E N T E                * PRO  *     D E S C R I C A O      * DOSE * QTDE * VALOR R$  * VALOR U$  * %SFAT *"
             ? "*-----*--*--------*------------------------------*------*----------------------------*------*------*-----------*-----------*-------*"
 *              ## 9999 - NOME DO VENDEDOR
 *
-*              999999 XX 99/99/99 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 999999 XXXXXXXXXXXXXXXXXXXXXXXXXXXX 99,999 999999 ####,###.## ####,###.## ####.## 
+*              999999 XX 99/99/99 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 999999 XXXXXXXXXXXXXXXXXXXXXXXXXXXX 99,999 999999 ####,###.## ####,###.## ####.##
 *                                                                999999 XXXXXXXXXXXXXXXXXXXXXXXXXXXX 99,999 999999 ####,###.## ####,###.## ####.##
 *                                                                999999 XXXXXXXXXXXXXXXXXXXXXXXXXXXX 99,999 999999 ####,###.## ####,###.## ####.##
 
 
             store 5 to LN
-  
-            do while !eof() 
-               
+
+            do while !eof()
+
               if  LN > 60
                 exit
-              endif 
+              endif
 
               AVEN00->(dbseek(str(ANFS02->NFSVEN, 3, 0)))
 
              if NFSVEN != M_VENANT
                 if M_REAVEN > 0
-                  ? space(68) 
+                  ? space(68)
                     ?? "TOTAL DO VENDEDOR . . . . . ."
                     ?? transform(M_REAVEN,"@E ###,###,###.##")
                     ?? transform(M_DOLVEN,"@E #####,###.##")
@@ -4450,14 +4513,14 @@ acha_livre()
                  ?? "  *****"
                 ?
                  LN = LN + 2
-              endif       
+              endif
 
-              valorespro(ANFS02->NFSMAT)     
+              valorespro(ANFS02->NFSMAT)
               valorescli(NFSCLI)
-            
+
               if str(NFSNUM, 6, 0) + NFSSER == M_NOTSER
                 ? space(49)
-              else 
+              else
                 ?
                 ? str(NFSNUM, 6, 0)
                   ?? " "
@@ -4484,14 +4547,14 @@ acha_livre()
                ?? transform(((NFSVLN/M_TOTGER) * 100),"####.##")
 
             LN = LN + 1
-                                
+
             M_REAVEN = M_REAVEN + NFSVLN
             M_DOLVEN = M_DOLVEN + NFSVLN
             M_TOTREA = M_TOTDOL + NFSVLN
             M_TOTDOL = M_TOTDOL + NFSVLN
 
-            skip 
-         
+            skip
+
             if inkey() = 27
                 if susimp()
                   ? replicate("-", 132)
@@ -4506,13 +4569,13 @@ acha_livre()
       enddo
 
       if M_REAVEN > 0
-        ? space(68) 
+        ? space(68)
          ?? "TOTAL DO VENDEDOR . . . . . ."
          ?? transform(M_REAVEN,"@E ###,###,###.##")
          ?? transform(M_DOLVEN,"@E #####,###.##")
-      endif 
+      endif
       ? replicate("-", 132)
-      ? space(68) 
+      ? space(68)
         ?? "TOTAL GERAL . . . . . . . . ."
         ?? transform(M_TOTREA,"@E ###,###,###.##")
         ?? transform(M_TOTDOL,"@E #####,###.##")
@@ -4539,10 +4602,10 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
-                   
+        M_TELA
+
 select 0         && nfs temporario
-                   
+
 M_IND = ""
 M_INDA = ""
 M_INDB = ""
@@ -4560,17 +4623,17 @@ acha_livre()
                     M_CODINI,;
                     M_CODFIN
 
-     M_MOEDA = "R" 
+     M_MOEDA = "R"
 
      sombra(14, 35, 19, 72,_SOMBRA_)
      set color to GR/W
-       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-       @ 15, 35 say   "³Periodo Inicial:          a         ³" 
-       @ 16, 35 say   "³       Vendedor:                    ³" 
-       @ 17, 35 say   "³     Fornecedor:          a         ³" 
-       @ 18, 35 say   "³          Moeda:                    ³" 
-       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
-     set color to 
+       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+       @ 15, 35 say   "³Periodo Inicial:          a         ³"
+       @ 16, 35 say   "³       Vendedor:                    ³"
+       @ 17, 35 say   "³     Fornecedor:          a         ³"
+       @ 18, 35 say   "³          Moeda:                    ³"
+       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
+     set color to
 
      SetColor(_COREDICAO_)
      @ 15, 53 get     M_DATA1
@@ -4602,13 +4665,13 @@ acha_livre()
      index on str(NFSEMP, 2, 0) + str(NFSVLN, 14, 2)  tag 2 to &M_IND
 
      set index to &M_IND
-  
+
      select ANFS00
 
      go top
 
-        set order to 2 
-         
+        set order to 2
+
         dbseek(str(ME_EMP, 2, 0) + dtos(M_DATA1), .t.)
 
         if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2) .or. str(NFSEMP, 2, 0) + dtos(NFSDTE) < str(ME_EMP, 2, 0) + dtos(M_DATA1)
@@ -4617,15 +4680,15 @@ acha_livre()
           use
           return ""
         endif
-                
+
         msw("* * * PROCESSANDO ... (ESC) Cancela * * *")
 
         do while !eof()
 
           if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2)
             exit
-          endif 
-           
+          endif
+
           if M_NFSVEN > 0
             if NFSVEN != M_NFSVEN
               skip
@@ -4633,7 +4696,7 @@ acha_livre()
             endif
           endif
 
-          AVEN00->(dbseek(str(ANFS00->NFSVEN, 3, 0))) 
+          AVEN00->(dbseek(str(ANFS00->NFSVEN, 3, 0)))
 
           if !M_LOGPRV == "S"
             if !alltrim(M_LOGNOM) $ AVEN00->VENNOM
@@ -4642,17 +4705,17 @@ acha_livre()
             endif
           endif
 
-          if NFSCAN = "C" 
+          if NFSCAN = "C"
             skip
             loop
           endif
 
-          if NFSCPG > 2 
+          if NFSCPG > 2
             if NFSCPG <= 20
               skip
               loop
             endif
-          endif       
+          endif
 
           select ANFS01
 
@@ -4664,7 +4727,7 @@ acha_livre()
               exit
             endif
 
-            valorespro(ANFS01->NFSMAT)     
+            valorespro(ANFS01->NFSMAT)
 
             if (M_CODINI + M_CODFIN) > 0
               if zPCAFOR < M_CODINI .or. zPCAFOR > M_CODFIN
@@ -4674,11 +4737,11 @@ acha_livre()
             endif
 
             select ANFS02
-     
+
             seek str(ANFS01->NFSEMP, 2, 0) + str(ANFS00->NFSVEN, 3, 0)
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ANFS01->NFSEMP
               replace NFSVEN with ANFS00->NFSVEN
             endif
@@ -4688,12 +4751,12 @@ acha_livre()
             if ANFS00->NFSCPG = 1 .or. ANFS00->NFSCPG = 2
               replace NFSVIS with NFSVIS + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
               replace NFSVLN with NFSVLN + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
-            endif            
+            endif
 
             if ANFS00->NFSCPG > 20
               replace NFSPRZ with NFSPRZ + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
               replace NFSVLN with NFSVLN + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
-            endif            
+            endif
 
             M_TOTGER = M_TOTGER + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
 
@@ -4709,15 +4772,15 @@ acha_livre()
             endif
 
             skip
- 
+
           enddo
- 
+
           select ANFS00
- 
+
           skip
 
         enddo
-  
+
         M_IMPRE = impresn()
 
         if M_IMPRE = "N"
@@ -4737,63 +4800,63 @@ acha_livre()
                     M_VENPRZ ,;
                     M_SOMPER ,;
                     M_VENANT
-          
+
         select ANFS02
 
         set order to 2
 
         go bottom
-                 
+
         do while !bof()
-                              
-            store PG + 1 to  PG 
+
+            store PG + 1 to  PG
 
             if PG > 1
               eject
             endif
 
-            ? cent_cab(AEMP00->EMPFAN,"VENDAS SINTETICA POR VENDEDOR - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21",132) 
-            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132) 
+            ? cent_cab(AEMP00->EMPFAN,"VENDAS SINTETICA POR VENDEDOR - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21",132)
+            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132)
             ? "*-------*--------------------------------------------------*------------------*------------------*------------------*------*-------*"
             ? "*CODIGO *        NOME DO VENDEDOR                          *    A VISTA       *     A PRAZO      *   TOTAL VENDIDO  *% SFAT* REGUA *"
             ? "*-------*--------------------------------------------------*------------------*------------------*------------------*------*-------*"
 *               99999.9 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX ###,###,###,###.## ###,###,###,###.## ###,###,###,###.## ###,## ###,###
 
             store 5 to LN
-  
-            do while !bof() 
-               
+
+            do while !bof()
+
               if  LN > 60
                 exit
-              endif 
+              endif
 
               AVEN00->(dbseek(str(ANFS02->NFSVEN, 3, 0)))
-         
-              ? " " 
+
+              ? " "
                ?? str(NFSVEN, 7, 0)
                ?? " "
                ?? pad(AVEN00->VENNOM, 50)
                ?? " "
                ?? transform(NFSVIS,"@E@Z ###,###,###,###.##")
-               ?? " " 
+               ?? " "
                ?? transform(NFSPRZ,"@E@Z ###,###,###,###.##")
                ?? " "
                ?? transform(NFSVLN,"@E@Z ###,###,###,###.##")
                ?? " "
                ?? transform(((NFSVLN/M_TOTGER) * 100),"###.##")
                ?? " "
-      
+
                M_SOMPER = M_SOMPER + ((NFSVLN/M_TOTGER) * 100)
-              
+
                ?? transform(M_SOMPER,"####.##")
 
             LN = LN + 1
-                                
+
             M_TOTVIS = M_TOTVIS + NFSVIS
             M_TOTPRZ = M_TOTPRZ + NFSPRZ
 
             skip - 1
-         
+
             if inkey() = 27
                 if susimp()
                   ? replicate("-", 132)
@@ -4808,7 +4871,7 @@ acha_livre()
       enddo
 
       ? replicate("-", 132)
-      ? space(31) 
+      ? space(31)
         ?? "TOTAL GERAL . . . . . . . . ."
         ?? transform(M_TOTVIS,"@E ###,###,###,###.##")
         ?? " "
@@ -4827,7 +4890,7 @@ desliga()
 return ""
 
 *****************
-function LISNFS_F                      && relacao de sintetica por cliente 
+function LISNFS_F                      && relacao de sintetica por cliente
 *****************
 
 private M_TOTAL ,;
@@ -4838,8 +4901,8 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
-                   
+        M_TELA
+
 select 0         && nfs temporario
 
 M_IND = ""
@@ -4859,18 +4922,18 @@ acha_livre()
                     M_CODINI,;
                     M_CODFIN
 
-     M_MOEDA = "R" 
+     M_MOEDA = "R"
      M_CLITIP = " "
 
      sombra(14, 35, 19, 72,_SOMBRA_)
      set color to GR/W
-       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-       @ 15, 35 say   "³Periodo Inicial:          a         ³" 
-       @ 16, 35 say   "³        Cliente:                    ³" 
-       @ 17, 35 say   "³     Fornecedor:                    ³" 
-       @ 18, 35 say   "³   Tipo Cliente:                    ³" 
-       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
-     set color to 
+       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+       @ 15, 35 say   "³Periodo Inicial:          a         ³"
+       @ 16, 35 say   "³        Cliente:                    ³"
+       @ 17, 35 say   "³     Fornecedor:                    ³"
+       @ 18, 35 say   "³   Tipo Cliente:                    ³"
+       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
+     set color to
 
      SetColor(_COREDICAO_)
      @ 15, 53 get     M_DATA1
@@ -4904,13 +4967,13 @@ acha_livre()
      index on str(NFSEMP, 2, 0) + str(NFSVLN, 14, 2)  tag 2 to &M_IND
 
      set index to &M_IND
-  
+
      select ANFS00
 
      go top
 
-        set order to 2 
-         
+        set order to 2
+
         dbseek(str(ME_EMP, 2, 0) + dtos(M_DATA1), .t.)
 
         if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2) .or. str(NFSEMP, 2, 0) + dtos(NFSDTE) < str(ME_EMP, 2, 0) + dtos(M_DATA1)
@@ -4919,14 +4982,14 @@ acha_livre()
           use
           return ""
         endif
-                
+
         msw("* * * PROCESSANDO ... (ESC) Cancela * * *")
 
         do while !eof()
 
           if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2)
             exit
-          endif 
+          endif
 
           if !empty(M_CLITIP)
             valorescli(NFSCLI)
@@ -4935,7 +4998,7 @@ acha_livre()
               loop
             endif
           endif
-           
+
           if M_DUPCLI > 0
             if NFSCLI != M_DUPCLI
               skip
@@ -4943,17 +5006,17 @@ acha_livre()
             endif
           endif
 
-          if NFSCAN = "C" 
+          if NFSCAN = "C"
             skip
             loop
           endif
 
-          if NFSCPG > 2 
+          if NFSCPG > 2
             if NFSCPG <= 24
               skip
               loop
             endif
-          endif       
+          endif
 
           select ANFS01
 
@@ -4965,7 +5028,7 @@ acha_livre()
               exit
             endif
 
-            valorespro(ANFS01->NFSMAT)     
+            valorespro(ANFS01->NFSMAT)
 
             if M_NFSCLI1 > 0
               if !zPCAFOR == M_NFSCLI1
@@ -4975,11 +5038,11 @@ acha_livre()
             endif
 
             select ANFS02
-     
+
             seek str(ANFS01->NFSEMP, 2, 0) + str(ANFS00->NFSCLI, 7, 0)
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ANFS01->NFSEMP
               replace NFSCLI with ANFS00->NFSCLI
             endif
@@ -4992,7 +5055,7 @@ acha_livre()
             else
               replace NFSPRZ with NFSPRZ + ANFS01->NFSLIQ + ANFS01->NFSVIP
               replace NFSVLN with NFSVLN + ANFS01->NFSLIQ + ANFS01->NFSVIP
-            endif            
+            endif
 
             M_TOTGER = M_TOTGER + (ANFS01->NFSLIQ + ANFS01->NFSVIP)
 
@@ -5008,15 +5071,15 @@ acha_livre()
             endif
 
             skip
- 
+
           enddo
- 
+
           select ANFS00
- 
+
           skip
 
         enddo
-  
+
         M_IMPRE = impresn()
 
         if M_IMPRE = "N"
@@ -5036,39 +5099,39 @@ acha_livre()
                     M_VENPRZ ,;
                     M_SOMPER ,;
                     M_VENANT
-          
+
         select ANFS02
 
         set order to 2
 
         go bottom
-                 
+
         do while !bof()
-                              
-            store PG + 1 to  PG 
+
+            store PG + 1 to  PG
 
             if PG > 1
               eject
             endif
 
-            ? cent_cab(AEMP00->EMPFAN,"VENDAS SINTETICA POR CLIENTE - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21",132) 
-            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132) 
+            ? cent_cab(AEMP00->EMPFAN,"VENDAS SINTETICA POR CLIENTE - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21",132)
+            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132)
             ? "*-------*------------------------------*----------------*--*------------------*------------------*------------------*------*-------*"
             ? "*CODIGO *        NOME DO CLIENTE       *  MUNICIPIO     *UF*    A VISTA       *     A PRAZO      *   TOTAL VENDIDO  *% SFAT* REGUA *"
             ? "*-------*------------------------------*----------------*--*------------------*------------------*------------------*------*-------*"
 *               99999.9 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XX ###,###,###,###.## ###,###,###,###.## ###,###,###,###.## ###,## ###,###
 
             store 5 to LN
-  
-            do while !bof() 
-               
+
+            do while !bof()
+
               if  LN > 60
                 exit
-              endif 
+              endif
 
               valorescli(NFSCLI)
-         
-              ? " " 
+
+              ? " "
                ?? str(NFSCLI, 7, 0)
                ?? " "
                ?? pad(zCLINOM, 30)
@@ -5078,25 +5141,25 @@ acha_livre()
                ?? pad(zCLIUF2, 2)
                ?? " "
                ?? transform(NFSVIS,"@E@Z ###,###,###,###.##")
-               ?? " " 
+               ?? " "
                ?? transform(NFSPRZ,"@E@Z ###,###,###,###.##")
                ?? " "
                ?? transform(NFSVLN,"@E@Z ###,###,###,###.##")
                ?? " "
                ?? transform(((NFSVLN/M_TOTGER) * 100),"###.##")
                ?? " "
-      
+
                M_SOMPER = M_SOMPER + ((NFSVLN/M_TOTGER) * 100)
-              
+
                ?? transform(M_SOMPER,"####.##")
 
             LN = LN + 1
-                                
+
             M_TOTVIS = M_TOTVIS + NFSVIS
             M_TOTPRZ = M_TOTPRZ + NFSPRZ
 
             skip - 1
-         
+
             if inkey() = 27
               if susimp()
                 ? replicate("-", 132)
@@ -5111,7 +5174,7 @@ acha_livre()
       enddo
 
       ? replicate("-", 132)
-      ? space(31) 
+      ? space(31)
         ?? "TOTAL GERAL . . . . . . . . ."
         ?? transform(M_TOTVIS,"@E ###,###,###,###.##")
         ?? " "
@@ -5130,7 +5193,7 @@ desliga()
 return ""
 
 *****************
-function LISNFS_G                      && relacao de sintetica por cliente 
+function LISNFS_G                      && relacao de sintetica por cliente
 *****************
 
 private M_TOTAL ,;
@@ -5141,7 +5204,7 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
+        M_TELA
 
 select 0         && nfs temporario
 
@@ -5161,19 +5224,19 @@ acha_livre()
                     M_CODINI,;
                     M_CODFIN
 
-     M_MOEDA = "R" 
+     M_MOEDA = "R"
 
      store space(20) to M_CLIMUN
 
      sombra(14, 35, 19, 72,_SOMBRA_)
      set color to GR/W
-       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-       @ 15, 35 say   "³Periodo Inicial:          a         ³" 
-       @ 16, 35 say   "³      Municipio:                    ³" 
+       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+       @ 15, 35 say   "³Periodo Inicial:          a         ³"
+       @ 16, 35 say   "³      Municipio:                    ³"
        @ 17, 35 say   "³        Cliente:          a         ³"
-       @ 18, 35 say   "³          Moeda:                    ³" 
-       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
-     set color to 
+       @ 18, 35 say   "³          Moeda:                    ³"
+       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
+     set color to
 
      SetColor(_COREDICAO_)
      @ 15, 53 get     M_DATA1
@@ -5205,13 +5268,13 @@ acha_livre()
      index on str(NFSEMP, 2, 0) + str(NFSVLN, 14, 2)  tag 2 to &M_IND
 
      set index to &M_IND
-  
+
      select ANFS00
 
      go top
 
-        set order to 2 
-         
+        set order to 2
+
         dbseek(str(ME_EMP, 2) + dtos(M_DATA1), .t.)
 
         if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2) .or. str(NFSEMP, 2, 0) + dtos(NFSDTE) < str(ME_EMP, 2, 0) + dtos(M_DATA1)
@@ -5220,17 +5283,17 @@ acha_livre()
           use
           return ""
         endif
-                
+
         msw("* * * PROCESSANDO ... (ESC) Cancela * * *")
 
         do while !eof()
 
           if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2)
             exit
-          endif 
+          endif
 
           valorescli(NFSCLI)
-           
+
           if !empty(M_CLIMUN)
             if !zCLIMUN2 == M_CLIMUN
               skip
@@ -5238,17 +5301,17 @@ acha_livre()
             endif
           endif
 
-          if NFSCAN = "C" 
+          if NFSCAN = "C"
             skip
             loop
           endif
 
-          if NFSCPG > 2 
+          if NFSCPG > 2
             if NFSCPG <= 20
               skip
               loop
             endif
-          endif       
+          endif
 
           select ANFS01
 
@@ -5260,7 +5323,7 @@ acha_livre()
               exit
             endif
 
-            valorespro(ANFS01->NFSMAT)     
+            valorespro(ANFS01->NFSMAT)
 
             if (M_CODINI + M_CODFIN) > 0
               if zPCAFOR < M_CODINI .or. zPCAFOR > M_CODFIN
@@ -5270,11 +5333,11 @@ acha_livre()
             endif
 
             select ANFS02
-     
+
             seek str(ANFS01->NFSEMP, 2, 0) + ACLI00->CLIMUN2
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ANFS01->NFSEMP
               replace NFSMUN with ACLI00->CLIMUN2
             endif
@@ -5284,12 +5347,12 @@ acha_livre()
             if ANFS00->NFSCPG = 1 .or. ANFS00->NFSCPG = 2
               replace NFSVIS with NFSVIS + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
               replace NFSVLN with NFSVLN + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
-            endif            
+            endif
 
             if ANFS00->NFSCPG > 20
               replace NFSPRZ with NFSPRZ + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
               replace NFSVLN with NFSVLN + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
-            endif            
+            endif
 
             M_TOTGER = M_TOTGER + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
 
@@ -5305,15 +5368,15 @@ acha_livre()
             endif
 
             skip
- 
+
           enddo
- 
+
           select ANFS00
- 
+
           skip
 
         enddo
-  
+
         M_IMPRE = impresn()
 
         if M_IMPRE = "N"
@@ -5333,59 +5396,59 @@ acha_livre()
                     M_VENPRZ ,;
                     M_SOMPER ,;
                     M_VENANT
-          
+
         select ANFS02
 
         set order to 2
 
         go bottom
-                 
+
         do while !bof()
-                              
-            store PG + 1 to  PG 
+
+            store PG + 1 to  PG
 
             if PG > 1
               eject
             endif
 
-            ? cent_cab(AEMP00->EMPFAN,"VENDAS SINTETICA POR MUNICIPIO - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21",132) 
-            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132) 
+            ? cent_cab(AEMP00->EMPFAN,"VENDAS SINTETICA POR MUNICIPIO - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21",132)
+            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132)
             ? "*----------------------------------------------------------*------------------*------------------*------------------*------*-------*"
             ? "*            M U N I C I P I O                             *    A VISTA       *     A PRAZO      *   TOTAL VENDIDO  *% SFAT* REGUA *"
             ? "*----------------------------------------------------------*------------------*------------------*------------------*------*-------*"
 *               XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX ###,###,###,###.## ###,###,###,###.## ###,###,###,###.## ###,## ###,###
 
             store 5 to LN
-  
-            do while !bof() 
-               
+
+            do while !bof()
+
               if  LN > 60
                 exit
-              endif 
+              endif
 
-              ? " " 
+              ? " "
                ?? pad(NFSMUN, 58)
                ?? " "
                ?? transform(NFSVIS,"@E@Z ###,###,###,###.##")
-               ?? " " 
+               ?? " "
                ?? transform(NFSPRZ,"@E@Z ###,###,###,###.##")
                ?? " "
                ?? transform(NFSVLN,"@E@Z ###,###,###,###.##")
                ?? " "
                ?? transform(((NFSVLN/M_TOTGER) * 100),"###.##")
                ?? " "
-      
+
                M_SOMPER = M_SOMPER + ((NFSVLN/M_TOTGER) * 100)
-              
+
                ?? transform(M_SOMPER,"####.##")
 
             LN = LN + 1
-                                
+
             M_TOTVIS = M_TOTVIS + NFSVIS
             M_TOTPRZ = M_TOTPRZ + NFSPRZ
 
             skip - 1
-         
+
             if inkey() = 27
                 if susimp()
                   ? replicate("-", 132)
@@ -5400,7 +5463,7 @@ acha_livre()
       enddo
 
       ? replicate("-", 132)
-      ? space(31) 
+      ? space(31)
         ?? "TOTAL GERAL . . . . . . . . ."
         ?? transform(M_TOTVIS,"@E ###,###,###,###.##")
         ?? " "
@@ -5430,7 +5493,7 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
+        M_TELA
 
 
 select 0         && nfs temporario
@@ -5501,7 +5564,7 @@ acha_livre()
      if right(M_CLITIP,1) == ","
        M_CLITIP = left(M_CLITIP,len(M_CLITIP)-1)
      endif
-     
+
      store 0 to M_TOTGER
 
      select ANFS02
@@ -5516,7 +5579,7 @@ acha_livre()
      index on str(NFSEMP, 2, 0) + str(NFSMAT, 6, 0)   tag 1 to &M_IND
      index on str(NFSEMP, 2, 0) + str(NFSVLN, 14, 2)  tag 2 to &M_IND
 
-     set index to &M_IND 
+     set index to &M_IND
 
 **** Le as notas fiscais
 
@@ -5551,7 +5614,7 @@ acha_livre()
      endif
 
 *** Emite o relatorio
-  
+
         M_IMPRE = imprelaser()
 
         if M_IMPRE = "N"
@@ -5571,22 +5634,22 @@ acha_livre()
                     M_VENPRZ ,;
                     M_SOMPER ,;
                     M_VENANT
-          
+
         select ANFS02
 
         set order to 2
 
         go bottom
-                 
+
         do while !bof()
-                              
+
             PG++
 
             if PG > 1
               eject
             endif
 
-            if M_COMVEN == "V" 
+            if M_COMVEN == "V"
               ? cent_cab(AEMP00->EMPFAN,"VENDAS SINTETICA POR PRODUTOS - TIPOS: " + alltrim(M_TIPCL),"EAGRO21",132)
             else
               ? cent_cab(AEMP00->EMPFAN,"COMPRAS SINTETICA POR PRODUTOS - TIPOS: " + alltrim(M_TIPCL),"EAGRO21",132)
@@ -5599,17 +5662,17 @@ acha_livre()
 *               9999999 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX XXX 999.999 999,999 ###,###,###,###.## ###,###,###,###.## ###,###,###,###.## ###,## ###,###
 
             store 5 to LN
-  
-            do while !bof() 
-               
+
+            do while !bof()
+
               if  LN > 60
                 exit
-              endif 
+              endif
 
-              valorespro(ANFS02->NFSMAT)     
+              valorespro(ANFS02->NFSMAT)
               select ANFS02
 
-              ? " " 
+              ? " "
                ?? str(NFSMAT, 7, 0)
                ?? " "
                ?? pad(zPCADES, 30)
@@ -5621,25 +5684,25 @@ acha_livre()
                ?? transform(NFSQDE,"@E ###,###")
                ?? " "
                ?? transform(NFSVIS,"@E@Z ###,###,###,###.##")
-               ?? " " 
+               ?? " "
                ?? transform(NFSPRZ,"@E@Z ###,###,###,###.##")
                ?? " "
                ?? transform(NFSVLN,"@E@Z ###,###,###,###.##")
                ?? " "
                ?? transform(((NFSVLN/M_TOTGER) * 100),"###.##")
                ?? " "
-      
+
                M_SOMPER = M_SOMPER + ((NFSVLN/M_TOTGER) * 100)
-              
+
                ?? transform(M_SOMPER,"####.##")
 
             LN++
-                                
+
             M_TOTVIS = M_TOTVIS + NFSVIS
             M_TOTPRZ = M_TOTPRZ + NFSPRZ
 
             skip - 1
-         
+
             if inkey() = 27
               if susimp()
                 ? replicate("-", 132)
@@ -5654,7 +5717,7 @@ acha_livre()
       enddo
 
       ? replicate("-", 132)
-      ? space(31) 
+      ? space(31)
         ?? "TOTAL GERAL . . . . . . . . ."
         ?? transform(M_TOTVIS,"@E ###,###,###,###.##")
         ?? " "
@@ -5736,11 +5799,11 @@ if F_CV == "V"
           do while !eof()
 
             select ANFS02
-     
+
             seek str(ME_EMP, 2, 0) + str(ANFS00->NFSMAT, 6, 0)
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ME_EMP
               replace NFSMAT with ANFS00->NFSMAT
             endif
@@ -5750,12 +5813,12 @@ if F_CV == "V"
             if ANFS00->NFSCPG = 1 .or. ANFS00->NFSCPG = 2
               replace NFSVIS with NFSVIS + ANFS00->NFSLIQ + ANFS00->NFSDSP + ANFS00->NFSVIP
               replace NFSVLN with NFSVLN + ANFS00->NFSLIQ + ANFS00->NFSDSP + ANFS00->NFSVIP
-            endif            
+            endif
 
             if ANFS00->NFSCPG > 20
               replace NFSPRZ with NFSPRZ + ANFS00->NFSLIQ + ANFS00->NFSDSP + ANFS00->NFSVIP
               replace NFSVLN with NFSVLN + ANFS00->NFSLIQ + ANFS00->NFSDSP + ANFS00->NFSVIP
-            endif            
+            endif
 
             M_TOTGER = M_TOTGER + ANFS00->NFSLIQ + ANFS00->NFSDSP + ANFS00->NFSVIP
 
@@ -5769,7 +5832,7 @@ if F_CV == "V"
             endif
 
             skip
- 
+
           enddo
 
 
@@ -5830,11 +5893,11 @@ if F_CV == "V"
           do while !eof()
 
             select ANFS02
-     
+
             seek str(ME_EMP, 2, 0) + str(ACUP00->CUPMAT, 6, 0)
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ME_EMP
               replace NFSMAT with ACUP00->CUPMAT
             endif
@@ -5844,12 +5907,12 @@ if F_CV == "V"
 *            if ACUP00->CUPCPG = 1 .or. ACUP00->CUPCPG = 2
               replace NFSVIS with NFSVIS + ACUP00->CUPLIQ
               replace NFSVLN with NFSVLN + ACUP00->CUPLIQ
-*            endif            
+*            endif
 
 *            if ACUP00->CUPCPG > 20
-*              replace NFSPRZ with NFSPRZ + ACUP01->CUPLIQ 
+*              replace NFSPRZ with NFSPRZ + ACUP01->CUPLIQ
 *              replace NFSVLN with NFSVLN + ACUP01->CUPLIQ
-*            endif            
+*            endif
 
             M_TOTGER = M_TOTGER + ACUP00->CUPLIQ
 
@@ -5863,9 +5926,9 @@ if F_CV == "V"
             endif
 
             skip
- 
+
           enddo
- 
+
 
 else
 
@@ -5921,11 +5984,11 @@ else
           do while !eof()
 
             select ANFS02
-     
+
             seek str(ME_EMP, 2, 0) + str(ANFE00->NFEMAT, 6, 0)
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ME_EMP
               replace NFSMAT with ANFE00->NFEMAT
             endif
@@ -5940,7 +6003,7 @@ else
             else
               replace NFSPRZ with NFSPRZ + (M_LIQ + ANFE00->NFEDST + ANFE00->NFEVIP + ANFE00->NFEFRE + ANFE00->NFESUB)
               replace NFSVLN with NFSVLN + (M_LIQ + ANFE00->NFEDST + ANFE00->NFEVIP + ANFE00->NFEFRE + ANFE00->NFESUB)
-            endif            
+            endif
 
             M_TOTGER = M_TOTGER + (M_LIQ + ANFE00->NFEDST + ANFE00->NFEVIP + ANFE00->NFEFRE + ANFE00->NFESUB)
 
@@ -5954,9 +6017,9 @@ else
             endif
 
             skip
- 
+
           enddo
- 
+
 
 endif
 
@@ -5982,11 +6045,11 @@ private M_NFSVLN
         exit
       endif
 
-      valorespro(ANFS01->NFSMAT)     
+      valorespro(ANFS01->NFSMAT)
 
       // M_NFSVLN = M_NFSVLN + ANFS01->NFSVLI // (ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP)
 
-      if ANFS01->NFSMAT # 1 // FRETE 
+      if ANFS01->NFSMAT # 1 // FRETE
         if ANFS01->NFSNATN $ "5.403#5.405"
           M_NFSNATN = ANFS01->NFSNATN
           M_VALSUB += ANFS01->NFSLIQ + ANFS01->NFSVIP
@@ -6000,7 +6063,7 @@ private M_NFSVLN
       select ANFS01
 
       skip
- 
+
     enddo
 
 M_NFSVLN = ANFS00->NFSVLN
@@ -6025,14 +6088,14 @@ private M_NFSVLN
         exit
       endif
 
-      valorespro(ANFS01->NFSMAT)     
+      valorespro(ANFS01->NFSMAT)
 
       M_NFSVLN = M_NFSVLN + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
 
       select ANFS01
 
       skip
- 
+
     enddo
 
     select ANFS00
@@ -6057,7 +6120,7 @@ private M_NFSMIL
       exit
     endif
 
-    valorespro(ANFS01->NFSMAT)     
+    valorespro(ANFS01->NFSMAT)
 
     if zPCAGRP = M_NFSGRP
       M_NFSMIL = M_NFSMIL + calc_dol(ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP, ANFS00->NFSDTE)
@@ -6066,7 +6129,7 @@ private M_NFSMIL
     select ANFS01
 
     skip
- 
+
   enddo
 
 return M_NFSMIL
@@ -6083,11 +6146,11 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
+        M_TELA
 
-                   
+
 select 0         && nfs temporario
-                   
+
 M_IND = ""
 M_INDA = ""
 M_INDB = ""
@@ -6105,17 +6168,17 @@ acha_livre()
                     M_CODINI,;
                     M_CODFIN
 
-     M_MOEDA = " " 
+     M_MOEDA = " "
 
      sombra(14, 35, 19, 72,_SOMBRA_)
      set color to GR/W
-       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-       @ 15, 35 say   "³Periodo Inicial:          a         ³" 
-       @ 16, 35 say   "³        Produto:                    ³" 
-       @ 17, 35 say   "³     Fornecedor:          a         ³" 
-       @ 18, 35 say   "³   Compra/cUsto:                    ³" 
-       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
-     set color to 
+       @ 14, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+       @ 15, 35 say   "³Periodo Inicial:          a         ³"
+       @ 16, 35 say   "³        Produto:                    ³"
+       @ 17, 35 say   "³     Fornecedor:          a         ³"
+       @ 18, 35 say   "³   Compra/cUsto:                    ³"
+       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
+     set color to
 
      SetColor(_COREDICAO_)
      @ 15, 53 get     M_DATA1
@@ -6147,13 +6210,13 @@ acha_livre()
      index on str(NFSEMP, 2, 0) + str(NFSVLN, 14, 2)  tag 2 to &M_IND
 
      set index to &M_IND
-  
+
      select ANFS00
 
      go top
 
         set order to 2
-         
+
         dbseek(str(ME_EMP, 2, 0) + dtos(M_DATA1), .t.)
 
         if str(NFSEMP, 2) + dtos(NFSDTE) > str(ME_EMP, 2) + dtos(M_DATA2) .or. str(NFSEMP, 2) + dtos(NFSDTE) < str(ME_EMP, 2) + dtos(M_DATA1)
@@ -6162,27 +6225,27 @@ acha_livre()
           use
           return ""
         endif
-                
+
         msw("* * * PROCESSANDO ... (ESC) Cancela * * *")
 
         do while !eof()
 
           if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2)
             exit
-          endif 
+          endif
 
-          if NFSCAN = "C" 
+          if NFSCAN = "C"
             skip
             loop
-          endif 
-           
-          if NFSCPG > 2 
+          endif
+
+          if NFSCPG > 2
             if NFSCPG <= 20
               skip
               loop
             endif
-          endif       
-  
+          endif
+
           select ANFS01
 
           dbseek(str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER,.t.)
@@ -6210,11 +6273,11 @@ acha_livre()
             endif
 
             select ANFS02
-     
+
             dbseek(str(ANFS01->NFSEMP, 2, 0) + str(ANFS01->NFSMAT, 6, 0))
 
             if eof()
-              append blank         
+              append blank
               replace NFSEMP with ANFS01->NFSEMP
               replace NFSMAT with ANFS01->NFSMAT
             endif
@@ -6224,12 +6287,12 @@ acha_livre()
             if ANFS00->NFSCPG = 1 .or. ANFS00->NFSCPG = 2
               replace NFSVIS with NFSVIS + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
               replace NFSVLN with NFSVLN + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
-            endif            
+            endif
 
             if ANFS00->NFSCPG > 20
               replace NFSPRZ with NFSPRZ + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
               replace NFSVLN with NFSVLN + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
-            endif            
+            endif
 
             M_TOTGER = M_TOTGER + ANFS01->NFSLIQ + ANFS01->NFSDSP + ANFS01->NFSVIP
             select ANFS01
@@ -6244,15 +6307,15 @@ acha_livre()
             endif
 
             skip
- 
+
           enddo
- 
+
           select ANFS00
- 
+
           skip
 
         enddo
-  
+
         M_IMPRE = impresn()
 
         if M_IMPRE = "N"
@@ -6269,8 +6332,8 @@ acha_livre()
                     M_TOTVIS ,;
                     M_TOTPRZ ,;
                     M_VLRLIQ ,;
-                    M_SOMPER 
-          
+                    M_SOMPER
+
         select ANFS02
 
         set relation to str(NFSMAT, 6, 0)                     into APCA00 ,;
@@ -6279,33 +6342,33 @@ acha_livre()
         set order to 2
 
         go bottom
-                 
+
         do while !bof()
-                              
-            store PG + 1 to  PG 
+
+            store PG + 1 to  PG
 
             if PG > 1
               eject
             endif
 
-            ? cent_cab(AEMP00->EMPFAN,"RELACAO DE MARGEM BRUTA - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21D",132) 
-            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132) 
+            ? cent_cab(AEMP00->EMPFAN,"RELACAO DE MARGEM BRUTA - " + iif(M_MOEDA="R","REAL ","DOLAR"),"EAGRO21D",132)
+            ? cent_cab(M_DATA,dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132)
             ? "*-------*------------------------------------------*-----*--------------*--------------*--------------*--------------*------*------*"
             ? "* PROD  *           DESCRICAO DO PRODUTO           *QTDE * PCO UN CUSTO * TOTAL CUSTO  * PCO UN VENDA *  TOTAL VENDA *% MAR * % SFA*"
             ? "*-------*------------------------------------------*-----*--------------*--------------*--------------*--------------*------*------*"
 *               99999.9 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 99999 ###,###,###.## ###,###,###.## ###,###,###.## ###,###,###.## ###.## ###.##
 
             store 5 to LN
-  
-            do while !bof() 
-               
+
+            do while !bof()
+
               if  LN > 60
                 exit
-              endif 
+              endif
 
               M_VALOR = iif(M_MOEDA=="C",ASLD00->SLDCPA,ASLD00->SLDCUS)
 
-              ? " " 
+              ? " "
                ?? transform(str(NFSMAT, 7, 0),"@R 9999999")
                ?? " "
                ?? pad(zPCADES , 37)
@@ -6317,21 +6380,21 @@ acha_livre()
                ?? transform((M_VALOR * NFSQDE),"@E@Z ###,###,###.##")
                ?? " "
                ?? transform(((NFSVIS+NFSPRZ)/NFSQDE),"@E@Z ###,###,###.##")
-               ?? " " 
+               ?? " "
                ?? transform((NFSVIS+NFSPRZ),"@E@Z ###,###,###.##")
-               ?? " " 
+               ?? " "
                ?? transform(100-(M_VALOR/((NFSVIS+NFSPRZ)/NFSQDE) * 100),"###.##")
-               ?? " " 
+               ?? " "
                ?? transform(((NFSVLN/M_TOTGER) * 100),"###.##")
-      
+
             LN = LN + 1
-                                
+
             M_TOTVIS = M_TOTVIS + NFSVIS
             M_TOTPRZ = M_TOTPRZ + NFSPRZ
             M_VLRLIQ = M_VLRLIQ + (NFSVIS+NFSPRZ) - (M_VALOR * NFSQDE)
 
             skip - 1
-         
+
             if inkey() = 27
               if susimp()
                 ? replicate("-", 132)
@@ -6346,7 +6409,7 @@ acha_livre()
       enddo
 
       ? replicate("-", 132)
-      ? space(01) 
+      ? space(01)
         ?? "TOTAL GERAL ... VISTA: "
         ?? transform(M_TOTVIS,"@E ###,###,###.##")
         ?? " PRAZO: "
@@ -6366,7 +6429,7 @@ desliga()
 return ""
 
 *****************
-function LISNFS_K                      && controle de despachos      
+function LISNFS_K                      && controle de despachos
 *****************
 
 private M_TOTAL ,;
@@ -6383,21 +6446,21 @@ private M_TOTAL ,;
                M_NCOP
 
     store AEMP00->EMPSER to M_SER1,;
-                            M_SER2   
+                            M_SER2
 
     store space(30) to M_NFSOBS,;
                        M_NFSCON
 
      sombra(14, 40, 20, 68,_SOMBRA_)
      set color to GR/W
-       @ 14, 40 say                   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-       @ 15, 40 say                   "³   Nota Inicial:           ³" 
-       @ 16, 40 say                   "³          Final:           ³" 
-       @ 17, 40 say                   "³            A/C:           ³" 
-       @ 18, 40 say                   "³    Observacoes:           ³" 
-       @ 19, 40 say                   "³  Nro de Copias:           ³" 
-       @ 20, 40 say                   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
-     set color to 
+       @ 14, 40 say                   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+       @ 15, 40 say                   "³   Nota Inicial:           ³"
+       @ 16, 40 say                   "³          Final:           ³"
+       @ 17, 40 say                   "³            A/C:           ³"
+       @ 18, 40 say                   "³    Observacoes:           ³"
+       @ 19, 40 say                   "³  Nro de Copias:           ³"
+       @ 20, 40 say                   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
+     set color to
 
      SetColor(_COREDICAO_)
      @ 15, 58 get     M_NFS1 picture "######"
@@ -6417,10 +6480,10 @@ private M_TOTAL ,;
      select ANFS00
 
      set order to 1
-         
+
      dbseek(str(ME_EMP, 2, 0) + str(M_NFS1, 6, 0) + M_SER1,.t.)
 
-     if str(NFSEMP, 2, 0) + str(NFSNUM, 6, 0) + NFSSER > str(ME_EMP, 2, 0) + str(M_NFS2) + M_SER2 
+     if str(NFSEMP, 2, 0) + str(NFSNUM, 6, 0) + NFSSER > str(ME_EMP, 2, 0) + str(M_NFS2) + M_SER2
        msg( "* * * NADA A SER LISTADO NO INTERVALO * * *")
        return ""
      endif
@@ -6433,11 +6496,11 @@ private M_TOTAL ,;
 
      do while !eof()
 
-       if str(NFSEMP, 2, 0) + str(NFSNUM, 6, 0) + NFSSER  > str(ME_EMP, 2, 0) + str(M_NFS2) + M_SER2  
+       if str(NFSEMP, 2, 0) + str(NFSNUM, 6, 0) + NFSSER  > str(ME_EMP, 2, 0) + str(M_NFS2) + M_SER2
          go bottom
          skip
          loop
-       endif 
+       endif
 
        if !ANFS00->NFSVOL == "S"
          skip
@@ -6445,58 +6508,58 @@ private M_TOTAL ,;
        endif
 
        for C = 1 to M_NCOP
-   
+
          for L = 1 to 10
            ?
          next
- 
+
          ? space(17)
 
           valorescli(ANFS00->NFSCLI)
           ATRA00->(dbseek(str(ANFS00->NFSTRA, 3, 0)))
 
           ?? zCLINOM
- 
+
          ?
          ? space(15)
           ?? zCLIEND2
-  
+
          ?
-         ? space(08)       
+         ? space(08)
           ?? strzero(zCLICEP2, 5, 0)
           ?? "-"
           ?? strzero(zCLICCL2, 3, 0)
           ?? space(11)
           ?? zCLIMUN2
           ?? space(15)
-          ?? zCLIUF2   
-   
+          ?? zCLIUF2
+
          ?
          ? space(08) +  M_NFSCON
          ?
          ? space(08) + M_NFSOBS
          ?
          ? space(22) + ATRA00->TRANOM
-         ? 
+         ?
          ? space(10)
-          ?? strzero(ANFS00->NFSNUM, 6, 0) 
+          ?? strzero(ANFS00->NFSNUM, 6, 0)
           ?? space(02)
-          ?? ANFS00->NFSSER  
+          ?? ANFS00->NFSSER
           ?? space(12)
           ?? str(ANFS00->NFSITE, 5, 0)
           ?? " "
           ?? pad(ANFS00->NFSESP, 10)
           ?? space(09)
-          ?? substr(dtoc(NFSDTE), 1, 2) + space(02) +  substr(dtoc(NFSDTE), 4, 2) + space(03) + substr(dtoc(NFSDTE), 7, 2) 
-  
+          ?? substr(dtoc(NFSDTE), 1, 2) + space(02) +  substr(dtoc(NFSDTE), 4, 2) + space(03) + substr(dtoc(NFSDTE), 7, 2)
+
           eject
-        
-       next   && C 
-     
+
+       next   && C
+
        select ANFS00
 
        skip
-               
+
        if inkey() = 27
          if susimp()
            go bottom
@@ -6522,8 +6585,8 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
-                   
+        M_TELA
+
     rodape("FATURAMENTO","NOTA",M_FAN,"EAGRO21","Mem: " + str(memory(0), 5),M_EMP)
 
     store date() to M_DATA1 ,;
@@ -6536,15 +6599,15 @@ private M_TOTAL ,;
                     M_CODFIN,;
                     M_NFSVEN
 
-     M_MOEDA = "R" 
+     M_MOEDA = "R"
      M_ENTRADA = "S"
 
      sombra(13, 35, 15, 72,_SOMBRA_)
      set color to GR/W
-       @ 13, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-       @ 14, 35 say   "³Periodo Inicial:          a         ³" 
-       @ 15, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
-     set color to 
+       @ 13, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+       @ 14, 35 say   "³Periodo Inicial:          a         ³"
+       @ 15, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
+     set color to
 
      SetColor(_COREDICAO_)
      @ 14, 53 get     M_DATA1
@@ -6555,7 +6618,7 @@ private M_TOTAL ,;
      M_DATA4 = M_DATA2
 
      M_RESUMO = { }
-    
+
      do while M_DATA4 # M_DATA3
 
       aadd(M_RESUMO,{M_DATA3,0,0,0})
@@ -6572,7 +6635,7 @@ private M_TOTAL ,;
 *M_RESUMO = { }
 
 for AAA = 1 to 2
-      
+
      if AAA = 2
        M_ENTRADA = "E"
      endif
@@ -6583,16 +6646,16 @@ for AAA = 1 to 2
        go top
        dbseek(str(ME_EMP, 2, 0) + dtos(M_DATA1),.t.)
        select ANFS00
-       set relation to NFSNATN into AFIS00 
+       set relation to NFSNATN into AFIS00
      else
        select ANFS00
        set relation to
        select ANFE00
-       set order to 2 
+       set order to 2
        go top
        dbseek(str(ME_EMP, 2, 0) + dtos(M_DATA1),.t.)
        select ANFE00
-       set relation to NFENATN into AFIS00 
+       set relation to NFENATN into AFIS00
      endif
 
      do while !eof()
@@ -6603,14 +6666,14 @@ for AAA = 1 to 2
            go bottom
            skip
            loop
-         endif 
+         endif
        else
          msw("* * * PROCESSANDO ..." + dtoc(NFEDTR) + " * * *")
          if str(NFEEMP, 2, 0) + dtos(NFEDTR) > str(ME_EMP, 2, 0) + dtos(M_DATA2)
            go bottom
            skip
            loop
-         endif 
+         endif
        endif
 
        if M_ENTRADA == "S"
@@ -6620,17 +6683,17 @@ for AAA = 1 to 2
          endif
          if !NFSCAN = "C"
            M_NFSVLN = calc_nfs()
-           select ANFS00 
+           select ANFS00
             for PES = 1 to len(M_RESUMO)
              if M_RESUMO[PES,1] = NFSDTE
                if NFSNATN $ "1.202#2.202"  // devolucao
                  M_RESUMO[PES,3] += NFSVIC
                  M_RESUMO[PES,4] += M_NFSVLN
-               else 
+               else
                  if !NFSNATN $ "1.910#2.910"    // se nao for simples
                    M_RESUMO[PES,3] += NFSVIC
                    M_RESUMO[PES,2] += M_NFSVLN
-                 endif 
+                 endif
                endif
              endif
            next
@@ -6650,10 +6713,10 @@ for AAA = 1 to 2
          select ANFS00
        else
          select ANFE00
-       endif 
+       endif
 
-       skip  
-         
+       skip
+
      enddo
 
   next
@@ -6676,14 +6739,14 @@ for AAA = 1 to 2
                     M_TOT2,;
                     M_TOT3
 
-            store PG + 1 to  PG 
+            store PG + 1 to  PG
 
             if PG > 1
               eject
             endif
 
-            ? cent_cab(AEMP00->EMPFAN,"F A T U R A M E N T O","EAGRO21",114) 
-            ? cent_cab(M_DATA,"PEDIODO: " + dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),114) 
+            ? cent_cab(AEMP00->EMPFAN,"F A T U R A M E N T O","EAGRO21",114)
+            ? cent_cab(M_DATA,"PEDIODO: " + dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),114)
             ? "+----------------+---------------+---------------+---------------+---------------+---------------+---------------+"
             ? "| DATA           |  FARURAMENTO  |   ACUMULADO   | ICMS S/VENDAS |   ACUMULADO   |  DEVOLUCAO    |  ACUMULADO    |"
             ? "+----------------+---------------+---------------+---------------+---------------+---------------+---------------+"
@@ -6700,7 +6763,7 @@ for AAA = 1 to 2
               M_TOT2 += M_RESUMO[AAA,3]
               M_TOT3 += M_RESUMO[AAA,4]
 
-              ? "| " 
+              ? "| "
               ?? M_RESUMO[AAA,1]
               ?? " "
               ?? left(diasem(M_RESUMO[AAA,1]),3)
@@ -6714,13 +6777,13 @@ for AAA = 1 to 2
               ?? transform(M_TOT2,"@R 9999,999.99")  // FATURAMENTO
               ?? "  |  "
               ?? transform(M_RESUMO[AAA,4],"@R 9999,999.99")  // DEVOLUCAO
-              ?? "  |  " 
+              ?? "  |  "
               ?? transform(M_TOT3,"@R 9999,999.99")  // FATURAMENTO
-              ?? "  |" 
+              ?? "  |"
             next
             set century off
             ? "+----------------+---------------+---------------+---------------+---------------+---------------+---------------+"
-            ?? chr(18)             
+            ?? chr(18)
             ?
             ? transform(M_TOT1,"@R 9999,999.99") + " (+) Faturamento Bruto"
             ? transform(M_TOT3,"@R 9999,999.99") + " (-) Devolucao"
@@ -6737,7 +6800,7 @@ return ""
 function MONTA_RES
 ******************
 
-  
+
   valorescli(ANFS00->NFSCLI)
 
 if ANFS00->NFSCPG > 2 .and. ANFS00->NFSCPG <= 20
@@ -6826,9 +6889,9 @@ LOCAL aBlocks1 := {}
 
   aLastPaint1 := WvtSetBlocks( aBlocks1 )
 
-private  M_NFSEMP ,;  
+private  M_NFSEMP ,;
          M_NFSCLI ,;
-         M_NFSDTE 
+         M_NFSDTE
 
     do while .t.
 
@@ -6865,7 +6928,7 @@ private  M_NFSEMP ,;
          endif
 
          select ANFS00
- 
+
          if !rlock()
            msg("* * * (ANFS00) REGISTRO SENDO USADO * * *")
            loop
@@ -6880,11 +6943,11 @@ private  M_NFSEMP ,;
            loop
          endif
 
-   M_HIS1 = space(50) 
-   M_HIS2 = space(50) 
-   M_HIS3 = space(50) 
-   M_HIS4 = space(50) 
-   M_HIS5 = space(50) 
+   M_HIS1 = space(50)
+   M_HIS2 = space(50)
+   M_HIS3 = space(50)
+   M_HIS4 = space(50)
+   M_HIS5 = space(50)
 
 sombra(08, 15, 14, 66,_SOMBRA_)
 
@@ -6917,7 +6980,7 @@ do while .t.
 enddo
 
 MS = strzero(ME_EMP,2)
-AFIS00->(dbseek(ANFS00->NFSNATN)) 
+AFIS00->(dbseek(ANFS00->NFSNATN))
 
          msw("* * * CANCELANDO NOTA FISCAL * * *")
 
@@ -6926,14 +6989,14 @@ AFIS00->(dbseek(ANFS00->NFSNATN))
          if !rlock()
            msg("* * * (ANFS00) REGISTRO SENDO USADO * * *")
            loop
-         endif       
+         endif
 
          select ANFS01
 
          dbseek(str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER,.t.)
 
          do while !eof()
-  
+
            if !str(NFSEMP, 2, 0) + str(NFSNUM, 6, 0) + NFSSER == str(ANFS00->NFSEMP, 2, 0) + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER
              exit
            endif
@@ -6961,7 +7024,7 @@ AFIS00->(dbseek(ANFS00->NFSNATN))
 
            select AKAR00
 
-           dbseek(str(ANFS01->NFSEMP, 2, 0) + str(ANFS01->NFSMAT, 6, 0) + dtos(ANFS00->NFSDTE) + ANFS00->NFSNATN + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER,.t.)      
+           dbseek(str(ANFS01->NFSEMP, 2, 0) + str(ANFS01->NFSMAT, 6, 0) + dtos(ANFS00->NFSDTE) + ANFS00->NFSNATN + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER,.t.)
 
            if str(ANFS01->NFSEMP, 2, 0) + str(ANFS01->NFSMAT, 6, 0) + dtos(ANFS00->NFSDTE) + ANFS00->NFSNATN + str(ANFS00->NFSNUM, 6, 0) + ANFS00->NFSSER == str(KAREMP, 2, 0) +  str(KARMAT, 6, 0) + dtos(KARDTA) + KARFISN + str(KARDOC, 6, 0) + KARSER
              elimina()
@@ -6975,15 +7038,15 @@ AFIS00->(dbseek(ANFS00->NFSNATN))
                unlock
                exit
              else
-               msw("* * * (ANFS01) REGISTRO SENDO USADO * * *") 
+               msw("* * * (ANFS01) REGISTRO SENDO USADO * * *")
              endif
              if lastkey()=17
                exit
              endif
            enddo
 
-           skip    
- 
+           skip
+
          enddo
 
          select ADCR00
@@ -7001,7 +7064,7 @@ AFIS00->(dbseek(ANFS00->NFSNATN))
 
          select ANFS00
 
-         do while .t. 
+         do while .t.
            if rlock()
              replace NFSCAN  with "C"
              unlock
@@ -7026,7 +7089,7 @@ AFIS00->(dbseek(ANFS00->NFSNATN))
                            alltrim(M_HIS3) + " " +;
                            alltrim(M_HIS4) + " " +;
                            alltrim(M_HIS5)
- 
+
        unlock
        exit
      endif
@@ -7060,7 +7123,7 @@ set color to
 return ""
 
 ****************
-function EDNFS01  
+function EDNFS01
 ****************
 
   setcolor("N/W*")
@@ -7093,7 +7156,7 @@ function EDNFS01
 return ""
 
 ****************
-function EDNFS02  
+function EDNFS02
 ****************
 
      SetColor(_COREDICAO_)
@@ -7116,7 +7179,7 @@ function EDNFS02
     @ 07, 19 get     M_NFSPOR picture "###"     valid vernfs23(.f.)
     @ 07, 30 get     M_NFSVEN picture "###"     valid vernfs11()
     @ 07, 39 get     M_NFSVOL picture "@!"      valid(M_NFSVOL $ "SN"+chr(05))
-    @ 07, 47 get     M_NFSDTS                   
+    @ 07, 47 get     M_NFSDTS
     read
 
 return ""
@@ -7199,7 +7262,7 @@ parameters SQ,R
 
     set color to I
       for S = SQ to len(M_NFSMAT)
-        valorespro(M_NFSMAT[S,3])     
+        valorespro(M_NFSMAT[S,3])
         @ R, 05 say   M_NFSMAT[S, 1]            picture "##"
         @ R, 08 say   M_NFSMAT[S, 3]            picture "######"
         @ R, 15 say   M_NFSMAT[S, 4]            picture "########"
@@ -7216,44 +7279,44 @@ parameters SQ,R
 return ""
 
 ****************
-function MSNFS03  
+function MSNFS03
 ****************
 
   set color to I
-    @ 04, 15 say     NFSNUM picture "######"  
-    @ 04, 22 say     NFSSER picture "@!"      
-    @ 04, 25 say     NFSTDC picture "@!"    
+    @ 04, 15 say     NFSNUM picture "######"
+    @ 04, 22 say     NFSSER picture "@!"
+    @ 04, 25 say     NFSTDC picture "@!"
     @ 04, 30 say     NFSDOC picture "######"
-    @ 04, 37 say     NFSDSE picture "@!"    
+    @ 04, 37 say     NFSDSE picture "@!"
 
-    @ 04, 46 say     NFSCPG picture "###"   
-    @ 04, 64 say     NFSVLD picture "#########.##"             
+    @ 04, 46 say     NFSCPG picture "###"
+    @ 04, 64 say     NFSVLD picture "#########.##"
 
     @ 05, 15 say     NFSNATN
-    @ 05, 30 say     NFSDTE                 
-    @ 05, 47 say     NFSCLI picture "#######" 
-    @ 05, 64 say     NFSFRE picture "#########.##"             
+    @ 05, 30 say     NFSDTE
+    @ 05, 47 say     NFSCLI picture "#######"
+    @ 05, 64 say     NFSFRE picture "#########.##"
 
-    @ 06, 15 say     NFSMEM picture "@!@S25" 
-    @ 06, 47 say     NFSTRA picture "###"   
+    @ 06, 15 say     NFSMEM picture "@!@S25"
+    @ 06, 47 say     NFSTRA picture "###"
     @ 06, 51 say     NFSFRC picture "@!"
 
-    @ 07, 15 say     NFSCPL picture "@!"    
+    @ 07, 15 say     NFSCPL picture "@!"
     @ 07, 19 say     NFSPOR picture "###"
-    @ 07, 30 say     NFSVEN picture "###"   
-    @ 07, 47 say     NFSDTS                   
-    @ 07, 64 say     NFSDSP picture "#########.##" 
-  setcolor("GR+/N") 
+    @ 07, 30 say     NFSVEN picture "###"
+    @ 07, 47 say     NFSDTS
+    @ 07, 64 say     NFSDSP picture "#########.##"
+  setcolor("GR+/N")
     if left(NFSNATN,1) > "4"
       if BUSCAREGISTRO("ACLI00",1,{str(ANFS00->NFSCLI,7,0)},"SELECT")
         @ 21, 6 say pad(ACLI00->CLINOM,40)
-      endif   
+      endif
      else
       if BUSCAREGISTRO("AFOR00",1,{str(ANFS00->NFSCLI,7,0)},"SELECT")
         @ 21, 6 say pad(AFOR00->FORNOM,40)
       endif
     endif
-  set color to 
+  set color to
 
   select ANFS00
 
@@ -7276,12 +7339,12 @@ private L        ,;
 
     store  0 to LN       ,;
                 M_NFSVLM ,;
-                M_NFSVLS 
+                M_NFSVLS
 
     BUSCAREGISTRO("ANFS01",1,{str(M_NFSEMP, 2, 0),str(M_NFSNUM, 6, 0),aspas(M_NFSSER)},"SELECT")
 
     do while !eof()
-    
+
         zPCALOT = " "
         zPCAMAT = 0
         zPCADES = space(40)
@@ -7293,7 +7356,7 @@ private L        ,;
         endif
 
         select ANFS01
-        
+
         set color to I
           @ L, 05 say   NFSSEQ            picture "##"
           @ L, 08 say   NFSMAT            picture "######"
@@ -7311,7 +7374,7 @@ private L        ,;
           lpnfs01()
           L=10
         endif
- 
+
         skip
 
         L = L + 1
@@ -7351,7 +7414,7 @@ private L        ,;
    @ 16, 45 say NFSBIC                   picture "@E ###,###,###.##"
    @ 17, 45 say NFSVIC                   picture "@E ###,###,###.##"
  set color to
- 
+
  msg("* * * Tecle (ENTER) * * *")
 
 * WVT_restscreen(01, 01, 23, 81, M_TELA)
@@ -7371,7 +7434,7 @@ set color to I
   for K = 11 to 19
     @ K, 05 say "                                                                       "
   next &&  K
-set color to 
+set color to
 
 return ""
 
@@ -7413,7 +7476,7 @@ function APRNFS                       && apuracao da nfs
    @ 16, 45 say M_NFSBIC                       picture "@E ###,###,###.##"
    @ 17, 45 say M_NFSVIC                       picture "@E ###,###,###.##"
  set color to
- 
+
  msg("* * * Tecle (ENTER) * * *")
 
  WvtSetBlocks( aLastPaint5 )
@@ -7439,7 +7502,7 @@ function VERNFS1                       && procura cliente
    endif
 
     if left(M_NFSNATN,1) > "4"
-      if M_NFSCLI = 0 
+      if M_NFSCLI = 0
         funcli()
       endif
       if !valorescli(M_NFSCLI)
@@ -7463,7 +7526,7 @@ function VERNFS1                       && procura cliente
       M_CLIIES2  = zCLIIES2
       M_CLIIBGE  = zCLICDM2
       M_CLICGC2  = zCLICGC1
-      M_CLINOM   = zCLINOM 
+      M_CLINOM   = zCLINOM
       M_CLIEND2  = zCLIEND2
       M_CLINRO2  = zCLINRO2
       M_CLIUF2   = zCLIUF2
@@ -7494,14 +7557,14 @@ function VERNFS1                       && procura cliente
           do while .t.
             M_ESCOLHA = alert("INFORME CORRETAMENTE;;OS PRODUTOS SAO PARA;CONSUMO OU REVENDA;;",{"Escolha","Consumo","Revenda"})
             if M_ESCOLHA > 1
-              select ACLI00 
+              select ACLI00
               do while .t.
                 if rlock()
                   replace REVENDA with iif(M_ESCOLHA = 3,"S","N")
                   unlock
                   exit
                 endif
-              enddo 
+              enddo
               M_CLIREV = REVENDA
               exit
             endif
@@ -7523,22 +7586,22 @@ function VERNFS1                       && procura cliente
       endif
       msg(rtrim(FORNOM) + " - " + rtrim(FORMUN) + " " + FOREST)
       M_CLIIES2  = FORIES
-      M_CLICGC2  = FORCGC 
-      M_CLINOM   = FORNOM 
-      M_CLIEND2  = FOREND 
+      M_CLICGC2  = FORCGC
+      M_CLINOM   = FORNOM
+      M_CLIEND2  = FOREND
       M_CLINRO2  = FORNRO
       M_CLIUF2   = FOREST
-      M_CLIBAI1  = FORBAI 
+      M_CLIBAI1  = FORBAI
       M_CLICEP1  = val(left(FORCEP, 5))
       M_CLICCL1  = val(right(FORCEP, 3))
       M_CLIMUN1  = FORMUN
       M_CLIIBGE  = FORCDM
-      M_CLIBAI2  = FORBAI 
+      M_CLIBAI2  = FORBAI
       M_CLICEP2  = val(left(FORCEP, 5))
       M_CLICCL2  = val(right(FORCEP, 3))
       M_CLIMUN2  = FORMUN
 
-      M_CLIBAI3  = FORBAI 
+      M_CLIBAI3  = FORBAI
       M_CLICEP3  = val(left(FORCEP, 5))
       M_CLICCL3  = val(right(FORCEP, 3))
       M_CLIMUN3  = FORMUN
@@ -7563,13 +7626,13 @@ function VERNFS1                       && procura cliente
       else
         if !M_NFSNATN $ "5.102"
           M_NFSNATN = "5.102"
-        endif 
+        endif
       endif
     endif
 
-    set color to I 
+    set color to I
       @ 05, 15 say     M_NFSNATN
-    set color to 
+    set color to
 
 
     if left(M_NFSNATN,1) > "4"
@@ -7584,7 +7647,7 @@ function VERNFS1                       && procura cliente
       endif
     endif
 
-return .t.    
+return .t.
 
 ****************
 function VERCLINESTLE                       && procura cliente
@@ -7624,7 +7687,7 @@ setcolor("GR+/BG+,GR+/BG+")
 setcolor("")
 
 do while .t.
-  
+
   SetColor(_COREDICAO_)
   @ 10, 25 get M_TRANOM picture "@!"
   @ 11, 25 get M_TRAEND picture "@!"
@@ -7693,7 +7756,7 @@ function VERNFS3                       && ve natureza
         @ 24, col() get M_NFSDEV1 picture "999999"
         @ 24, col()+1 get M_NFSSDE1 picture "@!"
         read
-        
+
         if !BUSCAREGISTRO("ANFS00",1,{str(M_NFSEMP, 2, 0),str(M_NFSDEV1, 6, 0),aspas(M_NFSSDE1)},"SELECT")
           msg("* * * NOTA FISCAL NAO CADASTRADA * * *")
           restore get from M_GETANT
@@ -7708,8 +7771,8 @@ function VERNFS3                       && ve natureza
         M_NFSREF = left(ANFS00->NFSID,44)
       else
         M_NFSREF = "ECF"
-        nCUPCCF = 0 
-        nCUPCOO = 0 
+        nCUPCCF = 0
+        nCUPCOO = 0
         @ 24, 00 say "Cupom Fiscal              COO:                "
      SetColor(_COREDICAO_)
         @ 24, 31 get nCUPCOO picture "999999" valid nCUPCOO > 0
@@ -7719,7 +7782,7 @@ function VERNFS3                       && ve natureza
       restore get from M_GETANT
     endif
 
-    if M_NFSNATN $ "5.202#6.202#5.929#5.918#5.413#5.411#" 
+    if M_NFSNATN $ "5.202#6.202#5.929#5.918#5.413#5.411#"
       save get to M_GETANT
       if M_NFSNATN $ "#5.929#"
         @ 24, 00 say "Numero do Cupom Fiscal: "
@@ -7789,7 +7852,7 @@ M_TELA = savescreen(08, 10, 16, 73)
 setcolor("")
 
 do while .t.
-  
+
   SetColor(_COREDICAO_)
   @ 09, 11 get M_HIS[1] picture "@!"
   @ 10, 11 get M_HIS[2] picture "@!"
@@ -7898,10 +7961,10 @@ function VERNFS6                       && procura produto
     @ LN, 24 get M_PCADES picture "@!@S30"
     read
     select APCA00
-    do while .t. 
+    do while .t.
       if rlock()
         replace PCADES   with M_PCADES
-        exit 
+        exit
       else
         msw("* * * (APCA00) REGISTRO SENDO USADO * * *")
       endif
@@ -8009,14 +8072,14 @@ function VERNFS8                       && quantidade * valor unitario
   if M_NFSNATN $ "6.152#5.152#5.202#5.411##6.202#1.152#2.152#1.202#2.202#1102#2.202"
     if M_NFSMAT[SQ, 5] < ASLD00->SLDCUS
        msg("* * * PRECO MENOR QUE CUSTO * * *")
-    endif 
+    endif
   endif
 
   M_NFSMAT[SQ,6] = (M_NFSMAT[SQ,5] * M_NFSMAT[SQ,4])
 
   set color to I
     @ LN, 66 say     M_NFSMAT[SQ,6] picture "#######.##"
-  set color to 
+  set color to
 
 return .t.
 
@@ -8034,7 +8097,7 @@ function VERNFS9                       && valor > 0
 
 return .t.
 
-***************** 
+*****************
 function VERNFS10                      && condicao de pagamento
 *****************
 
@@ -8055,7 +8118,7 @@ function VERNFS10                      && condicao de pagamento
 
 return .t.
 
-*************** 
+***************
 function VERINDD
 ***************
 
@@ -8064,7 +8127,7 @@ function VERINDD
   endif
 
   if M_NFSIND = 0
-    funind() 
+    funind()
     return .f.
   endif
 
@@ -8080,7 +8143,7 @@ function VERINDD
 
 return .t.
 
-*************** 
+***************
 function VERIND1D
 ***************
 
@@ -8104,15 +8167,15 @@ function VERIND1D
 
 return .t.
 
-**************** 
+****************
 function VERNFS11                      && procura vendedor
-**************** 
+****************
 
   if lastkey() = 5
     return .t.
   endif
 
-  if M_NFSVEN = 0 
+  if M_NFSVEN = 0
     return .f.
   endif
 
@@ -8124,19 +8187,19 @@ function VERNFS11                      && procura vendedor
   endif
 
   msg(rtrim(VENNOM) + " - " + rtrim(VENMUN) + " " + VENEST)
- 
 
-return .t.    
 
-**************** 
+return .t.
+
+****************
 function VERNFS12                      && procura transportadora
-**************** 
+****************
 
     if lastkey() = 5
         return .t.
     endif
 
-    if M_NFSTRA = 0 
+    if M_NFSTRA = 0
         return .f.
     endif
 
@@ -8177,10 +8240,10 @@ function VERNFS12                      && procura transportadora
     M_TRAIES = TRAIES
 
 
-return .t.    
+return .t.
 
 *****************
-function VERNFS13                      && Embalagem     
+function VERNFS13                      && Embalagem
 *****************
 lOCAL aBlocks2 := {}
 aLastPaint6 := WvtSetBlocks( aBlocks2 )
@@ -8197,7 +8260,7 @@ setcolor("B/W")
   @ 12, 19 say  "Especie   :                              "
   @ 13, 19 say  "Peso Bruto:         Peso Liquido:        "
 do while .t.
-  
+
   SetColor(_COREDICAO_)
   @ 10, 31 get M_NFSMAR picture "@!"
   @ 11, 31 get M_NFSNEB picture "@!"
@@ -8205,7 +8268,7 @@ do while .t.
   @ 12, 31 get M_NFSESP picture "@!"
   @ 13, 31 get M_NFSPRB picture "####.##"
   @ 13, 53 get M_NFSPLQ picture "####.##"
-  read 
+  read
 
   msg("* * * (ENTER) Continua  (PgDn) Sai * * *")
 
@@ -8216,7 +8279,7 @@ enddo
 
 WvtSetBlocks( aLastPaint6 )
 restscreen(09, 18, 15, 63, M_TELA)
-      
+
 return ""
 
 *****************
@@ -8242,7 +8305,7 @@ function VERNFS15
      return .t.
   endif
 
-  if !M_NFSFRC $ "1#2" 
+  if !M_NFSFRC $ "1#2"
     msg("Frete por Conta (1) Emitente (2) Destinatario * * *")
     return .f.
   endif
@@ -8251,7 +8314,7 @@ return .t.
 
 
 *****************
-function VERNFS19                       
+function VERNFS19
 *****************
 
   if lastkey()=5
@@ -8276,7 +8339,7 @@ function VERNFS19
     endif
   endif
 
-return .t.    
+return .t.
 
 *****************
 function VERNFS20
@@ -8287,7 +8350,7 @@ function VERNFS20
   endif
 
 if M_NFSTDC = "ORC"
-  if M_NFSDOC = 0 
+  if M_NFSDOC = 0
     return .t.
   endif
 
@@ -8305,12 +8368,12 @@ if M_NFSTDC = "ORC"
   M_NFSTRA = PEDTRA
 else
   if M_NFSTDC = "REQ"
-    if M_NFSDOC = 0 
+    if M_NFSDOC = 0
       return .t.
     endif
-    select AREQ00                        && seleciona arquivo de pedidos mestre 
+    select AREQ00                        && seleciona arquivo de pedidos mestre
     if !dbseek(str(ME_EMP, 2, 0) + str(M_NFSDOC, 6, 0) + M_NFSDSE)
-      msg("* * * REQUISICAO NAO CADASTRADA * * *") 
+      msg("* * * REQUISICAO NAO CADASTRADA * * *")
       return .f.
     endif
     if REQNFS > 0
@@ -8324,12 +8387,12 @@ else
     M_NFSFRC = REQFRC
   else
     if M_NFSTDC = "PRE"
-      if M_NFSDOC = 0 
+      if M_NFSDOC = 0
         return .t.
       endif
-      select AORC00                        && seleciona arquivo de pedidos mestre 
+      select AORC00                        && seleciona arquivo de pedidos mestre
       if !dbseek(str(ME_EMP, 2, 0) + str(M_NFSDOC, 6, 0) + M_NFSDSE)
-        msg("* * * PRE-VENDA NAO CADASTRADA * * *") 
+        msg("* * * PRE-VENDA NAO CADASTRADA * * *")
         return .f.
       endif
       if ORCNFS > 0
@@ -8367,7 +8430,7 @@ setcolor("GR+/BG+")
 setcolor("")
 
 do while .t.
-  
+
   SetColor(_COREDICAO_)
   @ 09, 21 get M_CPL[1] picture "@!"
   @ 10, 21 get M_CPL[2] picture "@!"
@@ -8392,7 +8455,7 @@ return ""
 
 *****************
 function VERNFS22                      && consumidor
-***************** 
+*****************
 
 private M_TELA
 
@@ -8411,7 +8474,7 @@ setcolor("GR+/BG+")
 setcolor("")
 
 do while .t.
-  
+
   SetColor(_COREDICAO_)
   @ 10, 25 get M_CLINOM  picture "@!"
   @ 11, 25 get M_CLIEND2 picture "@!"
@@ -8442,10 +8505,10 @@ enddo
         M_NFSNATN = "5.102"
       endif
     endif
-      set color to I 
+      set color to I
         @ 05, 15 say     M_NFSNATN
-      set color to 
-  endif 
+      set color to
+  endif
 
 restscreen(09, 14, 16, 66, M_TELA)
 
@@ -8489,13 +8552,13 @@ function VERNFS23(TIPO)
     endif
 
     if M_SAI = .t.
-      M_NFSAGR = " " 
+      M_NFSAGR = " "
     endif
-  
+
     set key 5 to
   endif
 
-  
+
   if M_NFSPOR == 3  // brasil
     if AEMP00->EMPCGC == "037623347000109" // NUTRI INOVA
       M_HIS[1] = pad("BANCO DO BRASIL",60)
@@ -8525,7 +8588,7 @@ function VERNFS23(TIPO)
     M_HIS[2] = pad("AG. 0286",60)
     M_HIS[3] = pad("C/C 13 002257-0",60)
   endif
-  
+
 return .t.
 
 **************
@@ -8539,14 +8602,14 @@ set key 5 to
 
 return .t.
 
-****************** 
+******************
 function  VERNFS24
 ******************
 
   if lastkey() = 5
     return .t.
   endif
-        
+
   if M_NFSMAT[SQ, 18] < 500.00
     msg("* * * OPERACAO INVALIDA PARA VENDA * * *")
     M_NFSMAT[SQ, 18] = 0
@@ -8569,14 +8632,14 @@ function  VERNFS24
 
 return .t.
 
-****************** 
+******************
 function  VERNFS25
 ******************
 
   if lastkey() = 5
     return .t.
   endif
-        
+
   if M_NFSCLI1 > 0
      M_CODINI = M_NFSCLI1
      M_CODFIN = M_NFSCLI1
@@ -8584,14 +8647,14 @@ function  VERNFS25
 
 return .t.
 
-***************** 
+*****************
 function VERNFS50
 *****************
 
   if lastkey() = 5
     return .t.
   endif
-        
+
   if M_NFSCLI > 0
     M_CODINI = M_NFSCLI
     M_CODFIN = M_NFSCLI
@@ -8625,7 +8688,7 @@ private M_TOTDP ,;
         M_PARC  ,;
         M_TELA  ,;
         M_VALOR
- 
+
 store 0 to M_VLR ,;
            M_RES
 
@@ -8641,7 +8704,7 @@ store 0 to M_VLR ,;
   if !BUSCAREGISTRO("ACPG00",1,{str(M_NFSCPG,3,0)},"SELECT")
     msg("* * * CONDICAO PAGAMENTO NAO CADASTRADA * * *")
     return ""
-  endif    
+  endif
 
   M_VALOR = M_NFSVLN
 
@@ -8658,7 +8721,7 @@ store 0 to M_VLR ,;
     M_DUP[ R ] =  round((M_VALOR * .01) * M_PE[ R ], 2)
     M_VCT[ R ] = M_NFSDTE + M_PR[ R ]
   next &&  R
- 
+
   for R = 1 to M_PARC            && verifica se vencimento e sabado ou domingo
     M_VLR = M_VLR + round(M_DUP[ R ], 2)   && somas as duplicatas
   next &&  R
@@ -8667,8 +8730,8 @@ store 0 to M_VLR ,;
   M_DUP[ M_PARC ] = M_DUP[ M_PARC ] + M_RES
 
   for S = 1 to 6
-    M_S = str(S, 1, 0)      
-    M_DUPDP&M_S = M_DUP[ S ] 
+    M_S = str(S, 1, 0)
+    M_DUPDP&M_S = M_DUP[ S ]
     M_DUPVC&M_S = M_VCT[ S ]
   next && S
 
@@ -8684,7 +8747,7 @@ store 0 to M_VLR ,;
   aLastPaint6 := WvtSetBlocks( aBlocks2 )
 
   do while .t.
- 
+
     nbox(08, 44, 19, 72,"W/W+",.t.)
     setcolor("N/W")
        @ 09, 45 say     "DUP   VCTO       VALOR     "
@@ -8716,13 +8779,13 @@ store 0 to M_VLR ,;
      @ 16, 60 get     M_DUPDP6 picture "#########.##"
      read
 
-     M_TOTDP = ( M_DUPDP1 + M_DUPDP2 + M_DUPDP3 + M_DUPDP4 + M_DUPDP5 + M_DUPDP6 )  
+     M_TOTDP = ( M_DUPDP1 + M_DUPDP2 + M_DUPDP3 + M_DUPDP4 + M_DUPDP5 + M_DUPDP6 )
 
-     if !str(M_NFSVLN, 12, 2) == str(M_TOTDP, 12, 2) 
+     if !str(M_NFSVLN, 12, 2) == str(M_TOTDP, 12, 2)
         msg(str(M_NFSVLN, 12, 2) + "* * * SOMA DE DUPLICATA NAO BATE COM A NOTA * * *")
          if lastkey()=529
            exit
-         endif 
+         endif
         loop
      endif
 
@@ -8771,7 +8834,7 @@ aBoletos = { }
 
 M_CPGPAR = 0
 
-for S = 1 to 6 
+for S = 1 to 6
   M_S = strzero(S, 1, 0)
   if M_DUPDP&M_S > 0
     M_CPGPAR = M_CPGPAR + 1
@@ -8855,7 +8918,7 @@ else
   // se imprime na impressora
 
   private VAL_EXT[ 3 ]
-  declare VAL_EXT[ 3 ] 
+  declare VAL_EXT[ 3 ]
 
   if len(aBoletos) > 0
     set printer to "RELATO.RPT"
@@ -8863,7 +8926,7 @@ else
     set console off
     ?? chr(18)
     ?? chr(27) + "G"
-    
+
     sqlCAMPO = {}
     sqlCHAVE =  {}
     sqlARQUI = {"ADCR00","SELECT"}
@@ -8926,10 +8989,10 @@ sombra(11, 60, 16, 72,_SOMBRA_)
 painel(11, 60, 16, 72,"W+/BG","N/BG")
 
 set color to W+/BG,W+/N
-  @ 12, 61 prompt "  Emissao  " POSITION 3 HIGHLITE R/BG     
-  @ 13, 61 prompt "  Alterar  " POSITION 4 HIGHLITE R/BG     
-  @ 14, 61 prompt "  Incluir  " POSITION 4 HIGHLITE R/BG     
-  @ 15, 61 prompt "  Excluir  " POSITION 4 HIGHLITE R/BG     
+  @ 12, 61 prompt "  Emissao  " POSITION 3 HIGHLITE R/BG
+  @ 13, 61 prompt "  Alterar  " POSITION 4 HIGHLITE R/BG
+  @ 14, 61 prompt "  Incluir  " POSITION 4 HIGHLITE R/BG
+  @ 15, 61 prompt "  Excluir  " POSITION 4 HIGHLITE R/BG
 menu to M_OPC
 set color to
 
@@ -8952,10 +9015,10 @@ sombra(11, 60, 16, 72,_SOMBRA_)
 painel(11, 60, 16, 72,"W+/BG","N/BG")
 
 set color to W+/BG,W+/N
-  @ 12, 61 prompt "  Regrava  " POSITION 3 HIGHLITE R/BG     
-  @ 13, 61 prompt "  Alterar  " POSITION 4 HIGHLITE R/BG     
-  @ 14, 61 prompt "  Incluir  " POSITION 4 HIGHLITE R/BG     
-  @ 15, 61 prompt "  Excluir  " POSITION 4 HIGHLITE R/BG     
+  @ 12, 61 prompt "  Regrava  " POSITION 3 HIGHLITE R/BG
+  @ 13, 61 prompt "  Alterar  " POSITION 4 HIGHLITE R/BG
+  @ 14, 61 prompt "  Incluir  " POSITION 4 HIGHLITE R/BG
+  @ 15, 61 prompt "  Excluir  " POSITION 4 HIGHLITE R/BG
 menu to M_OPC
 set color to
 
@@ -8967,9 +9030,9 @@ return M_OPC
 function GRNFS00
 ****************
 
-  select ANFS00                   && seleciona NFS mestre para gravacao 
+  select ANFS00                   && seleciona NFS mestre para gravacao
 
-  do while .t. 
+  do while .t.
     if rlock()
       replace NFSEMP  with M_NFSEMP
       replace NFSNUM  with M_NFSNUM
@@ -9023,22 +9086,22 @@ function GRNFS00
       replace NFSDSS  with M_NFSDSS
       replace DSCNFS  with M_DSCNFS
       replace NFSVEN  with M_NFSVEN
-      replace NFSCPG  with M_NFSCPG  
+      replace NFSCPG  with M_NFSCPG
       replace NFSFRE  with M_NFSFRE
       replace NFSSEG  with M_NFSSEG
       replace NFSDSP  with M_NFSDSP
       replace NFSVLN  with M_NFSVLN
-      replace NFSVLD  with M_NFSVLD  
-      replace NFSTRI  with M_NFSTRI  
-      replace NFSISE  with M_NFSISE  
-      replace NFSRED  with M_NFSRED  
-      replace NFSOUT  with M_NFSOUT  
-      replace NFSVIP  with M_NFSVIP  
+      replace NFSVLD  with M_NFSVLD
+      replace NFSTRI  with M_NFSTRI
+      replace NFSISE  with M_NFSISE
+      replace NFSRED  with M_NFSRED
+      replace NFSOUT  with M_NFSOUT
+      replace NFSVIP  with M_NFSVIP
       replace NFSIPL  with " "
-      replace NFSITE  with M_NFSITE  
+      replace NFSITE  with M_NFSITE
       replace NFSESP  with M_NFSESP
       unlock
-      exit 
+      exit
     else
       msw("* * * (ANFS00) REGISTRO SENDO USADO * * *")
     endif
@@ -9058,7 +9121,7 @@ select ANFS01
 do while .t.
   dbseek(str(M_NFSEMP, 2, 0) + str(M_NFSNUM, 6, 0) + M_NFSSER,.t.)
 
-  if !str(NFSEMP, 2, 0) + str(NFSNUM, 6, 0) + NFSSER  == str(M_NFSEMP, 2, 0) + str(M_NFSNUM, 6, 0) + M_NFSSER 
+  if !str(NFSEMP, 2, 0) + str(NFSNUM, 6, 0) + NFSSER  == str(M_NFSEMP, 2, 0) + str(M_NFSNUM, 6, 0) + M_NFSSER
     exit
   endif
   elimina()
@@ -9068,9 +9131,9 @@ for R = 1 to len(M_NFSMAT)
 
   APCA00->(dbseek(str(M_NFSMAT[R, 3], 6, 0)))
 
-  select ANFS01                      && seleciona NFS itens 
+  select ANFS01                      && seleciona NFS itens
 
-  _append("ANFS01") 
+  _append("ANFS01")
 
 *                     1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16  17  18
 *                     SEQ PSQ MAT QDE PRB VLI LIQ BIC VIC ISE OUT DSP VIP COM ISI OUI OBS NAT
@@ -9099,13 +9162,13 @@ for R = 1 to len(M_NFSMAT)
       replace NFSOBS  with M_NFSMAT[R,17]
       replace NFSNATN with M_NFSMAT[R,18]
       replace NFSDTE  with M_NFSDTE
-      replace NFSEST  with M_CLIUF2 
+      replace NFSEST  with M_CLIUF2
       replace NFSCAN  with M_NFSCAN
       replace NFSPIC  with iif(M_NFSMAT[R, 9] > 0,M_NFSMAT[R,25],0)
       replace NFSPIP  with iif(AFIS00->FISIPI="S",zPCAIPI,0)
       exit
     else
-      msw("* * * (ANFS01) REGISTRO SENDO USADO * * *") 
+      msw("* * * (ANFS01) REGISTRO SENDO USADO * * *")
     endif
     if lastkey()=17
       exit
@@ -9123,19 +9186,19 @@ function GRAVA_NFE
   select ANFE00
 
         replace NFEEMP   with M_NFSEMP
-        replace NFENUM   with M_NFSNUM 
-        replace NFESER   with M_NFSSER 
-        replace NFEFOR   with M_NFSCLI 
-        replace NFEDTR   with M_NFSDTE 
-        replace NFEDTE   with M_NFSDTE 
+        replace NFENUM   with M_NFSNUM
+        replace NFESER   with M_NFSSER
+        replace NFEFOR   with M_NFSCLI
+        replace NFEDTR   with M_NFSDTE
+        replace NFEDTE   with M_NFSDTE
         replace NFENATN  with M_NFSNATN
-        replace NFEAPL   with M_NFSAPL 
-        replace NFECPG   with M_NFSCPG 
-        replace NFEVLM   with M_NFSVLM 
-        replace NFEBIC   with M_NFSBIC 
-        replace NFEVIC   with M_NFSVIC 
-        replace NFEVIP   with M_NFSVIP 
-        replace NFEVLN   with M_NFSVLN 
+        replace NFEAPL   with M_NFSAPL
+        replace NFECPG   with M_NFSCPG
+        replace NFEVLM   with M_NFSVLM
+        replace NFEBIC   with M_NFSBIC
+        replace NFEVIC   with M_NFSVIC
+        replace NFEVIP   with M_NFSVIP
+        replace NFEVLN   with M_NFSVLN
         replace NFESIT   with "L"
         replace NFEIPL   with "I"
 
@@ -9204,18 +9267,18 @@ function GRAVA_NFS
       replace NFSDSC  with M_NFSDSC
       replace NFSDSS  with M_NFSDSS
       replace NFSVEN  with M_NFSVEN
-      replace NFSCPG  with M_NFSCPG  
+      replace NFSCPG  with M_NFSCPG
       replace NFSFRE  with M_NFSFRE
       replace NFSSEG  with M_NFSSEG
       replace NFSDSP  with M_NFSDSP
       replace NFSVLN  with M_NFSVLN
-      replace NFSVLD  with M_NFSVLD  
-      replace NFSTRI  with M_NFSTRI  
-      replace NFSISE  with M_NFSISE  
-      replace NFSRED  with M_NFSRED  
-      replace NFSOUT  with M_NFSOUT  
+      replace NFSVLD  with M_NFSVLD
+      replace NFSTRI  with M_NFSTRI
+      replace NFSISE  with M_NFSISE
+      replace NFSRED  with M_NFSRED
+      replace NFSOUT  with M_NFSOUT
       replace NFSVOL  with M_NFSVOL
-      replace NFSITE  with M_NFSITE  
+      replace NFSITE  with M_NFSITE
       replace NFSESP  with M_NFSESP
 
 return ""
@@ -9256,7 +9319,7 @@ function CHAMA_REQ
     num_mens()
 
     skip
- 
+
   enddo
 
 return .t.
@@ -9308,9 +9371,9 @@ function CHAMA_PED
     R++
 
     select APED01
-    
+
     skip
- 
+
   enddo
 
 return .t.
@@ -9336,7 +9399,7 @@ function CHAMA_PRE
     endif
 
     APCA00->(dbseek(str(AORC01->ORCMAT, 6, 0)))
-    valorespro(AORC01->ORCMAT)    
+    valorespro(AORC01->ORCMAT)
 
     aadd(M_NFSMAT,{0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, "                   ",space(5)  ,0,space(40)," ",0,space(10),ctod("  /  /  "),0})
 
@@ -9350,9 +9413,9 @@ function CHAMA_PRE
     num_mens()
 
     R++
-   
+
     skip
- 
+
   enddo
 
 return .t.
@@ -9380,7 +9443,7 @@ private M_TOTPRO ,;
 
 return .t.
 
-******************  
+******************
 function MONTA_CLA
 ******************
 
@@ -9389,7 +9452,7 @@ private R
   for R = 1 to 4
     if M_CLA[R] = pad(zPCACLA, 12)
       exit
-    endif  
+    endif
     if empty(M_CLA[R])
       M_CLA[R] = pad(zPCACLA, 12)
       exit
@@ -9430,7 +9493,7 @@ do while .t.
   endif
 
   M_NOVNUM = val(M_NOME)
-  M_NOVSER = M_NSER      
+  M_NOVSER = M_NSER
 
   select ANFS00
 
@@ -9444,11 +9507,11 @@ do while .t.
   M_NFSSER = M_NOVSER
 
   set color to I
-    @ 04, 15 say     M_NFSNUM picture "######"  
-    @ 04, 22 say     M_NFSSER picture "@!"      
-  set color to 
+    @ 04, 15 say     M_NFSNUM picture "######"
+    @ 04, 22 say     M_NFSSER picture "@!"
+  set color to
 
-  if M_NFSNUM = 0 
+  if M_NFSNUM = 0
     loop
   endif
 
@@ -9519,13 +9582,13 @@ private M_NOME  ,;
   store 0                  to M_DUPORD1,;
                               M_DUPORD2,;
                               M_DUPDSC
-  store 12                 to M_JUROS 
+  store 12                 to M_JUROS
   store AEMP00->EMPBOL + 1 to M_DUPBOL
 
   store " "                to M_BOL01, M_BOL02, M_BOL03
 
   do while .t.
- 
+
     sombra(08, 26, 17, 52,_SOMBRA_)
 
     set color to GR+/BG+
@@ -9561,17 +9624,17 @@ private M_NOME  ,;
       if empty(M_BOL02)
         if empty(M_BOL03)
           msg("* * * O LAYOUT DO BANCO NAO FOI SELECIONADO * * *")
-          loop 
+          loop
         endif
       endif
     endif
-        
+
 
     M_DUPNUM1 = iif(M_DUPNUM1 = 0,     1,M_DUPNUM1)
-    M_DUPNUM2 = iif(M_DUPNUM2 = 0,999999,M_DUPNUM2) 
+    M_DUPNUM2 = iif(M_DUPNUM2 = 0,999999,M_DUPNUM2)
 
     M_DUPORD1 = iif(M_DUPORD1 = 0, 0,M_DUPORD1)
-    M_DUPORD2 = iif(M_DUPORD2 = 0,99,M_DUPORD2) 
+    M_DUPORD2 = iif(M_DUPORD2 = 0,99,M_DUPORD2)
 
     exit
 
@@ -9611,7 +9674,7 @@ private M_NOME  ,;
   endif
 
   do while !eof()
-  
+
     if eof() .or. str(DUPEMP, 2, 0) + str(DUPNUM, 6, 0) + str(DUPORD, 2, 0) > str(ME_EMP, 2, 0) + str(M_DUPNUM2, 6, 0) + str(M_DUPORD2, 2, 0)
        go bottom
        skip
@@ -9628,13 +9691,13 @@ private M_NOME  ,;
 
     do while .t.
       if rlock()
-        replace  DUPBOL   with  M_DUPBOL 
-        replace  DUPDSC   with  M_DUPDSC 
+        replace  DUPBOL   with  M_DUPBOL
+        replace  DUPDSC   with  M_DUPDSC
         replace  DUPPOR   with  1
         unlock
         exit
       else
-        msw("* * * (ADCR00) REGISTRO SENDO USADO * * *") 
+        msw("* * * (ADCR00) REGISTRO SENDO USADO * * *")
       endif
       if lastkey()=17
         exit
@@ -9662,7 +9725,7 @@ private M_NOME  ,;
         exit
       else
         msw("* * * (AEMP00) REGISTRO SENDO USADO * * *")
-        if lastkey()=17 
+        if lastkey()=17
           exit
         endif
       endif
@@ -9717,36 +9780,36 @@ function CONTRA01
       msg("* * * CLIENTE NAO CADASTRADO * * *")
       loop
     endif
-    
+
     set color to I
       @ 04, 29 say pad(zCLINOM, 29)
       @ 04, 64 say pad(zCLIMUN2, 12)
-    set color to 
- 
+    set color to
+
     select ANFS00
     set order to 4
     dbseek(str(ME_EMP, 2, 0) + str(M_NFSCLI, 7, 0),.t.)
 
     MT_ITENS = { }
     M_QDE  = 0
-    M_QDE1 = 1 
+    M_QDE1 = 1
 
     do while !eof()
 
       msw("Aguarde!!! Processando... " + aPesq[M_QDE1] )
 
       if NFSCLI # M_NFSCLI
-        exit 
+        exit
       endif
- 
+
       M_QDE ++
-         
+
       if M_QDE > 50
         M_QDE1 ++
         if M_QDE1 = 5
           M_QDE1 = 1
         endif
-        M_QDE = 0 
+        M_QDE = 0
       endif
 
       ATRA00->(dbseek(str(ANFS00->NFSTRA, 3, 0)))
@@ -9787,7 +9850,7 @@ set color to I
     @ zz, 04 say     "³        ³      ³  ³   ³                                    ³           ³"
     next
     @ 20, 04 say     "ÀÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÁÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÙ"
-set color to 
+set color to
 
 return ""
 
@@ -9814,11 +9877,11 @@ function VERVIAS
     LNPRO = LNPRO + 6
   endif
 
-  if M_DSCNFS > 0 
+  if M_DSCNFS > 0
     LNPRO += 3
   endif
 
-*  if zPCAIPI  > 0 
+*  if zPCAIPI  > 0
 *    LNPRO = LNPRO + 1
 *  endif
 
@@ -9854,7 +9917,7 @@ function CAB_NFS10
    eject
  endif
 
- ? cent_cab(AEMP00->EMPFAN,"LISTAGEM DE NOTAS FISCAIS DE SAIDA","EAGRO21",132) 
+ ? cent_cab(AEMP00->EMPFAN,"LISTAGEM DE NOTAS FISCAIS DE SAIDA","EAGRO21",132)
  ? cent_cab(M_DATA,"","PAG.: " + str(PG, 4, 0), 132)
 
  LN = 2
@@ -9880,7 +9943,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -9899,7 +9962,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -9919,7 +9982,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -9940,7 +10003,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -9960,7 +10023,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -9980,7 +10043,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -10000,7 +10063,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -10019,7 +10082,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -10039,7 +10102,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -10058,7 +10121,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -10077,7 +10140,7 @@ do while !eof()
       exit
     endif
   enddo
- 
+
   skip
 
 enddo
@@ -10158,15 +10221,15 @@ return "9.999"
 function CAB_RNF  // Cabecalho do relatorio de notas no periodo
 ****************
 
-PG++ 
+PG++
 
 if PG > 1
   ?
   eject
 endif
 
-? cent_cab(AEMP00->EMPFAN,"RELACAO SINTETICA DE NOTAS FISCAIS - " + iif(M_TIPNOT=="S","SAIDA","ENTRADA"),"EAGRO21",132) 
-? cent_cab(M_DATA,"PERIODO: " + dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132) 
+? cent_cab(AEMP00->EMPFAN,"RELACAO SINTETICA DE NOTAS FISCAIS - " + iif(M_TIPNOT=="S","SAIDA","ENTRADA"),"EAGRO21",132)
+? cent_cab(M_DATA,"PERIODO: " + dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132)
 ? "*------*--*-----------------------------------*-*---*--*--------*---*------------*------*------------*--------------*--------------*"
 ? "*  NF  *SR*   NOME                            *T*CPG*UF* EMISSAO*VEN* VALOR NOTA * CFOP *   OUTRAS   *    A VISTA   *   A PRAZO    *"
 ? "*------*--*-----------------------------------*-*---*--*--------*---*------------*------*------------*--------------*--------------*"
@@ -10188,8 +10251,8 @@ private M_TOTAL ,;
         M_TOTVIS,;
         M_TOTPRZ,;
         M_SOMPER,;
-        M_TELA 
-                   
+        M_TELA
+
     rodape("SINTETICO","NOTA",M_FAN,"EAGRO21","Mem: " + str(memory(0), 5),M_EMP)
 
     store date() to M_DATA1 ,;
@@ -10203,7 +10266,7 @@ private M_TOTAL ,;
                     M_CODFIN,;
                     M_NFSVEN
 
-     M_MOEDA = "R" 
+     M_MOEDA = "R"
      M_ENTRADA = " "
      NTOTNOT = 0
      NQDENOT = 0
@@ -10211,15 +10274,15 @@ private M_TOTAL ,;
 
      sombra(12, 35, 19, 72,_SOMBRA_)
      set color to GR/W
-       @ 12, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-       @ 13, 35 say   "³Resumo <D>iario / <M>ensal:         ³" 
-       @ 14, 35 say   "³Periodo Inicial:          a         ³" 
-       @ 15, 35 say   "³       Cliente :                    ³" 
-       @ 16, 35 say   "³     Fornecedor:          a         ³" 
-       @ 17, 35 say   "³  Entrada/Saida:                    ³" 
-       @ 18, 35 say   "³       Vendedor:                    ³" 
-       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
-     set color to 
+       @ 12, 35 say   "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+       @ 13, 35 say   "³Resumo <D>iario / <M>ensal:         ³"
+       @ 14, 35 say   "³Periodo Inicial:          a         ³"
+       @ 15, 35 say   "³       Cliente :                    ³"
+       @ 16, 35 say   "³     Fornecedor:          a         ³"
+       @ 17, 35 say   "³  Entrada/Saida:                    ³"
+       @ 18, 35 say   "³       Vendedor:                    ³"
+       @ 19, 35 say   "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
+     set color to
 
      SetColor(_COREDICAO_)
      @ 13, 64 get     M_RESUMO   picture "@!"  valid M_RESUMO  $ "DM"
@@ -10238,7 +10301,7 @@ private M_TOTAL ,;
 
      if M_ENTRADA == "S"
        select ANFS00
-       set order to 3 
+       set order to 3
        go top
        dbseek(str(ME_EMP, 2, 0) + dtos(M_DATA1),.t.)
        if str(NFSEMP, 2, 0) + dtos(NFSDTE) > str(ME_EMP, 2, 0) + dtos(M_DATA2) .or. str(NFSEMP, 2, 0) + dtos(NFSDTE) < str(ME_EMP, 2, 0) + dtos(M_DATA1)
@@ -10246,18 +10309,18 @@ private M_TOTAL ,;
          return ""
        endif
        select ANFS00
-       set relation to NFSNATN into AFIS00 
+       set relation to NFSNATN into AFIS00
      else
        select ANFE00
-       set order to 2 
+       set order to 2
        go top
        dbseek(str(ME_EMP, 2, 0) + dtos(M_DATA1),.t.)
        if str(NFEEMP, 2, 0) + dtos(NFEDTR) > str(ME_EMP, 2, 0) + dtos(M_DATA2)
          msg( "* * * NADA A SER LISTADO NO INTERVALO * * *")
          return ""
-       endif  
+       endif
        select ANFE00
-       set relation to NFENATN into AFIS00 
+       set relation to NFENATN into AFIS00
      endif
 
         M_IMPRE = impresn()
@@ -10292,17 +10355,17 @@ private M_TOTAL ,;
         M_NFSDTE = ctod("  /  /  ")
 
         store space(5) to  M_NATANT
-          
+
         do while !eof()
-                              
-            store PG + 1 to  PG 
+
+            store PG + 1 to  PG
 
             if PG > 1
               eject
             endif
 
-            ? cent_cab(AEMP00->EMPFAN,"RELACAO SINTETICA DE NOTAS FISCAIS - " + iif(M_ENTRADA=="S","SAIDA","ENTRADA"),"EAGRO21",132) 
-            ? cent_cab(M_DATA,"PERIODO: " + dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132) 
+            ? cent_cab(AEMP00->EMPFAN,"RELACAO SINTETICA DE NOTAS FISCAIS - " + iif(M_ENTRADA=="S","SAIDA","ENTRADA"),"EAGRO21",132)
+            ? cent_cab(M_DATA,"PERIODO: " + dtoc(M_DATA1) + " A " + dtoc(M_DATA2),"PAG.: " + str(PG, 4),132)
             ? "*------*--*-----------------------------------*-*---*--*--------*---*------------*------*------------*--------------*--------------*"
             ? "*  NF  *SR*   NOME                            *T*CPG*UF* EMISSAO*VEN* VALOR NOTA * OPE  *   OUTRAS   *    A VISTA   *   A PRAZO    *"
             ? "*------*--*-----------------------------------*-*---*--*--------*---*------------*------*------------*--------------*--------------*"
@@ -10317,7 +10380,7 @@ private M_TOTAL ,;
               ?
               LN += 3
             endif
-  
+
             do while !eof() .and. LN < 60
 
               if M_ENTRADA == "S"
@@ -10325,7 +10388,7 @@ private M_TOTAL ,;
                   go bottom
                   skip
                   loop
-                endif 
+                endif
                 if M_NFSVEN > 0
                   if NFSVEN # M_NFSVEN
                     skip
@@ -10337,29 +10400,29 @@ private M_TOTAL ,;
                   go bottom
                   skip
                   loop
-                endif 
+                endif
               endif
 
               if M_RESUMO == "D"
                 if iif(M_ENTRADA=="S",NFSDTE,NFEDTR) != M_NFSDTE .and. M_NFSVEN = 0
                   if M_NFSPRZ+M_NFSVIS+M_NFSAPR+M_NFSOUT+M_NFSENT > 0
-                    ?    space(39) 
-                    ?? "TOTAIS DO DIA . . . . . . . .    A VISTA " 
+                    ?    space(39)
+                    ?? "TOTAIS DO DIA . . . . . . . .    A VISTA "
                     ?? transform(M_NFSVIS,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "                                 A PRAZO " 
+                    ?    space(39)
+                    ?? "                                 A PRAZO "
                     ?? transform(M_NFSPRZ,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "                    (A VISTA +  A PRAZO) " 
+                    ?    space(39)
+                    ?? "                    (A VISTA +  A PRAZO) "
                     ?? transform(M_NFSPRZ+M_NFSVIS+M_NFSAPR,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "OUTRAS SAIDAS . . . . . . . .            " 
+                    ?    space(39)
+                    ?? "OUTRAS SAIDAS . . . . . . . .            "
                     ?? transform(M_NFSOUT,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "SUBSTITUICAO  . . . . . . . .            " 
+                    ?    space(39)
+                    ?? "SUBSTITUICAO  . . . . . . . .            "
                     ?? transform(M_NFSSUB,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "SERVICOS. . . . . . . . . . .            " 
+                    ?    space(39)
+                    ?? "SERVICOS. . . . . . . . . . .            "
                     ?? transform(M_NFSSER,"@E ##,###,###.##")
                     ? replicate("-", 132)
                     LN = LN + 6
@@ -10377,23 +10440,23 @@ private M_TOTAL ,;
               else
                 if iif(M_ENTRADA=="S",month(NFSDTE),month(NFEDTR)) != month(M_NFSDTE) .and. M_NFSVEN = 0
                   if M_NFSPRZ+M_NFSVIS+M_NFSAPR+M_NFSOUT+M_NFSENT > 0
-                    ?    space(39) 
-                    ?? "TOTAIS DO MES . . . . . . . .    A VISTA " 
+                    ?    space(39)
+                    ?? "TOTAIS DO MES . . . . . . . .    A VISTA "
                     ?? transform(M_NFSVIS,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "                                 A PRAZO " 
+                    ?    space(39)
+                    ?? "                                 A PRAZO "
                     ?? transform(M_NFSPRZ,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "                    (A VISTA +  A PRAZO) " 
+                    ?    space(39)
+                    ?? "                    (A VISTA +  A PRAZO) "
                     ?? transform(M_NFSPRZ+M_NFSVIS+M_NFSAPR,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "OUTRAS SAIDAS . . . . . . . .            " 
+                    ?    space(39)
+                    ?? "OUTRAS SAIDAS . . . . . . . .            "
                     ?? transform(M_NFSOUT,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "SUBSTITUICAO  . . . . . . . .            " 
+                    ?    space(39)
+                    ?? "SUBSTITUICAO  . . . . . . . .            "
                     ?? transform(M_NFSSUB,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "SERVICOS. . . . . . . . . . .            " 
+                    ?    space(39)
+                    ?? "SERVICOS. . . . . . . . . . .            "
                     ?? transform(M_NFSSER,"@E ##,###,###.##")
                     ? replicate("-", 132)
                     LN = LN + 7
@@ -10418,32 +10481,32 @@ private M_TOTAL ,;
                   endif
                 endif
               endif
- 
+
               if M_ENTRADA == "S"
                 if left(NFSNATN,1) < "5"
                   AFOR00->(dbseek(str(ANFS00->NFSCLI, 7, 0)))
                 else
                   valorescli(NFSCLI)
-                endif 
+                endif
               else
                 AFOR00->(dbseek(str(ANFE00->NFEFOR, 7, 0)))
               endif
 
               if M_ENTRADA == "S"
                 if NFSCAN = "C"
-                  ? " " 
+                  ? " "
                   ?? str(NFSNUM, 6, 0)
                   ?? " "
-                  ?? NFSSER 
+                  ?? NFSSER
                   ?? " "
-                  ?? str(NFSCLI, 7, 0) 
+                  ?? str(NFSCLI, 7, 0)
                   ?? " "
                   if left(NFSNATN,1) < "5"
-                    ?? left(AFOR00->FORNOM, 40) 
+                    ?? left(AFOR00->FORNOM, 40)
                   else
-                    ?? left(zCLINOM, 40) 
+                    ?? left(zCLINOM, 40)
                   endif
-                  ?? " *** CANCELADA *** " 
+                  ?? " *** CANCELADA *** "
 
                   M_TOTCAN += NFSVLN
 
@@ -10466,31 +10529,31 @@ private M_TOTAL ,;
                   M_TOTSER += M_VALSER
                   M_NFSSER += M_VALSER
 
-                  select ANFS00    
- 
+                  select ANFS00
+
                   NTOTNOT += NFSVLN
                   NQDENOT ++
 
                   @ 24, 00 say str(NTOTNOT,12,2)
                   @ 24, 30 say str(NQDENOT,5)
 
-                  ? " " 
+                  ? " "
                   ?? str(NFSNUM, 6, 0)
                   ?? " "
-                  ?? NFSSER 
+                  ?? NFSSER
                   ?? " "
-                  ?? str(NFSCLI, 7, 0) 
+                  ?? str(NFSCLI, 7, 0)
                   ?? " "
                   if left(NFSNATN,1) < "5"
-                    ?? left(AFOR00->FORNOM, 27) 
+                    ?? left(AFOR00->FORNOM, 27)
                   else
-                    ?? left(zCLINOM, 27) 
+                    ?? left(zCLINOM, 27)
                     ?? " "
                     ?? zCLITIP
                   endif
-                  ?? " " 
+                  ?? " "
                   ?? str(NFSCPG, 03)
-                  ?? " " 
+                  ?? " "
                   if left(NFSNATN,1) < "5"
                     ?? AFOR00->FOREST
                   else
@@ -10548,7 +10611,7 @@ private M_TOTAL ,;
                     ?? transform(NFSVLN - M_VALSUB,"@E #####,###.##")
                     M_NFSOUT = M_NFSOUT + NFSVLN //- M_VALSUB
                     M_TOTOUT = M_TOTOUT + NFSVLN //- M_VALSUB
-                  endif 
+                  endif
 
                   if M_VALSUB > 0  // se tem substituicao imprime
                     if (AVISTA + APRAZO) > 0
@@ -10595,24 +10658,24 @@ private M_TOTAL ,;
                       ?? transform(M_VALSUB,"@E #####,###.##")
                       M_NFSOUT = M_NFSOUT + NFSVLN //- M_VALSUB
                       M_TOTOUT = M_TOTOUT + NFSVLN //- M_VALSUB
-                    endif 
+                    endif
                   endif
 
                 endif
               else
                 M_NFSVLN = NFEVLN
                 select ANFE00
-                ? " " 
+                ? " "
                 ?? str(NFENUM, 6, 0)
                 ?? " "
-                ?? NFESER 
+                ?? NFESER
                 ?? " "
-                ?? str(NFEFOR, 7, 0) 
+                ?? str(NFEFOR, 7, 0)
                 ?? " "
                 ?? left(AFOR00->FORNOM, 27)
-                ?? " " 
+                ?? " "
                 ?? str(NFECPG, 03)
-                ?? " " 
+                ?? " "
                 ?? AFOR00->FOREST
                 ?? " "
                 ?? NFEDTR
@@ -10623,7 +10686,7 @@ private M_TOTAL ,;
                 ?? " "
                 if NFENATN $ "1.912#2.912#1.911#2.911#1.910#2.910#1.202#2.202"
                   ?? transform(M_NFSVLN,"@E #####,###.##")
-                  M_TOTENT = M_TOTENT + M_NFSVLN 
+                  M_TOTENT = M_TOTENT + M_NFSVLN
                   M_NFSENT = M_NFSENT + M_NFSVLN
                 else
                   if NFECPG = 501
@@ -10644,14 +10707,14 @@ private M_TOTAL ,;
 
                LN ++
 
-              if M_ENTRADA == "S"                    
+              if M_ENTRADA == "S"
                 select ANFS00
               else
                 select ANFE00
               endif
 
-              skip  
-         
+              skip
+
                if inkey() = 27
                  if susimp()
                   ? replicate("-", 132)
@@ -10667,28 +10730,28 @@ private M_TOTAL ,;
 
       if LN > 53
          eject
-      endif 
+      endif
 
       if M_RESUMO == "D"
         if M_NFSVEN = 0
                 if M_NFSPRZ+M_NFSVIS+M_NFSAPR+M_NFSOUT+M_NFSENT > 0
-                  ?    space(39) 
-                  ?? "TOTAIS DO DIA . . . . . . . .    A VISTA " 
+                  ?    space(39)
+                  ?? "TOTAIS DO DIA . . . . . . . .    A VISTA "
                   ?? transform(M_NFSVIS,"@E ##,###,###.##")
-                  ?    space(39) 
-                  ?? "                                 A PRAZO " 
+                  ?    space(39)
+                  ?? "                                 A PRAZO "
                   ?? transform(M_NFSPRZ,"@E ##,###,###.##")
-                  ?    space(39) 
-                  ?? "                     (A VISTA + A PRAZO) " 
+                  ?    space(39)
+                  ?? "                     (A VISTA + A PRAZO) "
                   ?? transform(M_NFSPRZ+M_NFSVIS+M_NFSAPR,"@E ##,###,###.##")
-                  ?    space(39) 
-                  ?? "OUTRAS SAIDAS . . . . . . . .            " 
+                  ?    space(39)
+                  ?? "OUTRAS SAIDAS . . . . . . . .            "
                   ?? transform(M_NFSOUT,"@E ##,###,###.##")
-                  ?    space(39) 
-                  ?? "SUBSTITUICAO  . . . . . . . .            " 
+                  ?    space(39)
+                  ?? "SUBSTITUICAO  . . . . . . . .            "
                   ?? transform(M_NFSSUB,"@E ##,###,###.##")
-                  ?    space(39) 
-                  ?? "SERVICOS. . . . . . . . . . .            " 
+                  ?    space(39)
+                  ?? "SERVICOS. . . . . . . . . . .            "
                   ?? transform(M_NFSSER,"@E ##,###,###.##")
                   ? replicate("-", 132)
                   LN = LN + 7
@@ -10705,23 +10768,23 @@ private M_TOTAL ,;
       else
                 if iif(M_ENTRADA=="S",month(NFSDTE),month(NFEDTR)) != month(M_NFSDTE) .and. M_NFSVEN = 0
                   if M_NFSPRZ+M_NFSVIS+M_NFSAPR+M_NFSOUT+M_NFSENT > 0
-                    ?    space(39) 
-                    ?? "TOTAIS DO MES . . . . . . . .    A VISTA " 
+                    ?    space(39)
+                    ?? "TOTAIS DO MES . . . . . . . .    A VISTA "
                     ?? transform(M_NFSVIS,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "                                 A PRAZO " 
+                    ?    space(39)
+                    ?? "                                 A PRAZO "
                     ?? transform(M_NFSPRZ,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "                    (A VISTA +  A PRAZO) " 
+                    ?    space(39)
+                    ?? "                    (A VISTA +  A PRAZO) "
                     ?? transform(M_NFSPRZ+M_NFSVIS+M_NFSAPR,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "OUTRAS SAIDAS . . . . . . . .            " 
+                    ?    space(39)
+                    ?? "OUTRAS SAIDAS . . . . . . . .            "
                     ?? transform(M_NFSOUT,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "SUBSTITUICAO  . . . . . . . .            " 
+                    ?    space(39)
+                    ?? "SUBSTITUICAO  . . . . . . . .            "
                     ?? transform(M_NFSSUB,"@E ##,###,###.##")
-                    ?    space(39) 
-                    ?? "SERVICOS. . . . . . . . . . .            " 
+                    ?    space(39)
+                    ?? "SERVICOS. . . . . . . . . . .            "
                     ?? transform(M_NFSSER,"@E ##,###,###.##")
                     ? replicate("-", 132)
                     LN = LN + 7
@@ -10740,26 +10803,26 @@ private M_TOTAL ,;
 
 
        ?    replicate("-", 132)
-       ?    space(39) 
-        ?? "TOTAIS . . .  . . . . . . . .    A VISTA " 
+       ?    space(39)
+        ?? "TOTAIS . . .  . . . . . . . .    A VISTA "
         ?? transform(M_TOTVIS,"@E ##,###,###.##")
-       ?    space(39) 
-        ?? "                                 A PRAZO " 
+       ?    space(39)
+        ?? "                                 A PRAZO "
         ?? transform(M_TOTPRZ,"@E ##,###,###.##")
-       ?    space(39) 
-        ?? "                     (A VISTA + A PRAZO) " 
+       ?    space(39)
+        ?? "                     (A VISTA + A PRAZO) "
         ?? transform(M_TOTPRZ+M_TOTVIS+M_TOTAPR,"@E ##,###,###.##")
-       ?    space(39) 
-        ?? "OUTRAS SAIDAS . . . . . . . .            " 
+       ?    space(39)
+        ?? "OUTRAS SAIDAS . . . . . . . .            "
         ?? transform(M_TOTOUT,"@E ##,###,###.##")
-       ?    space(39) 
-        ?? "SUBSTITUICAO  . . . . . . . .            " 
+       ?    space(39)
+        ?? "SUBSTITUICAO  . . . . . . . .            "
         ?? transform(M_TOTSUB,"@E ##,###,###.##")
-       ?    space(39) 
-        ?? "SERVICOS. . . . . . . . . . .            " 
+       ?    space(39)
+        ?? "SERVICOS. . . . . . . . . . .            "
         ?? transform(M_TOTSER,"@E ##,###,###.##")
-       ?    space(39) 
-        ?? "CANCELADAS      . . . . . . .            " 
+       ?    space(39)
+        ?? "CANCELADAS      . . . . . . .            "
         ?? transform(M_TOTCAN,"@E ##,###,###.##")
 
      ? replicate("-", 132)
@@ -12776,3 +12839,50 @@ enddo
 restscreen(01, 01, 23, 79, M_TELA)
 
 fecha_arq()
+
+
+/* Prototipo isolado - NAO conectado a emissao.
+   Preenche apenas array sqlCAMPO para INSERT ANFS01.
+   Recebe o resultado de IBSCalculaTeste usado para gerar o INI, sem recalculo.
+   Chamar somente depois de validar que corresponde ao NFSSEQ e NFSMAT.
+   Nao inicia transacao, nao grava, nao garante recuperacao. */
+FUNCTION IBSCamposItem(aCampos, aCalc)
+   LOCAL aNovos := {}, nI
+   IF ValType(aCampos) != 'A' .OR. ValType(aCalc) != 'A'
+      RETURN .F.
+   ENDIF
+   IF Len(aCalc) < 18
+      RETURN .F.
+   ENDIF
+   IF !aCalc[1]
+      RETURN .F.
+   ENDIF
+   AAdd(aNovos, {'CST_IBSCBS', aCalc[3], .T.})
+   AAdd(aNovos, {'CCLASSTRIB', aCalc[4], .T.})
+   AAdd(aNovos, {'CODREGIBS', AllTrim(Str(aCalc[5], 12, 0)), .T.})
+   AAdd(aNovos, {'BC_IBSCBS', IBSNumCampo(aCalc[7], 2), .T.})
+   AAdd(aNovos, {'ALIQIBSUF', IBSNumCampo(aCalc[8], 4), .T.})
+   AAdd(aNovos, {'RED_IBS_UF', IBSNumCampo(aCalc[11], 4), .T.})
+   AAdd(aNovos, {'AEFIBSUF', IBSNumCampo(aCalc[13], 4), .T.})
+   AAdd(aNovos, {'VLR_IBS_UF', IBSNumCampo(aCalc[16], 2), .T.})
+   AAdd(aNovos, {'ALIQIBSMUN', IBSNumCampo(aCalc[9], 4), .T.})
+   AAdd(aNovos, {'REDIBSMUN', IBSNumCampo(aCalc[11], 4), .T.})
+   AAdd(aNovos, {'AEFIBSMUN', IBSNumCampo(aCalc[14], 4), .T.})
+   AAdd(aNovos, {'VLRIBSMUN', IBSNumCampo(aCalc[17], 2), .T.})
+   AAdd(aNovos, {'VLR_IBS', IBSNumCampo(aCalc[16]+aCalc[17], 2), .T.})
+   AAdd(aNovos, {'ALIQ_CBS', IBSNumCampo(aCalc[10], 4), .T.})
+   AAdd(aNovos, {'RED_CBS', IBSNumCampo(aCalc[12], 4), .T.})
+   AAdd(aNovos, {'AEFCBS', IBSNumCampo(aCalc[15], 4), .T.})
+   AAdd(aNovos, {'VLR_CBS', IBSNumCampo(aCalc[18], 2), .T.})
+   FOR nI := 1 TO Len(aNovos)
+      IF '*' $ aNovos[nI][2]
+         RETURN .F.
+      ENDIF
+   NEXT
+   FOR nI := 1 TO Len(aNovos)
+      AAdd(aCampos, aNovos[nI])
+   NEXT
+RETURN .T.
+
+STATIC FUNCTION IBSNumCampo(nValor, nDec)
+RETURN AllTrim(Str(nValor, 20, nDec))
