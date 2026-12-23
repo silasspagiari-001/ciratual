@@ -1131,7 +1131,7 @@ else
   if X_FSDA == "S"
     ? "tpemis=5" // (4)fsda
   else
-    ? "tpemis=0" // (0)normal (1)contingencia (2)scan (3)dpec (4)fsda
+    ? "tpemis=1" // (0)normal (1)contingencia (2)scan (3)dpec (4)fsda
   endif
 endif
 
