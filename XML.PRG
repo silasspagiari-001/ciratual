@@ -1774,24 +1774,30 @@ else
     ? "pDif=0"
     ? "vDif=0"
     ? "vDevTrib=0"
-    ? "pRedAliq=" + alltrim(strtran(str(aIbsItem[11],12,4),".",","))
-    ? "pAliqEfet=" + alltrim(strtran(str(aIbsItem[13],12,4),".",","))
+    IF aIbsItem[3] == "200"
+      ? "pRedAliq=" + alltrim(strtran(str(aIbsItem[11],12,4),".",","))
+      ? "pAliqEfet=" + alltrim(strtran(str(aIbsItem[13],12,4),".",","))
+    ENDIF
     ? "[gIBSMun" + strzero(nSeq,3) + "]"
     ? "pIBSMun=" + alltrim(strtran(str(aIbsItem[9],12,4),".",","))
     ? "vIBSMun=" + alltrim(strtran(str(aIbsItem[17],18,2),".",","))
     ? "pDif=0"
     ? "vDif=0"
     ? "vDevTrib=0"
-    ? "pRedAliq=" + alltrim(strtran(str(aIbsItem[11],12,4),".",","))
-    ? "pAliqEfet=" + alltrim(strtran(str(aIbsItem[14],12,4),".",","))
+    IF aIbsItem[3] == "200"
+      ? "pRedAliq=" + alltrim(strtran(str(aIbsItem[11],12,4),".",","))
+      ? "pAliqEfet=" + alltrim(strtran(str(aIbsItem[14],12,4),".",","))
+    ENDIF
     ? "[gCBS" + strzero(nSeq,3) + "]"
     ? "pCBS=" + alltrim(strtran(str(aIbsItem[10],12,4),".",","))
     ? "vCBS=" + alltrim(strtran(str(aIbsItem[18],18,2),".",","))
     ? "pDif=0"
     ? "vDif=0"
     ? "vDevTrib=0"
-    ? "pRedAliq=" + alltrim(strtran(str(aIbsItem[12],12,4),".",","))
-    ? "pAliqEfet=" + alltrim(strtran(str(aIbsItem[15],12,4),".",","))
+    IF aIbsItem[3] == "200"
+      ? "pRedAliq=" + alltrim(strtran(str(aIbsItem[12],12,4),".",","))
+      ? "pAliqEfet=" + alltrim(strtran(str(aIbsItem[15],12,4),".",","))
+    ENDIF
 
     skip
     nSeq ++
