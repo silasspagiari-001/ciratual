@@ -228,7 +228,7 @@ _PATH_INOVA_ = ""
     cPESQUISACli = ""
 
     cCODPESQ = 0
-    
+
     SET( _SET_DEBUG, .T. )
 
    lKeyfun = .f.
@@ -353,7 +353,7 @@ ANNOUNCE HB_GTSYS
 
 //-------------------------------------------------------------------//
 
-   
+
 //-------------------------------------------------------------------//
 //      Wvt_Paint() must be a FUNCTION in your application
 //      as it is called when Window gets WM_PAINT message.
@@ -454,7 +454,7 @@ FUNCTION Wvt_Mouse( nKey, nRow, nCol )
    ENDCASE
 
    RETURN nil
-   
+
    Wvt_Paint()
 //-------------------------------------------------------------------//
 //  WvtSetBlocks() is a get/set FUNCTION to be used by Wvt_Paint()
@@ -485,7 +485,7 @@ FUNCTION SELE_ARQUIVO(fARQUIVO,FCODIGO)
    LOCAL aObjects:= WvtSetObjects( {} )
    LOCAL cFileIndex, cFileDbf, cRDD, nIndex
    LOCAL lpri
-   
+
    STATIC nStyle := 0
 
 do case
@@ -535,7 +535,7 @@ do case
       sqlrelation()
 
     select AFOR00
-    
+
     lTampesq = len(FORNOM)
     lTangrade = 72
     cTitulo = "PESQUISA FORNECEDOR"
@@ -661,7 +661,7 @@ do case
             aadd(sqlRELATION,{"ASLD00 S2",str(10, 2, 0),"S2.SLDEMP"})
             aadd(sqlRELATION,{"","S2.SLDMAT","APCA00.PCAMAT"})
           endif
-          
+
 *          if !lTodospro
 *            aadd(sqlCHAVE,"ATIVO = 'S'")
 *          endif
@@ -954,7 +954,7 @@ endcase
    nc = 1
 
    lPri = .t.
-   
+
    DO WHILE (lBrowse)
 
 
@@ -1226,7 +1226,7 @@ endcase
                 aadd(sqlRELATION,{"ASLD00 S2",str(10, 2, 0),"S2.SLDEMP"})
                 aadd(sqlRELATION,{"","S2.SLDMAT","APCA00.PCAMAT"})
               endif
-              
+
               aadd(sqlCHAVE,"PCADES LIKE '" + alltrim(M_PROC) + "%'")
               aadd(sqlORDEM,"APCA00.PCADES")
               if !sqlrelation()
@@ -2716,7 +2716,7 @@ STATIC FUNCTION MyDialogLocal()
    oPBar3a:lVertical  := .f.
    oPBar3a:nDirection := 0
    oDlg:AddObject( oPBar3a )
-   
+
    oPBar2 := WvtProgressBar():New( oDlg, , nWinRows - 1, 0, nWinRows - 1, nWinCols - 1 )
    oPBar2:nBarColor  := RGB( 0,128,0 )
    oPBar2:cBackColor := 'W/N*'
@@ -3787,6 +3787,11 @@ AddDownItem( mOut, "&CFOP Fiscal",,mFisCfop ,,,,,457)
   AddDownItem( mFisCfop, "&Apuracao ICMS"   ,,{ || manapu(3)},,,,,460)
   AddDownItem( mFisCfop, "&Pis/Cofins"      ,,{ || manapu(4)},,,,,461)
   AddDownItem( mFisCfop, "&Sped ICMS"       ,,{ || manapu(5)},,,,,462)
+// IBS/CBS - menu experimental para homologacao.
+  mFisIBS := NewDownMenu()
+  AddDownItem( mFisIBS, "&Consulta regras" ,, { || IBSRegMenu(1) },,,,,471)
+  AddDownItem( mFisIBS, "&Incluir regra"   ,, { || IBSRegMenu(2) },,,,,472)
+  AddDownItem( mFisCfop, "&IBS/CBS regras",,mFisIBS,,,,,470)
 AddDownItem( mOut, "&Fiscal",,mFisCfop ,,,,,463)
 
   mOutUsu  := NewDownMenu()
@@ -3890,10 +3895,10 @@ function SALVACONF
 
  msgbox1("Configuracao de tela salva")
  return ""
- 
+
  function Clrted
  return .t.
- 
+
 
 ***************
 function RODAPE
