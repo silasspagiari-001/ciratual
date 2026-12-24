@@ -224,9 +224,9 @@ ENDIF
 aCampos := {nCodigo,AllTrim(cDesc),cCst,cClass,nRedI,nRedC,dIni,dFim,cAtivo,AllTrim(cFonte),AllTrim(cObs)}
 cErro := IBSRegGravar(aCampos)
 IF Empty(cErro)
-   msgbox1({"Comando de inclusao confirmado pelo Firebird.", ;
-            "Consulte a regra e os produtos vinculados.", ;
-            "A classificacao deve ser revisada pelo fiscal."})
+   msgbox1({"Regra encontrada na consulta apos inclusao.", ;
+            "Confirme novamente apos reconectar ao banco.", ;
+            "Classificacao exige revisao fiscal."})
 ELSE
    msgbox1({"Inclusao NAO confirmada.",Left(cErro,60), ;
             "Consulte a regra antes de tentar novamente."})
@@ -259,61 +259,103 @@ FOR n := 1 TO Len(cTexto)
 NEXT
 RETURN .t.
 
-STATIC FUNCTION IBSRegCita(cTexto)
-RETURN "'" + StrTran(cTexto,"'","''") + "'"
-
-STATIC FUNCTION IBSRegData(dData)
-LOCAL cDia := DToS(dData)
-RETURN "DATE '" + Left(cDia,4) + "-" + SubStr(cDia,5,2) + "-" + Right(cDia,2) + "'"
-
-STATIC FUNCTION IBSRegDecimal(nValor)
-RETURN StrTran(AllTrim(Str(nValor,12,4)),",",".")
-
+// Usa o padrao sqlCAMPO/executasql ja empregado no Cirurcenter.
+// A verificacao de commit depende da implementacao existente de executasql.
 STATIC FUNCTION IBSRegGravar(a)
-LOCAL cSql, t := NIL, nRet := 0, nCommit := 0, oErro
-LOCAL cFim := "NULL", cFonte := "NULL", cObs := "NULL", cErro := ""
-LOCAL lTrans := .f., lCommitIniciado := .f., oRollback
-IF !Empty(a[8])
-   cFim := IBSRegData(a[8])
+LOCAL cErro := "", lExecutou := .f., oErro
+LOCAL cDesc, cFonte, cObs, cFim
+
+// executasql trata a string exata NULL como o valor SQL NULL.
+IF Upper(AllTrim(a[2])) == "NULL" .or. ;
+   Upper(AllTrim(a[10])) == "NULL" .or. Upper(AllTrim(a[11])) == "NULL"
+   RETURN "Nao use a palavra NULL isolada em texto."
 ENDIF
-IF !Empty(a[10])
-   cFonte := IBSRegCita(a[10])
+// executasql delimita textos com apostrofos; dobrar apostrofos internos.
+cDesc := StrTran(a[2],"'","''")
+cFonte := StrTran(a[10],"'","''")
+cObs := StrTran(a[11],"'","''")
+IF Empty(a[10])
+   cFonte := "NULL"
 ENDIF
-IF !Empty(a[11])
-   cObs := IBSRegCita(a[11])
+IF Empty(a[11])
+   cObs := "NULL"
 ENDIF
-cSql := "INSERT INTO IBSCBS_REGRA (CODIGO,DESCRICAO,CST_IBSCBS,CCLASSTRIB," + ;
-        "RED_IBS,RED_CBS,DT_INICIO,DT_FIM,ATIVO,FONTE_LEGAL,OBSERVACAO) VALUES (" + ;
-        AllTrim(Str(a[1],10,0)) + "," + IBSRegCita(a[2]) + "," + IBSRegCita(a[3]) + "," + ;
-        IBSRegCita(a[4]) + "," + IBSRegDecimal(a[5]) + "," + IBSRegDecimal(a[6]) + "," + ;
-        IBSRegData(a[7]) + "," + cFim + "," + IBSRegCita(a[9]) + "," + cFonte + "," + cObs + ")"
+IF Empty(a[8])
+   cFim := "NULL"
+ELSE
+   cFim := formatdta(a[8])
+ENDIF
+
 TRY
-   t := FBStartTransaction(db)
-   IF ValType(t) == "N" .or. ValType(t) == "U"
-      cErro := "Nao foi possivel iniciar transacao."
-   ELSE
-      lTrans := .t.
-      nRet := FBExecute(db,cSql,,t)
-      IF ValType(nRet) != "N" .or. nRet != 1
-         cErro := "Insert nao confirmado; codigo pode ja existir."
-         FBRollback(t)
-         lTrans := .f.
-      ELSE
-         lCommitIniciado := .t.
-         nCommit := FBCommit(t)
-         IF ValType(nCommit) != "N" .or. nCommit != 1
-            cErro := "Commit nao confirmado; resultado incerto."
+   sqlCAMPO := {}
+   sqlCHAVE := {}
+   sqlARQUI := {"IBSCBS_REGRA","INSERT"}
+   AAdd(sqlCAMPO,{"CODIGO",AllTrim(Str(a[1],10,0)),.t.})
+   AAdd(sqlCAMPO,{"DESCRICAO",cDesc,.t.})
+   AAdd(sqlCAMPO,{"CST_IBSCBS",a[3],.t.})
+   AAdd(sqlCAMPO,{"CCLASSTRIB",a[4],.t.})
+   AAdd(sqlCAMPO,{"RED_IBS",str1(a[5],4),.t.})
+   AAdd(sqlCAMPO,{"RED_CBS",str1(a[6],4),.t.})
+   AAdd(sqlCAMPO,{"DT_INICIO",formatdta(a[7]),.t.})
+   AAdd(sqlCAMPO,{"DT_FIM",cFim,.t.})
+   AAdd(sqlCAMPO,{"ATIVO",a[9],.t.})
+   AAdd(sqlCAMPO,{"FONTE_LEGAL",cFonte,.t.})
+   AAdd(sqlCAMPO,{"OBSERVACAO",cObs,.t.})
+   lExecutou := executasql()
+   IF ValType(lExecutou) != "L"
+      cErro := "Retorno invalido de executasql."
+   ELSEIF !lExecutou
+      cErro := "executasql informou falha. Verifique o erro SQL."
+   ENDIF
+CATCH oErro
+   cErro := "Excecao em executasql. Verifique o erro SQL."
+END
+IF !Empty(cErro)
+   RETURN cErro
+ENDIF
+// Leitura separada: detecta ausencia/divergencia nos campos principais.
+// Nao substitui a conferencia apos reconectar nem corrige FBCommit.
+IF !IBSRegConfere(a)
+   RETURN "Consulta nao confirmou os dados principais."
+ENDIF
+RETURN ""
+
+STATIC FUNCTION IBSRegConfere(a)
+LOCAL nArea := Select(), cConsulta, oErro, lConfere := .f.
+LOCAL nRedI := NIL, nRedC := NIL, dFim := CToD("")
+IF Select("IBSCAD02") > 0
+   RETURN .f.
+ENDIF
+cConsulta := "SELECT CODIGO,DESCRICAO,CST_IBSCBS,CCLASSTRIB,RED_IBS," + ;
+             "RED_CBS,DT_INICIO,DT_FIM,ATIVO FROM IBSCBS_REGRA WHERE CODIGO=" + ;
+             AllTrim(Str(a[1],10,0))
+TRY
+   dbUseArea(.t.,"SQLMIX",cConsulta,"IBSCAD02")
+   IF !IBSCAD02->(Eof())
+      nRedI := IBSCAD02->RED_IBS
+      nRedC := IBSCAD02->RED_CBS
+      IF ValType(IBSCAD02->DT_FIM) == "D"
+         dFim := IBSCAD02->DT_FIM
+      ENDIF
+      IF ValType(nRedI) == "N" .and. ValType(nRedC) == "N"
+         IF AllTrim(IBSCAD02->DESCRICAO) == a[2] .and. ;
+            AllTrim(IBSCAD02->CST_IBSCBS) == a[3] .and. ;
+            AllTrim(IBSCAD02->CCLASSTRIB) == a[4] .and. ;
+            Round(nRedI,4) == Round(a[5],4) .and. ;
+            Round(nRedC,4) == Round(a[6],4) .and. ;
+            IBSCAD02->DT_INICIO == a[7] .and. dFim == a[8] .and. ;
+            AllTrim(IBSCAD02->ATIVO) == a[9]
+            lConfere := .t.
          ENDIF
       ENDIF
    ENDIF
 CATCH oErro
-   cErro := "Erro SQL ou de conexao; resultado incerto."
-   IF lTrans .and. !lCommitIniciado
-      TRY
-         FBRollback(t)
-      CATCH oRollback
-         cErro := "Erro na inclusao e no rollback; confira conexao."
-      END
-   ENDIF
+   lConfere := .f.
 END
-RETURN cErro
+IF Select("IBSCAD02") > 0
+   IBSCAD02->(dbCloseArea())
+ENDIF
+IF nArea > 0
+   dbSelectArea(nArea)
+ENDIF
+RETURN lConfere
