@@ -1,5 +1,6 @@
 /* IBSSalvaRetrato - PROTOTIPO PARA HOMOLOGACAO EM BANCO ISOLADO.
-   Salva cabecalho e itens IBSREC00/01 em uma transacao antes da transmissao.
+   Grava cabecalho e itens antes da transmissao, com commits separados.
+   Falha pode deixar retrato parcial; conferir antes de repetir.
    Nao muda ANFS00/01, nao transmite e nao restaura notas automaticamente.
    A chave ja existente causa erro; nunca sobrepoe retrato existente.
    Nao garante atomicidade da emissao, estoque ou financeiro. */
@@ -13,9 +14,9 @@ FUNCTION IBSSalvaRetrato(nEmp,nNum,cSer,dData,aMapa,aItens,aTotais)
       ValType(aTotais) != 'A'
       RETURN {.F., 'Parametros invalidos do retrato.'}
    ENDIF
-   
+
 altd()
-   
+
    cSer := AllTrim(cSer)
    IF nEmp <= 0 .OR. nEmp != Int(nEmp) .OR. nNum <= 0 .OR. ;
       nNum != Int(nNum) .OR. Empty(cSer) .OR. Len(cSer) > 2 .OR. ;
@@ -41,8 +42,9 @@ altd()
          IF Len(a) < 18
             RETURN {.F., 'Calculo de item incompleto.'}
          ENDIF
-         IF !a[1] .OR. !(a[3] == '200') .OR. ;
-            !(a[4] == '200004' .OR. a[4] == '200007') .OR. ;
+         IF !a[1] .OR. ;
+            !((a[3] == '200' .AND. (a[4] == '200004' .OR. a[4] == '200007')) .OR. ;
+              (a[3] == '000' .AND. a[4] == '000001' .AND. a[11] == 0 .AND. a[12] == 0)) .OR. ;
             aItens[n][1] <= 0 .OR. aItens[n][1] != Int(aItens[n][1]) .OR. ;
             aItens[n][3] <= 0 .OR. aItens[n][3] != Int(aItens[n][3]) .OR. ;
             Round(a[7],2) != Round(aItens[n][7],2)
@@ -64,14 +66,16 @@ altd()
     aadd(sqlCAMPO,{"NFSEMP"      ,str(nEmp,2),.t.})
     aadd(sqlCAMPO,{"NFSNUM"      ,str(nNum,7),.t.})
     aadd(sqlCAMPO,{"NFSSER"      ,cSer,.t.})
-    aadd(sqlCAMPO,{"NFSDTE"      ,formatdta(date()),.t.})
+    aadd(sqlCAMPO,{"NFSDTE"      ,formatdta(dData),.t.})
     aadd(sqlCAMPO,{"QTDITENS"    ,str1(nQt,0),.t.})
     aadd(sqlCAMPO,{"BASE_IBSCBS" ,str1(aTotais[4],2),.t.})
     aadd(sqlCAMPO,{"TOTAL_IBSUF" ,str1(aTotais[5],2),.t.})
     aadd(sqlCAMPO,{"TOTAL_IBSMUN",str1(aTotais[6],2),.t.})
     aadd(sqlCAMPO,{"TOTAL_IBS"   ,str1(aTotais[5]+aTotais[6],2),.t.})
     aadd(sqlCAMPO,{"TOTAL_CBS"   ,str1(aTotais[7],2),.t.})
-    executasql()
+    IF !executasql()
+       cErro := 'Falha ao gravar IBSREC00. Nao transmitir.'
+    ENDIF
 
       IF Empty(cErro)
          FOR n := 1 TO Len(aItens)
@@ -111,15 +115,21 @@ altd()
                aadd(sqlCAMPO, {"RED_CBS",    str1(a[12], 4),          .T.})
                aadd(sqlCAMPO, {"AEFCBS",     str1(a[15], 4),          .T.})
                aadd(sqlCAMPO, {"VLR_CBS",    str1(a[18], 2),          .T.})
-               executasql()
+               IF !executasql()
+                  cErro := 'Falha ao gravar IBSREC01. Retrato pode estar parcial; nao transmitir.'
+                  EXIT
+               ENDIF
             ENDIF
 
          NEXT
       ENDIF
 
    CATCH oErro
-      cErro := 'Erro no retrato. Veja IBS_ERRO_SQL.TXT.'
+      cErro := 'Erro ao preparar retrato. Pode estar parcial; nao transmitir.'
    END
+   IF !Empty(cErro)
+      RETURN {.F., cErro}
+   ENDIF
 RETURN {.T., 'Retrato preparado; ainda nao comprova autorizacao.'}
 
 STATIC FUNCTION IBSRecNum(nValor,nDec)
