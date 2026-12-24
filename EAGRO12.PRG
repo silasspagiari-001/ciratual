@@ -30,6 +30,7 @@ function MANPRO
 parameters M_OPC,M_OPC1,M_OPC2
 local aBlocks := {}
 local aLastPaint
+private M_PCAIBSCBS := 0, M_IBSORIG := 0, M_IBSPREV := 0
 
 aAdd( aBlocks, {|| aEval( GetList, {|oGet| Wvt_DrawBoxGet( oGet:Row, oGet:Col, Len( Transform( oGet:VarGet(), oGet:Picture ) ) ) } ) } )
 
@@ -45,7 +46,7 @@ aLastPaint := WvtSetBlocks( aBlocks )
 *   endif
 
 *   EVAL(oWvtBrw)
-   
+
 *   oDlg:eval(oWvtBrw)
 *   oDlg:Destroy()
 *   oDlg:Create()
@@ -212,12 +213,12 @@ do while .t.
         M_PCACOU=PCACOU
         M_PCARG1=PCARG1
         M_PCARG2=PCARG2
-        M_PCARG0=PCARG0 
+        M_PCARG0=PCARG0
         M_PCAIC1=PCAIC1
         M_PCAIC2=PCAIC2
-        M_PCAIC0=PCAIC0 
+        M_PCAIC0=PCAIC0
         M_PCAPRB=PCAPRB
-        M_PCAIPI=PCAIPI 
+        M_PCAIPI=PCAIPI
         M_PCAEMB=pad(PCAEMB,3)
         M_PCADOS=PCADOS
         M_PCAESC=PCAESC
@@ -304,57 +305,57 @@ do while .t.
     SetColor(_COREDICAO_)
     @ 10, 06 get A_PCAFOR[ 1] picture "99999" color _COREDICAO_ valid verprofor(1,10,6)
     @ 10, 42 get A_PCACODFOR[ 1] color _COREDICAO_ valid iif(A_PCAFOR[ 1] > 0,!empty(A_PCACODFOR[ 1]),.t.)
-    @ 10, 65 get A_PCAOPE[ 1] color _COREDICAO_ 
+    @ 10, 65 get A_PCAOPE[ 1] color _COREDICAO_
     @ 10, 67 get A_PCAMULT[ 1] color _COREDICAO_ picture "99999"
 
     @ 11, 06 get A_PCAFOR[ 2] picture "99999" color _COREDICAO_ valid verprofor(2,11,6)
     @ 11, 42 get A_PCACODFOR[ 2] color _COREDICAO_ valid iif(A_PCAFOR[ 2] > 0,!empty(A_PCACODFOR[ 2]),.t.)
-    @ 11, 65 get A_PCAOPE[ 2] color _COREDICAO_ 
+    @ 11, 65 get A_PCAOPE[ 2] color _COREDICAO_
     @ 11, 67 get A_PCAMULT[ 2] color _COREDICAO_ picture "99999"
 
     @ 12, 06 get A_PCAFOR[ 3] picture "99999" color _COREDICAO_ valid verprofor(3,12,6)
     @ 12, 42 get A_PCACODFOR[ 3] color _COREDICAO_ valid iif(A_PCAFOR[ 3] > 0,!empty(A_PCACODFOR[ 3]),.t.)
-    @ 12, 65 get A_PCAOPE[ 3] color _COREDICAO_ 
+    @ 12, 65 get A_PCAOPE[ 3] color _COREDICAO_
     @ 12, 67 get A_PCAMULT[ 3] color _COREDICAO_ picture "99999"
 
     @ 13, 06 get A_PCAFOR[ 4] picture "99999" color _COREDICAO_ valid verprofor(4,13,6)
     @ 13, 42 get A_PCACODFOR[ 4] color _COREDICAO_ valid iif(A_PCAFOR[ 4] > 0,!empty(A_PCACODFOR[ 4]),.t.)
-    @ 13, 65 get A_PCAOPE[ 4] color _COREDICAO_ 
+    @ 13, 65 get A_PCAOPE[ 4] color _COREDICAO_
     @ 13, 67 get A_PCAMULT[ 4] color _COREDICAO_ picture "99999"
 
     @ 14, 06 get A_PCAFOR[ 5] picture "99999" color _COREDICAO_ valid verprofor(5,14,6)
     @ 14, 42 get A_PCACODFOR[ 5] color _COREDICAO_ valid iif(A_PCAFOR[ 5] > 0,!empty(A_PCACODFOR[ 5]),.t.)
-    @ 14, 65 get A_PCAOPE[ 5] color _COREDICAO_ 
+    @ 14, 65 get A_PCAOPE[ 5] color _COREDICAO_
     @ 14, 67 get A_PCAMULT[ 5] color _COREDICAO_ picture "99999"
 
     @ 15, 06 get A_PCAFOR[ 6] picture "99999" color _COREDICAO_ valid verprofor(6,15,6)
     @ 15, 42 get A_PCACODFOR[ 6] color _COREDICAO_ valid iif(A_PCAFOR[ 6] > 0,!empty(A_PCACODFOR[ 6]),.t.)
-    @ 15, 65 get A_PCAOPE[ 6] color _COREDICAO_ 
+    @ 15, 65 get A_PCAOPE[ 6] color _COREDICAO_
     @ 15, 67 get A_PCAMULT[ 6] color _COREDICAO_ picture "99999"
 
     @ 16, 06 get A_PCAFOR[ 7] picture "99999" color _COREDICAO_ valid verprofor(7,16,6)
     @ 16, 42 get A_PCACODFOR[ 7] color _COREDICAO_ valid iif(A_PCAFOR[ 7] > 0,!empty(A_PCACODFOR[ 7]),.t.)
-    @ 16, 65 get A_PCAOPE[ 7] color _COREDICAO_ 
+    @ 16, 65 get A_PCAOPE[ 7] color _COREDICAO_
     @ 16, 67 get A_PCAMULT[ 7] color _COREDICAO_ picture "99999"
- 
+
     @ 17, 06 get A_PCAFOR[ 8] picture "99999" color _COREDICAO_ valid verprofor(8,17,6)
     @ 17, 42 get A_PCACODFOR[ 8] color _COREDICAO_ valid iif(A_PCAFOR[ 8] > 0,!empty(A_PCACODFOR[ 8]),.t.)
-    @ 17, 65 get A_PCAOPE[ 8] color _COREDICAO_ 
+    @ 17, 65 get A_PCAOPE[ 8] color _COREDICAO_
     @ 17, 67 get A_PCAMULT[ 8] color _COREDICAO_ picture "99999"
 
     @ 18, 06 get A_PCAFOR[ 9] picture "99999" color _COREDICAO_ valid verprofor(9,18,6)
     @ 18, 42 get A_PCACODFOR[ 9] color _COREDICAO_ valid iif(A_PCAFOR[ 9] > 0,!empty(A_PCACODFOR[ 9]),.t.)
-    @ 18, 65 get A_PCAOPE[ 9] color _COREDICAO_ 
+    @ 18, 65 get A_PCAOPE[ 9] color _COREDICAO_
     @ 18, 67 get A_PCAMULT[ 9] color _COREDICAO_ picture "99999"
 
     @ 19, 06 get A_PCAFOR[10] picture "99999" color _COREDICAO_ valid verprofor(10,19,6)
     @ 19, 42 get A_PCACODFOR[10] color _COREDICAO_ valid iif(A_PCAFOR[10] > 0,!empty(A_PCACODFOR[10]),.t.)
-    @ 19, 65 get A_PCAOPE[10] color _COREDICAO_ 
+    @ 19, 65 get A_PCAOPE[10] color _COREDICAO_
     @ 19, 67 get A_PCAMULT[10] color _COREDICAO_ picture "99999"
-  
+
     @ 20, 06 get A_PCAFOR[11] picture "99999" color _COREDICAO_ valid verprofor(11,20,6)
     @ 20, 42 get A_PCACODFOR[11] color _COREDICAO_ valid iif(A_PCAFOR[11] > 0,!empty(A_PCACODFOR[11]),.t.)
-    @ 20, 65 get A_PCAOPE[11] color _COREDICAO_ 
+    @ 20, 65 get A_PCAOPE[11] color _COREDICAO_
     @ 20, 67 get A_PCAMULT[11] color _COREDICAO_ picture "99999"
     read
 
@@ -413,7 +414,7 @@ function INCPRO
         store 0                  to M_PCAMAT ,;
                                     M_PCAFLG
 
-        store space(50)          to M_PCAREF 
+        store space(50)          to M_PCAREF
 
         store  0 to M_PCAMAT
 
@@ -426,7 +427,7 @@ function INCPRO
         if lastkey()=27
           exit
         endif
-        
+
         do while .t.
           if BUSCAREGISTRO("APCA00",1,{str(M_PCAMAT,6,0)},"SELECT")
             M_PCAMAT ++
@@ -439,6 +440,9 @@ function INCPRO
           exit
         enddo
 
+        M_PCAIBSCBS := 0
+        M_IBSORIG := 0
+        M_IBSPREV := 0
         M_CBNEF =space(8)
         M_PCABAR=space(13)
         M_PCAREF=space(50)
@@ -454,11 +458,11 @@ function INCPRO
         M_PCACOU=" "
         M_PCARG1=0
         M_PCARG2=0
-        M_PCARG0=0 
+        M_PCARG0=0
         M_PCAIC1=7
         M_PCAIC2=12
-        M_PCAIC0=18 
-        M_PCAIPI=0 
+        M_PCAIC0=18
+        M_PCAIPI=0
         M_PCAPRB=1
         M_PCAEMB=space(3)
         M_PCADOS=0
@@ -524,7 +528,7 @@ function INCPRO
          else
            grpro02("INSERT",ME_EMP)                       && grava saldo empresa 1
          endif
-         
+
          msg("* * * PRODUTO E SALDO INCLUIDO * * *")
       else
         msgbox1("Problema na inclusao do produto, nao incluido")
@@ -537,9 +541,9 @@ enddo
 
 return ""
 
-*************** 
-function ALTPRO                        && consulta produtos   
-***************                         
+***************
+function ALTPRO                        && consulta produtos
+***************
 
 *telapro("ALTERAR")
 
@@ -602,9 +606,15 @@ aLastPaint := WvtSetBlocks( aBlocks2 )
         endif
 
         mspro01()
-       
+
         select APCA00
 
+        M_PCAIBSCBS := 0
+        IF ValType(APCA00->PCAIBSCBS) == "N"
+          M_PCAIBSCBS := APCA00->PCAIBSCBS
+        ENDIF
+        M_IBSORIG := M_PCAIBSCBS
+        M_IBSPREV := M_PCAIBSCBS
         M_CBNEF =CBNEF
         M_PCABAR=PCABAR
         M_PCALOT=PCALOT
@@ -621,12 +631,12 @@ aLastPaint := WvtSetBlocks( aBlocks2 )
         M_PCACOU=PCACOU
         M_PCARG1=PCARG1
         M_PCARG2=PCARG2
-        M_PCARG0=PCARG0 
+        M_PCARG0=PCARG0
         M_PCAIC1=PCAIC1
         M_PCAIC2=PCAIC2
-        M_PCAIC0=PCAIC0 
+        M_PCAIC0=PCAIC0
         M_PCAPRB=PCAPRB
-        M_PCAIPI=PCAIPI 
+        M_PCAIPI=PCAIPI
         M_PCAEMB=pad(PCAEMB,3)
         M_PCADOS=PCADOS
         M_PCAESC=PCAESC
@@ -661,18 +671,20 @@ aLastPaint := WvtSetBlocks( aBlocks2 )
         M_SLDNESTLE = SLDNESTLE
 
         edpro01("A")
- 
+
         if lastkey() = 27
           msg("* * * PRODUTO NŽO ALTERADO * * *")
           loop
         endif
-       
+
         M_PCAREF=M_PCADES
 
-        grpro01("UPDATE")                       && regrava produto
-        grpro02("UPDATE")                       && regrava saldo
-
-        msg("* * * PRODUTO ALTERADO * * *")
+        IF grpro01("UPDATE")
+          grpro02("UPDATE")                       && regrava saldo
+          msg("* * * PRODUTO ALTERADO * * *")
+        ELSE
+          msgbox1("Falha ao gravar o produto. Verifique os dados.")
+        ENDIF
 
     enddo
 
@@ -693,10 +705,10 @@ do while .t.
 
   rodape("CONSULTA","PRODUTO",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP)
 
-  M_PCAMAT = 0       
+  M_PCAMAT = 0
   M_PCAREF = space(50)
   M_PCADES = space(50)
- 
+
   SetColor(_COREDICAO_)
   @ 06, 20 get M_PCAMAT picture "######" F2 color _CORF2_ funcao "sele_arquivo('APCA00')" retorno @M_PCAMAT
   read
@@ -715,7 +727,7 @@ do while .t.
   sqlCHAVE =  {}
   sqlARQUI = {}
   sqlORDEM = {}
-  
+
   aadd(sqlARQUI,{"APCA00","APCA00"})
   aadd(sqlCAMPO,"ASLD00.SLDFAB")
   aadd(sqlCAMPO,"ASLD00.SLDCUS")
@@ -840,7 +852,7 @@ do while .t.
 
 enddo
 
-return "" 
+return ""
 
 ***************
 function EXCPRO
@@ -862,7 +874,7 @@ function EXCPRO
         @ 07, 20 get     M_PCAMAT picture "######"
         read
 
-        if lastkey() = 27 
+        if lastkey() = 27
           exit
         endif
 
@@ -906,7 +918,7 @@ function EXCPRO
         if M_OPC != 1 .or. lastkey() = 27
           msg("* * * PRODUTO NŽO EXCLUIDO * * *")
           loop
-        endif 
+        endif
 
         sqlORDEM = {}
         sqlCAMPO = {}
@@ -917,16 +929,16 @@ function EXCPRO
 
         BUSCAREGISTRO("APCA00",1,{str(M_PCAMAT,6,0)},"DELETE")
 
-        msg("* * * PRODUTO E SALDOS EXCLUIDO * * *") 
+        msg("* * * PRODUTO E SALDOS EXCLUIDO * * *")
 
     enddo
 
 
-return  "" 
+return  ""
 
 ***************
 function LISPRO
-*************** 
+***************
 parameters M_OPC,M_OPC1
 
         rodape("LISTA","PRODUTO",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP)
@@ -961,23 +973,23 @@ function LISPROa
 ****************
 
 
-        store 0 to M_COD1,; 
+        store 0 to M_COD1,;
                    M_COD2,;
                    M_FORINI,M_FORFIN,M_PCAFOR
 
          sombra(13, 25, 17, 50,_SOMBRA_)
 
         set color to GR+/W+
-           @ 13, 25 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-           @ 14, 25 say "³  Grupo Inicial:        ³" 
-           @ 15, 25 say "³          Final:        ³" 
-           @ 16, 25 say "³     Fornecedor:        ³" 
+           @ 13, 25 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+           @ 14, 25 say "³  Grupo Inicial:        ³"
+           @ 15, 25 say "³          Final:        ³"
+           @ 16, 25 say "³     Fornecedor:        ³"
            @ 17, 25 say "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
-         set color to 
+         set color to
 
         SetColor(_COREDICAO_)
          @ 14, 43 get     M_COD1 picture "####"
-         @ 15, 43 get     M_COD2 picture "####"   
+         @ 15, 43 get     M_COD2 picture "####"
          @ 16, 43 get     M_PCAFOR picture "#######"   valid verpro11()
          read
 
@@ -1044,7 +1056,7 @@ function LISPROa
           eject
         endif
 
-          ? cent_cab(AEMP00->EMPFAN,"LISTAGEM PARA COMPRAS","EAGRO12",132) 
+          ? cent_cab(AEMP00->EMPFAN,"LISTAGEM PARA COMPRAS","EAGRO12",132)
           ? cent_cab(M_DATA,"","PAG.: " + str(PG, 4, 0), 132)
           ? "*-------*--------------------------------------*---*------------------------------*--------*----------*----------*--------*--------*"
           ? "*PRODUTO*     D E S C R I C A O                *UNI*        FORNECEDOR            * ULTIMA *  COMPRA  *  VENDA   * SALDO  * PEDIDO *"
@@ -1108,10 +1120,10 @@ function LISPROa
     ? replicate("-", 132)
 
     eject
- 
+
 desliga()
 
-return "" 
+return ""
 
 ****************
 function LISPROb
@@ -1127,11 +1139,11 @@ function LISPROb
         sombra(13, 25, 17, 49,_SOMBRA_)
 
         set color to GR+/W+
-           @ 13, 25 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
+           @ 13, 25 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
            @ 14, 25 say "³Inicial:               ³"
            @ 15, 25 say "³Final  :               ³"
-           @ 16, 25 say "³Preco  :               ³" 
-           @ 17, 25 say "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
+           @ 16, 25 say "³Preco  :               ³"
+           @ 17, 25 say "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
 
         SetColor(_COREDICAO_)
         @ 14, 35 get     M_GRP1 picture "####"
@@ -1142,9 +1154,9 @@ function LISPROb
         if lastkey() = 27
           return ""
         endif
-              
+
         M_GRP1 = iif(M_GRP1 = 0,     1,M_GRP1)
-        M_GRP2 = iif(M_GRP2 = 0,  9999,M_GRP2) 
+        M_GRP2 = iif(M_GRP2 = 0,  9999,M_GRP2)
 
 
   sqlRELATION = {}
@@ -1203,7 +1215,7 @@ function LISPROb
           eject
         endif
 
-        ? cent_cab(AEMP00->EMPFAN,"LISTAGEM  DE  PRODUTOS - GRUPO","EAGRO12",132) 
+        ? cent_cab(AEMP00->EMPFAN,"LISTAGEM  DE  PRODUTOS - GRUPO","EAGRO12",132)
         ? cent_cab(M_DATA,"PRECO DE " + iif(M_PRECO = "V","VENDA",iif(M_PRECO = "C","COMPRA","CUSTO")),"PAG.: " + str(PG, 4, 0), 132)
         ? "*------*---------------------------------------------*---*---------------*----*----------*-------*----------*--------*-------------*"
         ? "*CODIGO*             D E S C R I C A O               *UNI*    MARCA      *GRUP* NOME     * FORNEC*   NOME   * SALDO  *    PRECO    *"
@@ -1236,7 +1248,7 @@ function LISPROb
             if M_PRECO = "C"
               ?? transform(SLDCPA,"@E ##,###,###.##")
             else
-              if M_PRECO = "V" 
+              if M_PRECO = "V"
                 ?? transform(SLDPRC,"@E ##,###,###.##")
               else
                  ?? transform(SLDCUS,"@E ##,###,###.##")
@@ -1266,7 +1278,7 @@ function LISPROb
 
 desliga()
 
-return "" 
+return ""
 
 ****************
 function LISPROC
@@ -1284,18 +1296,18 @@ function LISPROC
         sombra(12, 25, 19, 62,_SOMBRA_)
 
         set color to GR+/W+
-          @ 12, 25 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-          @ 13, 25 say "³Grupo.....:      ate                ³" 
-          @ 14, 25 say "³Fornecedor:                         ³" 
-          @ 15, 25 say "³% Acresc  :                         ³" 
+          @ 12, 25 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+          @ 13, 25 say "³Grupo.....:      ate                ³"
+          @ 14, 25 say "³Fornecedor:                         ³"
+          @ 15, 25 say "³% Acresc  :                         ³"
           @ 16, 25 say "ÃÄÄÄÄÄÄÄÄÄÄÄÄÄÄrodap‚ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´"
-          @ 17, 25 say "³                                    ³" 
-          @ 18, 25 say "³                                    ³" 
-          @ 19, 25 say "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
+          @ 17, 25 say "³                                    ³"
+          @ 18, 25 say "³                                    ³"
+          @ 19, 25 say "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
         SetColor(_COREDICAO_)
 
         @ 13, 38 get     M_GRPINI picture "####"
-        @ 13, 47 get     M_GRPFIN picture "####"       
+        @ 13, 47 get     M_GRPFIN picture "####"
         @ 14, 38 get     M_PCAFOR picture "9999999"
         @ 15, 38 get     M_PERCEN  picture "###.##"
         @ 17, 27 get     M_ROD1    picture "@!@S34"
@@ -1317,7 +1329,7 @@ function LISPROC
       go top
 
       set order to 4
-      
+
       dbseek(str(M_GRPINI, 4, 0),.t.)
 
       M_IMPRE = impresn()
@@ -1350,7 +1362,7 @@ function LISPROC
 
         store 11 to LN
 
-        do while !eof() .and. LN < 52  
+        do while !eof() .and. LN < 52
 
             if M_PCAFOR > 0
               if !PCAFOR = M_PCAFOR
@@ -1367,14 +1379,14 @@ function LISPROC
 */
 
             if PCAGRP > M_GRPFIN
-              go bottom    
+              go bottom
               skip
               loop
             endif
 
             if PCAGRP != M_GRPANT
                ?
-               ? " "       
+               ? " "
                  ?? chr(27) + "E"
                  ?? str(PCAGRP, 4, 0)
                  ?? " "
@@ -1388,7 +1400,7 @@ function LISPROC
             ? " "
             ?? transform(PCAMAT,"@E #######")
             ?? " "
-            ?? pad(alltrim(PCADES) + " " + PCAMAR, 65) 
+            ?? pad(alltrim(PCADES) + " " + PCAMAR, 65)
             ?? " "
             ?? pad(PCAUNI,02)
             ?? " "
@@ -1410,7 +1422,7 @@ function LISPROC
             endif
 
         enddo
-      
+
         ? replicate("=", 100)
         ? cent_cab("",alltrim(M_ROD1),"",100)
         ? cent_cab("",alltrim(M_ROD2),"",100)
@@ -1422,7 +1434,7 @@ function LISPROC
 
 desliga()
 
-return "" 
+return ""
 
 ****************
 function LISPROd
@@ -1438,12 +1450,12 @@ function LISPROd
         sombra(13, 25, 18, 70,_SOMBRA_)
 
         set color to GR+/W+
-          @ 13, 25 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-          @ 14, 25 say "³Inicial:                                    ³" 
-          @ 15, 25 say "³Final  :                                    ³" 
-          @ 16, 25 say "³Grupo  :      a                             ³" 
-          @ 17, 25 say "³Fornec :         a                          ³" 
-          @ 18, 25 say "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
+          @ 13, 25 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+          @ 14, 25 say "³Inicial:                                    ³"
+          @ 15, 25 say "³Final  :                                    ³"
+          @ 16, 25 say "³Grupo  :      a                             ³"
+          @ 17, 25 say "³Fornec :         a                          ³"
+          @ 18, 25 say "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
         SetColor(_COREDICAO_)
         @ 14, 35 get     M_NOMINI picture "@!"
         @ 15, 35 get     M_NOMFIN picture "@!"
@@ -1489,7 +1501,7 @@ function LISPROd
             eject
         endif
 
-          ? cent_cab(AEMP00->EMPFAN,"PLANILHA PARA BALANCO","EAGRO12",80)    
+          ? cent_cab(AEMP00->EMPFAN,"PLANILHA PARA BALANCO","EAGRO12",80)
           ? cent_cab(M_DATA,"","PAG.: " + str(PG, 4, 0), 80)
           ? "*------*-------------------------------------*----*------*-------*-------------*"
           ? "*CODIGO*  D E S C R I C A O                  *GRP *SALDO *CONTADO*     OBS     *"
@@ -1504,7 +1516,7 @@ function LISPROd
               go bottom
               skip
               loop
-            endif 
+            endif
 
             if PCAGRP < M_GRPINI .or. PCAGRP > M_GRPFIN
               skip
@@ -1557,27 +1569,27 @@ function LISPROd
 
 desliga()
 
-return "" 
+return ""
 
 ****************
 function LISPROE
 ****************
 
 private M_TELA ,;
-        M_OPC 
+        M_OPC
 
     M_TELA = savescreen(02, 05, 21, 77)
- 
+
     do while .t.
 
        M_SPREC = { }
 
-       rodape("LISTA","SALDOS",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP) 
+       rodape("LISTA","SALDOS",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP)
 
        store 0        to M_DESC,;
                          M_SLDCME
 
-       store 1        to PG 
+       store 1        to PG
 
        store "C"      to M_TIPO
 
@@ -1592,15 +1604,15 @@ private M_TELA ,;
        sombra(10, 20, 18, 50,_SOMBRA_)
 
        set color to GR+/W
-         @ 10, 21 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿" 
-         @ 11, 21 say "³      Saldo no Dia:         ³" 
-         @ 12, 21 say "³% Acrescimo Compra:         ³" 
-         @ 13, 21 say "³Cpa/Med/Ven/cUsto :         ³" 
-         @ 14, 21 say "³     Grupo Inicial:         ³" 
-         @ 15, 21 say "³             Final:         ³" 
-         @ 16, 21 say "³Fornecedor Inicial:         ³" 
-         @ 17, 21 say "³             Final:         ³" 
-         @ 18, 21 say "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ" 
+         @ 10, 21 say "ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿"
+         @ 11, 21 say "³      Saldo no Dia:         ³"
+         @ 12, 21 say "³% Acrescimo Compra:         ³"
+         @ 13, 21 say "³Cpa/Med/Ven/cUsto :         ³"
+         @ 14, 21 say "³     Grupo Inicial:         ³"
+         @ 15, 21 say "³             Final:         ³"
+         @ 16, 21 say "³Fornecedor Inicial:         ³"
+         @ 17, 21 say "³             Final:         ³"
+         @ 18, 21 say "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
         SetColor(_COREDICAO_)
         @ 11, 42 get M_DTAINV
         @ 12, 42 get M_DESC   picture "###.##"
@@ -1616,15 +1628,15 @@ private M_TELA ,;
         endif
 
         M_GRPINI = iif(M_GRPINI = 0,   0,M_GRPINI)
-        M_GRPFIN = iif(M_GRPFIN = 0,9999,M_GRPFIN) 
+        M_GRPFIN = iif(M_GRPFIN = 0,9999,M_GRPFIN)
         M_FORINI = iif(M_FORINI = 0,      0,M_FORINI)
-        M_FORFIN = iif(M_FORFIN = 0,9999999,M_FORFIN) 
+        M_FORFIN = iif(M_FORFIN = 0,9999999,M_FORFIN)
 
         M_OPC = decide("Confirma atualiza‡„o de saldo")
 
         if M_OPC = 1
           atualiza_inv(,ME_EMP,M_GRPINI,M_GRPFIN,M_FORINI,M_FORFIN)
-        endif 
+        endif
 
         select APCA00
 
@@ -1651,11 +1663,11 @@ private M_TELA ,;
                LN , PG  ,;
                M_GRPANT,;
                M_TOTFOR
-                 
+
     do while !eof()
-        
+
         store 0 to LN
-            
+
         if M_SLDANT > 0
           ? space(90)
            ?? "A TRANSPORTAR .....      "
@@ -1668,7 +1680,7 @@ private M_TELA ,;
         if PG > 1
           eject
         endif
- 
+
         ? cent_cab(AEMP00->EMPFAN,"INVENTARIO DE PRODUTOS  - " + substr(dtoc(M_DTAINV), 4, 5) + " " + iif(M_TIPO="C","COMPRA",iif(M_TIPO="M","MEDIO",iif(M_TIPO="V","VENDA",iif(M_TIPO="U","CUSTO","")))),"EAGRO12",132)
         ? cent_cab(transform(AEMP00->EMPCGC,"@R 999.999.999/9999-99"),"","PAG.: " + str(PG, 4, 0), 132)
         ? "*------*-----------------------------------------*--*----------*----------*----------*----------*-----------*----------*-----------*"
@@ -1728,7 +1740,7 @@ private M_TELA ,;
               ?? " "
               ?? transform(ASLD00->SLDCUS,"@E ###,###.##")
               ?? " "
-              ?? transform(iif(M_DTAINV=date(),ASLD00->SLDDIS,ASLD00->SLDINV),"@E ###,###,###") 
+              ?? transform(iif(M_DTAINV=date(),ASLD00->SLDDIS,ASLD00->SLDINV),"@E ###,###,###")
               ?? " "
               if M_TIPO = "M"
                 ?? transform(ASLD00->SLDCME,"@E ###,###.##")
@@ -1751,7 +1763,7 @@ private M_TELA ,;
                     M_SLDANT = M_SLDANT + (ASLD00->SLDPRC * iif(M_DTAINV=date(),ASLD00->SLDDIS,ASLD00->SLDINV))
                     M_TOTFOR = M_TOTFOR + (ASLD00->SLDPRC * iif(M_DTAINV=date(),ASLD00->SLDDIS,ASLD00->SLDINV))
                   else
-                    if M_TIPO = "F"  
+                    if M_TIPO = "F"
                       ?? transform(ASLD00->SLDFAB,"@E ###,###.##")
                       ?? " "
                       ?? transform((ASLD00->SLDFAB * iif(M_DTAINV=date(),ASLD00->SLDDIS,ASLD00->SLDINV)),"@E ####,###.##")
@@ -1763,10 +1775,10 @@ private M_TELA ,;
                       ?? transform((ASLD00->SLDCUS * iif(M_DTAINV=date(),ASLD00->SLDDIS,ASLD00->SLDINV)),"@E ####,###.##")
                       M_SLDANT = M_SLDANT + (ASLD00->SLDCUS * iif(M_DTAINV=date(),ASLD00->SLDDIS,ASLD00->SLDINV))
                       M_TOTFOR = M_TOTFOR + (ASLD00->SLDCUS * iif(M_DTAINV=date(),ASLD00->SLDDIS,ASLD00->SLDINV))
-                    endif  
+                    endif
                   endif
                 endif
-              endif 
+              endif
 
             LN = LN + 1
 
@@ -1798,9 +1810,9 @@ desliga()
 
     restscreen(02, 05, 21, 77, M_TELA)
 
-enddo 
+enddo
 
-return "" 
+return ""
 
 ****************
 function LISPROF
@@ -1848,23 +1860,23 @@ return ""
 
 ****************
 function LISSLDA
-**************** 
+****************
 
 parameters M_RELATO
 
 private M_COD1  ,;
-        M_COD2  ,; 
-        M_GRP1  ,; 
+        M_COD2  ,;
+        M_GRP1  ,;
         M_GRP2  ,;
         M_TIPO  ,;
         LN      ,;
         PG      ,;
         M_ESC   ,;
         M_TELA
- 
+
     do while .t.
 
-        rodape("LISTA","SALDOS",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP) 
+        rodape("LISTA","SALDOS",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP)
 
         store 0        to M_COD1,;
                           M_COD2,;
@@ -1878,10 +1890,10 @@ private M_COD1  ,;
           @ 18, 35 say "       Ate:          Grp:     "
         SetColor(_COREDICAO_)
 
-        @ 17, 47 get M_COD1 picture "#######"  
-        @ 18, 47 get M_COD2 picture "#######"   
-        @ 17, 62 get M_GRP1 picture "####"     
-        @ 18, 62 get M_GRP2 picture "####"     
+        @ 17, 47 get M_COD1 picture "#######"
+        @ 18, 47 get M_COD2 picture "#######"
+        @ 17, 62 get M_GRP1 picture "####"
+        @ 18, 62 get M_GRP2 picture "####"
         read
 
         if lastkey() = 27
@@ -1889,9 +1901,9 @@ private M_COD1  ,;
         endif
 
         M_COD1 = iif(M_COD1 = 0,      1,M_COD1)
-        M_COD2 = iif(M_COD2 = 0,9999999,M_COD2) 
+        M_COD2 = iif(M_COD2 = 0,9999999,M_COD2)
         M_GRP1 = iif(M_GRP1 = 0,      1,M_GRP1)
-        M_GRP2 = iif(M_GRP2 = 0,   9999,M_GRP2) 
+        M_GRP2 = iif(M_GRP2 = 0,   9999,M_GRP2)
 
         select APCA00
 
@@ -1902,7 +1914,7 @@ private M_COD1  ,;
         go top
 
         set order to 4
- 
+
         dbseek(str(M_GRP1, 4, 0),.t.)
 
         M_IMPRE = impresn()
@@ -1918,19 +1930,19 @@ private M_COD1  ,;
     store 0 to PG , GR
 
     do while !eof()
-                    
+
         store PG + 1 to PG
 
         if PG > 1
             eject
         endif
 
-        ? cent_cab(AEMP00->EMPFAN,"LISTAGEM DE SALDOS ","EAGRO12",132) 
+        ? cent_cab(AEMP00->EMPFAN,"LISTAGEM DE SALDOS ","EAGRO12",132)
         ? cent_cab(M_DATA,alltrim(time() + " " + alltrim(M_RELATO)),"PAG.: " + str(PG, 4, 0), 132)
         ? "*-------*--------------------------------------------*-----*---------------------------*---*---------*--------------*--------------*"
         ? "* CODIG *        D E S C R I C A O                   *FORN * NOME                      *UNI*  SALDO  * PRC UNITARIO *VALOR ESTOQUE *"
         ? "*-------*--------------------------------------------*-----*---------------------------*---*---------*--------------*--------------*"
-*           999,999 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX XXXXX XXXXXXXXXXXXXXXXXXXXXXXXXXX XXX #####.### ###,###,###.## ###,###,###.##
+*           999,999 3C4mqT1GbjXMoKiim8qBPPbvsrpaE5c24P1drJsPtifN XXXXX XXXXXXXXXXXXXXXXXXXXXXXXXXX XXX #####.### ###,###,###.## ###,###,###.##
 
         store 5 to LN
 
@@ -1947,22 +1959,22 @@ private M_COD1  ,;
             loop
           endif
 
-          if M_OPC != 1 
-            if M_OPC = 2 
+          if M_OPC != 1
+            if M_OPC = 2
               if ASLD00->SLDDIS <= 0
                 skip
                 loop
               endif
             endif
 
-            if M_OPC = 3 
+            if M_OPC = 3
               if ASLD00->SLDDIS >= 0
                 skip
                 loop
               endif
              endif
 
-            if M_OPC = 4 
+            if M_OPC = 4
               if ASLD00->SLDDIS != 0
                 skip
                 loop
@@ -1992,9 +2004,9 @@ private M_COD1  ,;
               select APCA00
 
               if lTemmov
-                skip 
+                skip
                 loop
-              endif 
+              endif
 
             endif
 
@@ -2037,7 +2049,7 @@ private M_COD1  ,;
               ?? transform(ASLD00->SLDPRC,"@E ###,###,###.##")
               ?? " "
               ?? transfor((ASLD00->SLDPRC * ASLD00->SLDDIS),"@E ###,###,###.##")
-  
+
             store LN + 1 to LN
 
             skip
@@ -2065,9 +2077,9 @@ private M_COD1  ,;
 
 desliga()
 
-enddo 
+enddo
 
-return "" 
+return ""
 
 ****************
 function PEGAEMP
@@ -2092,20 +2104,20 @@ function LISPROG
 ****************
 
 private M_TELA ,;
-        M_OPC 
+        M_OPC
 
     M_TELA = savescreen(02, 05, 21, 77)
- 
+
     do while .t.
 
-       rodape("LISTA","SALDOS",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP) 
+       rodape("LISTA","SALDOS",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP)
 
 
 
        store 0        to M_DESC,;
                          M_SLDCME
 
-       store 2        to PG 
+       store 2        to PG
 
        store "M"      to M_TIPO
 
@@ -2193,13 +2205,13 @@ private M_TELA ,;
         endif
 
         M_GRPINI = iif(M_GRPINI = 0,   0,M_GRPINI)
-        M_GRPFIN = iif(M_GRPFIN = 0,9999,M_GRPFIN) 
+        M_GRPFIN = iif(M_GRPFIN = 0,9999,M_GRPFIN)
 
         M_FORINI = iif(M_FORINI = 0,      0,M_FORINI)
         M_FORFIN = iif(M_FORFIN = 0,9999999,M_FORFIN)
 
         M_OPC = decide("Confirma atualiza‡„o de saldo")
- 
+
         M_SPREC = { }
 
 
@@ -2270,9 +2282,9 @@ private M_TELA ,;
 
     store 0 to M_SLDANT ,;
                LN       ,;
-               M_GRPANT ,;  
-               M_TOTFOR 
-               
+               M_GRPANT ,;
+               M_TOTFOR
+
 // CALCULA VALOR
 
     M_S = strzero(nCodemp,2)
@@ -2340,14 +2352,14 @@ private M_TELA ,;
                     endif
                   endif
                 endif
-              endif 
+              endif
 
             skip
 
     enddo
 
 if M_VALOR > 0
-  M_PERC = M_VALOR / M_SLDANT 
+  M_PERC = M_VALOR / M_SLDANT
 else
   M_PERC = 1
 endif
@@ -2362,10 +2374,10 @@ M_SOTRIB = 0
     go top
 
     do while !eof()
-        
+
         store 0 to LN
 
-        if M_TIPREL = "A"            
+        if M_TIPREL = "A"
           if M_SLDANT > 0
             ? space(90)
              ?? "A TRANSPORTAR .....      "
@@ -2409,7 +2421,7 @@ M_SOTRIB = 0
             ? "+------+-------------------------------------------------------------------------------------+--+-----------+----------+-----------+"
 *             999999 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX XX ###,###.### ###,###.## ####,###.##
           endif
-          
+
         endif
 
         LN = LN + 5
@@ -2420,7 +2432,7 @@ M_SOTRIB = 0
              ?? "DE TRANSPORTE .....  "
              ?? transform(M_SLDANT, "@E #####,###,###.##")
             LN = LN + 1
-          endif 
+          endif
         endif
 
         do while !eof() .and. LN < 55
@@ -2496,7 +2508,7 @@ M_SOTRIB = 0
 
                 M_VALINV = ((SLDCME * M_SLDINV)*M_PERC)
                 M_SLDCME = M_VALINV / M_SLDINV
-    
+
                 if APCA00->PCATRI = 1 .OR. APCA00->PCATRI = 3
                   M_SOTRIB += M_VALINV
                 endif
@@ -2536,15 +2548,15 @@ M_SOTRIB = 0
                     endif
                   endif
                 endif
-              endif 
+              endif
 
               M_VALICM = 0
               if PCATRI = 1
                 M_VALICM = (M_VALINV/100) * PCAIC0
               endif
-              
+
               M_TOTICM += M_VALICM
-              
+
               if M_MOSICM == "S"
                 ?? transform(M_VALICM,"@R 9999,999.99")
               endif
@@ -2568,7 +2580,7 @@ M_SOTRIB = 0
 
 
     if M_TIPREL = "A"
-      ? space(94)  
+      ? space(94)
        ?? "TOT. DO FORNECEDOR.  "
        ?? transform(M_TOTFOR, "@E #####,###,###.##")
     endif
@@ -2598,9 +2610,9 @@ desliga(80)
 
 restscreen(02, 05, 21, 77, M_TELA)
 
-enddo 
+enddo
 
-return "" 
+return ""
 
 
 ****************
@@ -2612,11 +2624,11 @@ private M_TELA ,;
 
     do while .t.
 
-      rodape("LISTA","SALDO",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP) 
+      rodape("LISTA","SALDO",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP)
 
       sombra(13, 23, 21, 54,_SOMBRA_)
       set color to N/BG
-          @ 13, 23, 21, 54 box M_FRAME1     
+          @ 13, 23, 21, 54 box M_FRAME1
       set color to W+/BG,W+/N
           @ 14, 24 prompt  "Saldos de todos os Produtos   " position 01 highlite R/BG
           @ 15, 24 prompt  "Produtos Com Saldo Positivo   " position 01 highlite R/BG
@@ -2626,10 +2638,10 @@ private M_TELA ,;
           @ 19, 24 prompt  "Produtos Acima Estoque MAXIMO " position 10 highlite R/BG
           @ 20, 24 prompt  "Produtos Abaixo Estoque MINIMO" position 25 highlite R/BG
           menu to M_OPC
-        set color to 
+        set color to
 
         M_TELA = savescreen(01, 01, 23, 79)
- 
+
         do case
            case M_OPC = 0
              exit
@@ -2650,7 +2662,7 @@ private M_TELA ,;
               SetColor(_COREDICAO_)
                @ 17, 49 get M_DTA
                read
-             set color to    
+             set color to
              if lastkey() = 27
                exit
              endif
@@ -2676,7 +2688,7 @@ function LISPROI
 
     M_COMSUB = " "
     M_PCANBM = space(08)
-     
+
     sombra(11, 25, 18, 54,_SOMBRA_)
 
     set color to B/W
@@ -2690,20 +2702,20 @@ function LISPROI
       @ 18, 25 say     "ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ"
         SetColor(_COREDICAO_)
 
-    @ 12, 43 get     M_COD1   picture "####"  
-    @ 13, 43 get     M_COD2   picture "####"   
+    @ 12, 43 get     M_COD1   picture "####"
+    @ 13, 43 get     M_COD2   picture "####"
     @ 14, 43 get     M_PCAFOR picture "#######"       valid verpro11()
-    @ 15, 43 get     M_FORFIN picture "#######"   
+    @ 15, 43 get     M_FORFIN picture "#######"
     @ 16, 43 get     M_COMSUB picture "@!"            valid M_COMSUB $ "SNT"
     @ 17, 43 get     M_PCANBM picture "@R 9999.99.99"
-    read 
+    read
 
     if lastkey() = 27
       return ""
     endif
 
     M_COD1   = iif(M_COD1 = 0,   1,M_COD1)
-    M_COD2   = iif(M_COD2 = 0,9999,M_COD2) 
+    M_COD2   = iif(M_COD2 = 0,9999,M_COD2)
 
     select APCA00
 
@@ -2712,7 +2724,7 @@ function LISPROI
                     str(PCAGRP, 4, 0)                     into AGRP00
 
     set order to 4
- 
+
     dbseek(str(M_COD1, 4, 0),.t.)
 
     M_IMPRE = impresn()
@@ -2748,7 +2760,7 @@ function LISPROI
               go bottom
               skip
               loop
-            endif 
+            endif
 
             if M_FORINI > 0
               if PCAFOR <  M_FORINI .or. PCAFOR > M_FORFIN
@@ -2756,13 +2768,13 @@ function LISPROI
                 loop
               endif
             endif
-            
+
             if !empty(M_PCANBM)
               if !PCANBM = M_PCANBM
                 skip
                 loop
               endif
-            endif 
+            endif
 
             if !M_COMSUB = "T"
               if M_COMSUB = "S"
@@ -2821,10 +2833,10 @@ function LISPROI
     ? replicate("-", 80)
 
     eject
- 
+
     desliga()
 
-return "" 
+return ""
 
 
 ****************
@@ -2834,19 +2846,19 @@ function LISSLDI
 parameters M_RELATO
 
 private M_COD1  ,;
-        M_COD2  ,; 
-        M_GRP1  ,; 
+        M_COD2  ,;
+        M_GRP1  ,;
         M_GRP2  ,;
         M_TIPO  ,;
         LN      ,;
         PG      ,;
         M_ESC   ,;
         M_TELA
- 
- 
+
+
     do while .t.
 
-      rodape("LISTA","GRUPO",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP) 
+      rodape("LISTA","GRUPO",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP)
 
         store space(42) to M_COD1,;
                            M_COD2
@@ -2861,8 +2873,8 @@ private M_COD1  ,;
           @ 17, 21 say    " Ate:                                           "
         SetColor(_COREDICAO_)
 
-        @ 16, 27 get M_COD1 picture "@!"     
-        @ 17, 27 get M_COD2 picture "@!"     
+        @ 16, 27 get M_COD1 picture "@!"
+        @ 17, 27 get M_COD2 picture "@!"
         read
 
         if lastkey() = 27
@@ -2870,18 +2882,18 @@ private M_COD1  ,;
         endif
 
         M_GRP1 = iif(M_GRP1 = 0,     1,M_GRP1)
-        M_GRP2 = iif(M_GRP2 = 0,  9999,M_GRP2) 
+        M_GRP2 = iif(M_GRP2 = 0,  9999,M_GRP2)
         M_COD1 = iif(empty(M_COD1)," "                                         ,M_COD1)
-        M_COD2 = iif(empty(M_COD2),"ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",M_COD2) 
+        M_COD2 = iif(empty(M_COD2),"ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",M_COD2)
 
         select APCA00
 
-        set relation to str(ME_EMP, 2, 0) + str(PCAMAT, 6, 0) into ASLD00 
+        set relation to str(ME_EMP, 2, 0) + str(PCAMAT, 6, 0) into ASLD00
 
         go top
 
         set order to 7
- 
+
         dbseek(M_COD1,.t.)
 
         M_IMPRE = impresn()
@@ -2906,7 +2918,7 @@ private M_COD1  ,;
           eject
         endif
 
-        ? cent_cab(AEMP00->EMPFAN,"LISTAGEM DE SALDOS EM ORDEM DE FABRICANTE","EAGRO12",132) 
+        ? cent_cab(AEMP00->EMPFAN,"LISTAGEM DE SALDOS EM ORDEM DE FABRICANTE","EAGRO12",132)
         ? cent_cab(M_DATA,M_RELATO,"PAG.: " + str(PG, 4, 0), 132)
         ? "*-------*------------------------------------------------------------*---*----------*------*------*------*--------*----------------*"
         ? "*  COD  *        D E S C R I C A O                                   *UNI* EMBALAGEM* MIN  * MAX  * SALDO*  DATA  *  R$ ULT COMPRA *"
@@ -2916,15 +2928,15 @@ private M_COD1  ,;
         store 5 to LN
 
         do while !eof() .and. LN < 60
-                    
+
           if left(PCAFAB,len(alltrim(M_COD2))) > left(M_COD2,len(alltrim(M_COD2)))
             go bottom
             skip
             loop
-          endif 
+          endif
 
-          if M_OPC != 1 
-            if M_OPC = 2 
+          if M_OPC != 1
+            if M_OPC = 2
               if ASLD00->SLDDIS <= 0
                 skip
                 loop
@@ -2932,8 +2944,8 @@ private M_COD1  ,;
             endif
           endif
 
-          if M_OPC != 1 
-            if M_OPC = 3 
+          if M_OPC != 1
+            if M_OPC = 3
               if ASLD00->SLDDIS >= 0
                 skip
                 loop
@@ -2941,8 +2953,8 @@ private M_COD1  ,;
              endif
           endif
 
-          if M_OPC != 1 
-            if M_OPC = 4 
+          if M_OPC != 1
+            if M_OPC = 4
               if ASLD00->SLDDIS != 0
                 skip
                 loop
@@ -2950,7 +2962,7 @@ private M_COD1  ,;
              endif
           endif
 
-          if M_OPC != 1 
+          if M_OPC != 1
             if M_OPC = 5
               if ASLD00->SLDDTS > M_DTA
                 skip
@@ -2959,7 +2971,7 @@ private M_COD1  ,;
             endif
           endif
 
-          if M_OPC != 1 
+          if M_OPC != 1
             if M_OPC = 6
               if ASLD00->SLDDIS <= ASLD00->SLDMAX
                 skip
@@ -2968,7 +2980,7 @@ private M_COD1  ,;
             endif
           endif
 
-          if M_OPC != 1 
+          if M_OPC != 1
             if M_OPC = 7
               if ASLD00->SLDDIS >= ASLD00->SLDMIN
                 skip
@@ -2982,7 +2994,7 @@ private M_COD1  ,;
             ? "**** " + PCAFAB + "****"
             ?
             M_FABANT = PCAFAB
-            LN += 3 
+            LN += 3
           endif
 
             ? " "
@@ -3003,7 +3015,7 @@ private M_COD1  ,;
               ?? ASLD00->SLDDTE
               ?? " "
               ?? transform(ASLD00->SLDCPA,"@E #####,###,###.##")
-  
+
             LN++
 
             skip
@@ -3027,9 +3039,9 @@ private M_COD1  ,;
 
 desliga()
 
-enddo 
+enddo
 
-return "" 
+return ""
 
 *********************
 function ATUALIZA_INV(TIPO,F_EMP,F_GRPINI,F_GRPFIN,F_FORINI,F_FORFIN)
@@ -3216,17 +3228,17 @@ private M_SLD
 
       select PRODUTOS
       skip
-      
+
     enddo
 
     oPBar2:DeActivate()
 
 
-return "" 
+return ""
 
 ***************
 function OUTPRO
-*************** 
+***************
 parameters M_OPC,M_OPC1,M_OPC2
 
         rodape("PRECOS","PRODUTO",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP)
@@ -3249,7 +3261,7 @@ return ""
 
 ***************
 function OUTPROa
-*************** 
+***************
 
     private M_PCAMAT ,;
             M_PCAPRC
@@ -3261,7 +3273,7 @@ function OUTPROa
         tlpro01()
 
 
-        rodape("ALTERA","PRECO",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP) 
+        rodape("ALTERA","PRECO",M_FAN,"EAGRO12","Mem: " + str(memory(0), 5),M_EMP)
 
         store 0         to M_PCAMAT ,;
                            M_SLDCUS ,;
@@ -3308,14 +3320,14 @@ function OUTPROa
 
         select ASLD00
 
-        do while .t. 
+        do while .t.
           if rlock()
-            replace SLDCUS with M_SLDCUS        
-            replace SLDMAR with M_SLDMAR        
-            replace SLDPRC with M_SLDPRC        
+            replace SLDCUS with M_SLDCUS
+            replace SLDMAR with M_SLDMAR
+            replace SLDPRC with M_SLDPRC
             unlock
             commit
-            exit 
+            exit
           else
             msg("* * * (ASLD00) REGISTRO SENDO USADO * * *")
           endif
@@ -3328,12 +3340,12 @@ function OUTPROa
 
         select APCA00
 
-        do while .t. 
+        do while .t.
           if rlock()
-            replace PCAREF with M_PCAREF        
+            replace PCAREF with M_PCAREF
             unlock
             commit
-            exit 
+            exit
           else
             msg("* * * (ASLD00) REGISTRO SENDO USADO * * *")
           endif
@@ -3348,7 +3360,7 @@ function OUTPROa
 
     enddo
 
-return "" 
+return ""
 
 ****************
 function OUTPROb
@@ -3439,30 +3451,30 @@ function OUTPROb
 
     enddo
 
-return "" 
+return ""
 
 ****************
 function OUTPROC
 ****************
 
-  private M_OPC 
+  private M_OPC
 
 
      store 0 to M_GRPINI,;
                 M_GRPFIN
 
      store 0         to M_FORINI,;
-                        M_FORFIN,; 
-                        M_PERCEN 
+                        M_FORFIN,;
+                        M_PERCEN
 
      sombra(11, 25, 15, 61,_SOMBRA_)
 
      set color to B/W
-       @ 11, 25 say    "                                     " 
-       @ 12, 25 say    "      Grupo Inicial:                 " 
-       @ 13, 25 say    " Fornecedor Inicial:                 " 
-       @ 14, 25 say    "             Margem:                 " 
-       @ 15, 25 say    "                                     " 
+       @ 11, 25 say    "                                     "
+       @ 12, 25 say    "      Grupo Inicial:                 "
+       @ 13, 25 say    " Fornecedor Inicial:                 "
+       @ 14, 25 say    "             Margem:                 "
+       @ 15, 25 say    "                                     "
         SetColor(_COREDICAO_)
 
      @ 12, 46 get     M_GRPINI picture "####"
@@ -3487,14 +3499,14 @@ function OUTPROC
      do while !eof()
 
 
-        if M_GRPINI > 0 
+        if M_GRPINI > 0
           if !str(PCAGRP,4) == str(M_GRPINI,4)
             skip
             loop
           endif
         endif
 
-        if M_FORINI > 0 
+        if M_FORINI > 0
           if !str(PCAFOR,7) == str(M_FORINI,7)
             skip
             loop
@@ -3507,7 +3519,7 @@ function OUTPROC
 
         select ASLD00
 
-        do while .t. 
+        do while .t.
           if rlock()
             replace SLDMAR with M_PERCEN
             if SLDCUS > SLDCPA
@@ -3517,7 +3529,7 @@ function OUTPROC
             endif
             unlock
             commit
-            exit 
+            exit
           else
             msg("* * * (ASLD00) REGISTRO SENDO USADO * * *")
           endif
@@ -3534,11 +3546,11 @@ function OUTPROC
 
      msg("* * * FIM DO PROCESSO DE ALTERACAO DE PRECOS * * *")
 
-return "" 
+return ""
 
-**************** 
-function TLPRO01 
-**************** 
+****************
+function TLPRO01
+****************
 
 
   nbox(3, 05, 20, 74,"W/W+",.t.)
@@ -3553,7 +3565,7 @@ function TLPRO01
     @ 11, 06 say     " Classific. :                                Mapa Resumido:         "
     @ 12, 06 say     " Tributa‡„o :       Com:         Grp:         Esc:     Csp:   Cou:  "
     @ 13, 06 say     " Marca      :                                 Emb:     Lis:         "
-    @ 14, 06 say     "                                                                    "
+    @ 14, 06 say     " Regra IBS/CBS:            Enter=Lista CST:    Class:                 "
     @ 15, 06 say     " P‡o Fabrica:            P‡o Compra:            Dta Compra:         "
     @ 16, 06 say     " P‡o Custo  :            P‡o M‚dio :            Dta Pagto :         "
     @ 17, 06 say     " % Margem   :            Est M ximo:            Saldo Inve:         "
@@ -3691,9 +3703,9 @@ endif
 
 return .t.
 
-****************  
+****************
 function EDPRO01(F_TIPO)
-****************                  
+****************
 
   LOCAL aBlocks := {}
 
@@ -3750,6 +3762,9 @@ function EDPRO01(F_TIPO)
     @ 13, 57  get     M_PCAEMB picture "999"
     @ 13, 66  get     M_PCALIS picture "@!"
 
+    IBSMostProd(M_PCAIBSCBS)
+    @ 14, 22  get     M_PCAIBSCBS picture "9999999999" valid IBSVerReg(@M_PCAIBSCBS)
+
     @ 15, 20  get     M_SLDFAB picture "#######.##"
     @ 16, 20  get     M_SLDCUS picture "#######.##"
     @ 17, 20  get     M_SLDMAR picture "#####.####" valid verpro09()
@@ -3767,7 +3782,7 @@ function EDPRO01(F_TIPO)
     @ 19, 66  get     M_SALDONESTLE picture "########"
     @ 19, 20  get     M_CBNEF  picture "@!" F2 color _CORF2_ valid vercbnef() funcao "sele_arquivo('CBNEF')" retorno @M_CBNEF
     read
- 
+
 return ""
 
 ***************
@@ -3888,13 +3903,13 @@ enddo
 
 return M_NOM
 
-**************** 
+****************
 function MSPRO01
 ****************
 
 MS = strzero(ME_EMP,2)
 
-  select APCA00 
+  select APCA00
 
   setcolor("N/W*")
 
@@ -3941,6 +3956,13 @@ MS = strzero(ME_EMP,2)
     @ 13, 57 say     PCAEMB picture "999"
     @ 13, 66 say     PCALIS picture "@!"
 
+    IF ValType(APCA00->PCAIBSCBS) == "N"
+      @ 14, 22 SAY APCA00->PCAIBSCBS picture "9999999999"
+      IBSMostProd(APCA00->PCAIBSCBS)
+    ELSE
+      @ 14, 22 SAY 0 picture "9999999999"
+    ENDIF
+
     @ 15, 20 say     SLDFAB picture "#######.##"
     @ 16, 20 say     SLDCUS picture "#######.##"
     @ 17, 20 say     SLDMAR picture "#####.####"
@@ -3976,6 +3998,18 @@ sqlARQUI = {"APCA00",cACAO}
 aadd(sqlCHAVE,{"PCAMAT",str(M_PCAMAT,6)})
 
 if !cACAO $ "#DELETE#SELECT#"
+     // ALTERACAO: nao sobrescrever um vinculo nao alterado.
+     IF (cACAO == "INSERT" .AND. M_PCAIBSCBS > 0) .OR. ;
+        (cACAO == "UPDATE" .AND. M_PCAIBSCBS != M_IBSORIG)
+       IF !IBSValProd()
+         RETURN .f.
+       ENDIF
+       IF M_PCAIBSCBS == 0
+         aadd(sqlCAMPO,{"PCAIBSCBS","NULL",.t.})
+       ELSE
+         aadd(sqlCAMPO,{"PCAIBSCBS",AllTrim(Str(M_PCAIBSCBS,10,0)),.t.})
+       ENDIF
+     ENDIF
      aadd(sqlCAMPO,{"PCAMAT",str(M_PCAMAT),.t.})
      aadd(sqlCAMPO,{"PCAGRP",str(M_PCAGRP),.t.})
      aadd(sqlCAMPO,{"PCAFOR",str(M_PCAFOR),.t.})
@@ -4023,9 +4057,9 @@ if !cACAO $ "#DELETE#SELECT#"
   return .t.
 
 
-**************** 
+****************
 function GRPRO02(cACAO,cEMPRESA)
-****************  
+****************
 
 if cEMPRESA = NIL
   cEMPRESA = ME_EMP
@@ -4212,7 +4246,7 @@ parameters M_CVE ,;
     msg("* * * " + rtrim(CVENOM) + " * * *")
 
 
-return .t.    
+return .t.
 
 *****************
 function VERPRO09
@@ -4256,14 +4290,14 @@ private M_PCASEQ
 
 return .f.
 
-****************** 
+******************
 function  VERPRO11
 ******************
 
   if lastkey() = 5
     return .t.
   endif
-        
+
   if M_PCAFOR > 0
      M_FORINI = M_PCAFOR
      M_FORFIN = val(left(str(M_PCAFOR, 7, 0), 5) + str(99, 2, 0))
@@ -4271,7 +4305,7 @@ function  VERPRO11
 
 return .t.
 
-****************** 
+******************
 function  VERPRO13
 ******************
 
@@ -4322,7 +4356,7 @@ F_HELP = val(left(M_TIPOS[TIPO1],1))
 
 return .t.
 
-****************** 
+******************
 function  VERPRO14
 ******************
 
@@ -4333,7 +4367,7 @@ endif
 
 return .t.
 
-****************** 
+******************
 function  VERPRO15
 ******************
 
@@ -4349,14 +4383,14 @@ function  VERPRO15
 return .t.
 
 *****************
-function VERPRO16 
+function VERPRO16
 *****************
 
 if M_PCAFOR > 0
    M_FORFIN = val(left(str(M_PCAFOR, 7, 0), 5) + str(99, 2, 0))
 endif
 
-return .t.    
+return .t.
 
 *****************
 function VERPRO17
@@ -4392,12 +4426,12 @@ function SETAPRO_B
 
   set color to R+
     @ 24, 25 say       "(ENTER) Observacoes (ESC) Saida"
-  set color to 
+  set color to
 
   set color to GR+
     @ 24, 26 say "ENTER"
     @ 24, 46 say "ESC"
-  set color to 
+  set color to
 
 return ""
 
@@ -4409,12 +4443,12 @@ function SETAPRO_C
 
   set color to R+
     @ 24, 25 say       "(ENTER) Observacoes (ESC) Saida"
-  set color to 
+  set color to
 
   set color to GR+
     @ 24, 26 say "ENTER"
     @ 24, 46 say "ESC"
-  set color to 
+  set color to
 
 return ""
 
@@ -4430,14 +4464,14 @@ function ALTOBSPRO
     M_SLDENC = ASLD00->SLDENC
     M_SLDIMP = ASLD00->SLDIMP
     M_SLDFRE = ASLD00->SLDFRE
- 
+
     M_SLDFAB = ASLD00->SLDFAB
     M_SLDMAR = ASLD00->SLDMAR
     M_SLDFNL = ASLD00->SLDFNL
 
     M_SLDDTP = ASLD00->SLDDTP
     M_SLDDIS = ASLD00->SLDDIS
-    M_SLDINV = ASLD00->SLDINV 
+    M_SLDINV = ASLD00->SLDINV
 
       SetColor(_COREDICAO_)
 
@@ -4445,10 +4479,10 @@ function ALTOBSPRO
       @ 18, 13 get M_SLDDES picture "@!@S11"
       @ 19, 13 get M_SLDCPG picture "@!@S11"
 
-      @ 17, 35 get M_SLDENC picture "@!"  
-      @ 18, 35 get M_SLDIMP picture "@!"  
-      @ 19, 35 get M_SLDFRE picture "@!"  
- 
+      @ 17, 35 get M_SLDENC picture "@!"
+      @ 18, 35 get M_SLDIMP picture "@!"
+      @ 19, 35 get M_SLDFRE picture "@!"
+
       @ 17, 53 get M_SLDFAB picture "#######.##"
       @ 18, 53 get M_SLDMAR picture "#####.####"
       @ 19, 53 get M_SLDFNL picture "#######.##"
@@ -4471,19 +4505,19 @@ function ALTOBSPRO
          replace SLDENC with M_SLDENC
          replace SLDIMP with M_SLDIMP
          replace SLDFRE with M_SLDFRE
- 
+
          replace SLDFAB with M_SLDFAB
          replace SLDMAR with M_SLDMAR
          replace SLDFNL with M_SLDFNL
 
          replace SLDDTP with M_SLDDTP
          replace SLDDIS with M_SLDDIS
-         replace SLDINV with M_SLDINV 
-         unlock   
+         replace SLDINV with M_SLDINV
+         unlock
          commit
          exit
        else
-         msg("* * * (ASLD00) REGISTRO SENDO USADO * * *") 
+         msg("* * * (ASLD00) REGISTRO SENDO USADO * * *")
        endif
        if lastkey()=17
          exit
@@ -4739,3 +4773,200 @@ End
 
 Return nOption
 
+
+// Cadastro de regra por produto - prototipo para homologacao.
+// Nao cria regras nem valida o enquadramento tributario.
+static function IBSConsultaProd(nCodigo)
+local aRet := {.f.,"","","",CToD(""),CToD(""),""}
+local nArea := Select(), cSql, oErro, lOk := .f.
+if ValType(nCodigo) != "N"
+  return aRet
+endif
+if nCodigo <= 0 .or. nCodigo != Int(nCodigo) .or. nCodigo > 2147483647
+  return aRet
+endif
+if Select("IBSRG01") > 0
+  return aRet
+endif
+cSql := "SELECT CODIGO, DESCRICAO, CST_IBSCBS, CCLASSTRIB, " + ;
+        "DT_INICIO, DT_FIM, ATIVO FROM IBSCBS_REGRA WHERE CODIGO=" + ;
+        AllTrim(Str(nCodigo,10,0))
+TRY
+  dbUseArea(.t.,"SQLMIX",cSql,"IBSRG01")
+  if !IBSRG01->(Eof())
+    aRet[1] := .t.
+    if ValType(IBSRG01->DESCRICAO) == "C"
+      aRet[2] := AllTrim(IBSRG01->DESCRICAO)
+    endif
+    if ValType(IBSRG01->CST_IBSCBS) == "C"
+      aRet[3] := AllTrim(IBSRG01->CST_IBSCBS)
+    endif
+    if ValType(IBSRG01->CCLASSTRIB) == "C"
+      aRet[4] := AllTrim(IBSRG01->CCLASSTRIB)
+    endif
+    if ValType(IBSRG01->DT_INICIO) == "D"
+      aRet[5] := IBSRG01->DT_INICIO
+    endif
+    if ValType(IBSRG01->DT_FIM) == "D"
+      aRet[6] := IBSRG01->DT_FIM
+    endif
+    if ValType(IBSRG01->ATIVO) == "C"
+      aRet[7] := Upper(AllTrim(IBSRG01->ATIVO))
+    endif
+  endif
+CATCH oErro
+  aRet := {.f.,"","","",CToD(""),CToD(""),""}
+END
+if Select("IBSRG01") > 0
+  IBSRG01->(dbCloseArea())
+endif
+if nArea > 0
+  dbSelectArea(nArea)
+endif
+return aRet
+
+static function IBSMostProd(nCodigo)
+local aReg, cText := Space(3), cClass := Space(6)
+if ValType(nCodigo) == "N" .and. nCodigo > 0
+  aReg := IBSConsultaProd(nCodigo)
+  if aReg[1]
+    cText := PadR(aReg[3],3)
+    cClass := PadR(aReg[4],6)
+  endif
+endif
+@ 14, 49 SAY cText
+@ 14, 60 SAY cClass
+return ""
+
+static function IBSValProd()
+local aReg
+if ValType(M_PCAIBSCBS) != "N" .or. M_PCAIBSCBS < 0 .or. ;
+   M_PCAIBSCBS != Int(M_PCAIBSCBS) .or. M_PCAIBSCBS > 2147483647
+  msgbox1("Codigo de regra IBS/CBS invalido.")
+  return .f.
+endif
+IBSMostProd(M_PCAIBSCBS)
+// Zero significa sem vinculo. Regra antiga nao e alterada sem solicitacao.
+if M_PCAIBSCBS == 0 .or. M_PCAIBSCBS == M_IBSORIG
+  return .t.
+endif
+aReg := IBSConsultaProd(M_PCAIBSCBS)
+if !aReg[1]
+  msgbox1("Regra IBS/CBS nao encontrada ou consulta indisponivel.")
+  return .f.
+endif
+if aReg[7] != "S" .or. Empty(aReg[5]) .or. aReg[5] > Date() .or. ;
+   (!Empty(aReg[6]) .and. aReg[6] < Date())
+  msgbox1("Regra IBS/CBS inativa ou fora da vigencia atual.")
+  return .f.
+endif
+if Len(aReg[3]) != 3 .or. Len(aReg[4]) != 6
+  msgbox1("Regra IBS/CBS com CST ou classificacao incompleta.")
+  return .f.
+endif
+return .t.
+
+// Selecao no padrao de VERORIG: GET + VALID + ACHOICE.
+// Nao depende do leitor F2 nem do MEMOEDIT.
+function IBSVerReg(F_HELP)
+local aBlocks := {}, aLinhas := {}, aCodigos := {}
+local aPintura, scr, clr, nArea := Select(), cSql, oErro
+local nPos := 1, nEscolha := 0, n, lConsulta := .t., lEncontrou := .f.
+local cDesc, cCst, cClass, cLinha, nCod
+
+// Mesmo comportamento de VERORIG ao voltar com seta para cima.
+if lastkey(,.t.) == 5
+  return .t.
+endif
+if Select("IBSRG01") > 0
+  msgbox1("Consulta de regras IBS/CBS ja esta em uso.")
+  F_HELP := M_IBSPREV
+  return .f.
+endif
+AAdd(aCodigos,0)
+AAdd(aLinhas,PadR("0 - SEM REGRA IBS/CBS",64))
+cSql := "SELECT FIRST 200 CODIGO, DESCRICAO, CST_IBSCBS, CCLASSTRIB " + ;
+        "FROM IBSCBS_REGRA WHERE ATIVO='S' AND DT_INICIO <= CURRENT_DATE " + ;
+        "AND (DT_FIM IS NULL OR DT_FIM >= CURRENT_DATE) ORDER BY CODIGO"
+TRY
+  dbUseArea(.t.,"SQLMIX",cSql,"IBSRG01")
+  do while !IBSRG01->(Eof())
+    nCod := IBSRG01->CODIGO
+    if ValType(nCod) == "N" .and. nCod > 0
+      cDesc := ""
+      cCst := ""
+      cClass := ""
+      if ValType(IBSRG01->DESCRICAO) == "C"
+        cDesc := AllTrim(IBSRG01->DESCRICAO)
+      endif
+      if ValType(IBSRG01->CST_IBSCBS) == "C"
+        cCst := AllTrim(IBSRG01->CST_IBSCBS)
+      endif
+      if ValType(IBSRG01->CCLASSTRIB) == "C"
+        cClass := AllTrim(IBSRG01->CCLASSTRIB)
+      endif
+      cLinha := PadL(AllTrim(Str(nCod,10,0)),10) + " " + ;
+                PadR(cCst,3) + " " + PadR(cClass,6) + " " + Left(cDesc,42)
+      AAdd(aCodigos,nCod)
+      AAdd(aLinhas,PadR(cLinha,64))
+    endif
+    IBSRG01->(dbSkip())
+  enddo
+CATCH oErro
+  lConsulta := .f.
+END
+if Select("IBSRG01") > 0
+  IBSRG01->(dbCloseArea())
+endif
+if nArea > 0
+  dbSelectArea(nArea)
+endif
+if !lConsulta
+  F_HELP := M_IBSPREV
+  msgbox1("Nao foi possivel consultar as regras IBS/CBS.")
+  return .f.
+endif
+
+// Preserva vinculo antigo mesmo se inativo, expirado ou fora das 200 primeiras.
+for n := 1 to Len(aCodigos)
+  if aCodigos[n] == F_HELP
+    nPos := n
+    lEncontrou := .t.
+    exit
+  endif
+next
+if !lEncontrou .and. F_HELP > 0
+  AAdd(aCodigos,F_HELP)
+  AAdd(aLinhas,PadR(AllTrim(Str(F_HELP,10,0)) + ;
+       " - NAO LISTADA / VERIFICAR REGRA",64))
+  nPos := Len(aCodigos)
+endif
+
+// Mesmo padrao de pintura/restauracao da rotina VERORIG do EAGRO12.
+scr := SaveScreen(4,7,19,73)
+clr := SetColor("N/W*,GR+/B*,,,GR+/B")
+Wvt_DrawBoxRaised(5,8,8,72)
+aPintura := WvtSetBlocks(aBlocks)
+@ 04,08 SAY "REGRA IBS/CBS - SETAS ESCOLHEM, ENTER CONFIRMA, ESC VOLTA"
+TRY
+  nEscolha := AChoice(5,8,8,72,aLinhas,,,nPos)
+CATCH oErro
+  nEscolha := 0
+END
+SetColor(clr)
+RestScreen(4,7,19,73,scr)
+WvtSetBlocks(aPintura)
+
+if nEscolha < 1 .or. nEscolha > Len(aCodigos)
+  F_HELP := M_IBSPREV
+  IBSMostProd(F_HELP)
+  return .t.
+endif
+F_HELP := aCodigos[nEscolha]
+if !IBSValProd()
+  F_HELP := M_IBSPREV
+  IBSMostProd(F_HELP)
+  return .f.
+endif
+M_IBSPREV := F_HELP
+return .t.
