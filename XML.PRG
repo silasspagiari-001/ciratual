@@ -3,8 +3,14 @@ function NOVO_XML
 *****************
 
 local cRet := ""
+local aRetNFe, cChaveEsp, cXMLConf
 local nBuffSize := 16                   // Read/write buffer size
 local l7143Supp := .F.                  // Is function 7143h supported?
+
+if !("TESTE" $ M_LOGNOM)
+  msgbox1("Retorno cStat experimental: somente homologacao.")
+  return .f.
+endif
 
 aMOTIVOS = { }
 
@@ -788,12 +794,12 @@ M_ID  = "C:\CIRUR\ENVIADO\" + alltrim(M_NFSMES) + "\nfe\" + alltrim(M_NFSID)
 
 M_MEMO= memoread(M_ID)
 
-if "<cStat>100" $ M_MEMO
+if "<cStat>100</cStat>" $ M_MEMO
   alert("Nota fiscal ja emitida;e ja gravada no site;da receita")
   fecha_arq()
   return .f.
 else
-  if "<cStat>101" $ M_MEMO
+  if "<cStat>101</cStat>" $ M_MEMO
     alert("Nota fiscal ja emitida;e consta como;cancelada no site;da receita")
     fecha_arq()
     return .f.
@@ -810,80 +816,39 @@ cRetorno = M_MEMO
 select EMITINDO
 replace PCADES with "ENVIADO"
 
-pos = rat("CSTAT=100",upper(M_MEMO))
-lAprovou = .t.
+// Retorno em secoes: a autorizacao precisa ser da NF-e enviada,
+// nao apenas um CStat encontrado na resposta do lote.
+aRetNFe := CirRetNFe(cRetorno)
+cChaveEsp := left(alltrim(M_NFSID),44)
+M_NOAR := aRetNFe[1]
+lAprovou := .f.
+cXMLConf := ""
 
-if pos = 0 // nao foi aprovado
-  lAprovou = .f.
-  lTentativa = 0
+// Esta versao experimental aceita somente cStat 100 da propria NF-e,
+// ambiente de homologacao, chave e protocolo coerentes com o XML salvo.
+// Outros retornos, inclusive 150, exigem conferencia manual.
+if aRetNFe[6] == 1 .and. aRetNFe[7] == 1 .and. ;
+   aRetNFe[8] == 1 .and. aRetNFe[9] == 1 .and. ;
+   aRetNFe[10] == 1 .and. aRetNFe[1] == "100" .and. ;
+   aRetNFe[4] == "2" .and. CirSoDigitos(cChaveEsp,44) .and. ;
+   aRetNFe[2] == cChaveEsp .and. CirSoDigitos(aRetNFe[3],15)
+  cXMLConf := memoread(M_ID)
+  lAprovou := CirConfProt(cXMLConf,cChaveEsp,aRetNFe[3])
+endif
 
-  do while .t.
-
-    pos = rat("CSTAT=",upper(M_MEMO))  // pegamos o erro
-    M_NOAR = substr(M_MEMO,POS+6,3)
-
-    if val(M_NOAR) = 999 .or. val(M_NOAR) = 0 // erro nao catalogado, vamos fazer consulta
-      M_MEMO := NFe_ENV(M_LOGXML,,,"0") // Envia xml para receita NAO MANDA IMPRIMIR
-      pos = rat("CSTAT=",upper(M_MEMO))  // pegamos o erro
-      M_NOAR = substr(M_MEMO,POS+6,3)
-    endif
-
-    if "CSTAT=100" $ upper(M_MEMO)
-      M_NOAR = "100"
-      lAprovou = .t.
-    endif
-
-    if M_NOAR $ "#204#"   // JA CONSTA
-      M_MEMO := NFe_CON(M_ID)
-      setcolor("N/W*")
-      keyboard chr(30) + chr(27)
-      M_NOAR = "100"
-      lAprovou = .t.
-    endif
-
-    if M_NOAR $ "#217#" // nao consta enviamos de novo
-      exc_arq(ACBrNFe_UNI)
-      inkey(10)
-      M_MEMO := NFe_ENV(M_LOGXML,,,"0") // Envia xml para receita NAO MANDA IMPRIMIR
-      loop
-    endif
-
-    if M_NOAR $ "#656#" // CONSUMO INDEVIDO
-      if lTentativa = 3
-        lAprovou = .f.
-        msgbox1({"Codigo de erro nao encontrado","Informe este codigo ao Desenvolvedor","Codigo = " + M_NOAR})
-        RestScreen(0,0,24,80,nTela2)
-        return .f.
-      endif
-      exc_arq(ACBrNFe_UNI)
-      inkey(10)
-      M_MEMO := NFe_CON(M_LOGXML)        // entao vamos consultar pra saber se esta autorizada
-      lTentativa ++
-      loop
-    endif
-
-    if !M_NOAR == "100"
-      if val(M_NOAR) > 0
-        msg = ascan(aMOTIVOS, {|_1| _1[1] == M_NOAR})
-        msgbox1(aMOTIVOS[msg][2])
-        if M_NOAR $ "#205#301#302#110#" // NOTA FISCAL DENEGADA
-          RestScreen(0,0,24,80,nTela2)
-          X_DENEGA = .t.
-          lAprovou = .f.
-          return .t.
-        endif
-        RestScreen(0,0,24,80,nTela2)
-        return .f.
-      else
-        lAprovou = .f.
-        msgbox1({"Codigo de erro nao encontrado","Informe este codigo ao Desenvolvedor","Codigo = " + M_NOAR})
-        RestScreen(0,0,24,80,nTela2)
-        return .f.
-      endif
-    endif
-
-    exit
-  enddo
+if !lAprovou
+  // Nenhum reenvio automatico. Nao muda numeracao nem marca denegacao.
+  // O texto integral ajuda a identificar xMotivo e numero do item.
+  msgbox1({"RETORNO SEM AUTORIZACAO CONFIRMADA", ;
+           "Codigo identificado: " + M_NOAR, ;
+           "Consulte a chave e confira o retorno.", ;
+           "Nao reenvie sem reconciliar a situacao."})
+  setcolor("G+/G,G+/G")
+  memoedit(cRetorno,07,11,17,69,.f.,,60)
+  setcolor("")
+  restscreen(0,0,24,80,nTela2)
+  lEmitindonota = .f.
+  return .f.
 endif
 
 if lAprovou
@@ -913,38 +878,6 @@ if lAprovou
       nfe_ema(lower(alltrim(ANFSAA->EMAIL4)),M_ID,"1")
     endif
   endif
-else
-  if M_NOAR = "204" // DUPLICIDADE MUDAR PARAMETRO
-    select AEMP00                    && seleciona empresa e grava ultima nota fiscal
-    do while .t.
-      if rlock()
-        replace EMPNFS with EMPNFS+1
-        unlock
-        exit
-      else
-        msw("(AEMP00) REGISTRO SENDO GRAVADO POR OUTRO USUARIO... AGUARDE")
-        if lastkey()=17
-          exit
-        endif
-      endif
-    enddo
-    lRecage = recno()
-  endif
-
-  setcolor("G+/G,G+/G")
-  memoedit(cRetorno,07,11,17,69,.f.,,60)
-
-  setcolor("")
-  restscreen(0,0,24,80,nTela2)
-
-  if M_NOAR = "205" .or. M_NOAR = "302"  // NOTA FISCAL DENEGADA
-    X_DENEGA = .t.
-    return .t.
-  endif
-
-  fecha_arq()
-  lEmitindonota = .f.
-  return .f.
 endif
 
 restscreen(0,0,24,80,nTela2)
@@ -2154,3 +2087,87 @@ do case
 endcase
 
 return ""
+// Rotinas experimentais do retorno ACBr. Nao substituem a reconciliacao.
+static function CirRetNFe(cTexto)
+local a := {"", "", "", "", "", 0, 0, 0, 0, 0}
+local cResto := strtran(cTexto,chr(13),""), cLinha, cSec := ""
+local cNome, cValor, cEnvStat := "", nPos, nIgual
+
+do while !empty(cResto)
+  nPos := at(chr(10),cResto)
+  if nPos == 0
+    cLinha := alltrim(cResto)
+    cResto := ""
+  else
+    cLinha := alltrim(left(cResto,nPos-1))
+    cResto := substr(cResto,nPos+1)
+  endif
+  if left(cLinha,1) == "[" .and. right(cLinha,1) == "]" .and. ;
+     at("=",cLinha) == 0
+    cSec := upper(substr(cLinha,2,len(cLinha)-2))
+    if left(cSec,3) == "NFE" .and. CirSoDigitos(substr(cSec,4),0)
+      a[6] ++
+      cSec := "NOTA"
+    endif
+  else
+    nIgual := at("=",cLinha)
+    if nIgual > 1
+      cNome := upper(alltrim(left(cLinha,nIgual-1)))
+      cValor := alltrim(substr(cLinha,nIgual+1))
+      if cSec == "NOTA"
+        do case
+        case cNome == "CSTAT"
+          a[7] ++
+          a[1] := cValor
+        case cNome == "CHDFE" .or. cNome == "CHNFE"
+          a[8] ++
+          a[2] := cValor
+        case cNome == "NPROT"
+          a[9] ++
+          a[3] := cValor
+        case cNome == "TPAMB"
+          a[10] ++
+          a[4] := cValor
+        case cNome == "XMOTIVO"
+          a[5] := cValor
+        endcase
+      elseif cSec == "ENVIO" .and. cNome == "CSTAT"
+        cEnvStat := cValor
+      endif
+    endif
+  endif
+enddo
+if empty(a[1])
+  a[1] := cEnvStat
+endif
+return a
+
+static function CirSoDigitos(cTexto,nTamanho)
+local n, cChar
+if empty(cTexto) .or. (nTamanho > 0 .and. len(cTexto) != nTamanho)
+  return .f.
+endif
+for n := 1 to len(cTexto)
+  cChar := substr(cTexto,n,1)
+  if !(cChar $ "0123456789")
+    return .f.
+  endif
+next
+return .t.
+
+static function CirConfProt(cXML,cChave,cProt)
+local cU := upper(cXML), nIni, nFim, cBloco
+nIni := at("<PROTNFE",cU)
+if nIni == 0
+  return .f.
+endif
+cBloco := substr(cU,nIni)
+nFim := at("</PROTNFE>",cBloco)
+if nFim == 0
+  return .f.
+endif
+cBloco := left(cBloco,nFim+len("</PROTNFE>")-1)
+return ("<CHNFE>"+cChave+"</CHNFE>" $ cBloco) .and. ;
+       ("<NPROT>"+cProt+"</NPROT>" $ cBloco) .and. ;
+       ("<TPAMB>2</TPAMB>" $ cBloco) .and. ;
+       ("<CSTAT>100</CSTAT>" $ cBloco)

@@ -1,12 +1,12 @@
-/* MANUTENCAO PARCIAL DE REGRAS IBS/CBS - INCLUSAO APENAS HOMOLOGACAO.
-   Consulta e inclusao com codigo manual; NAO altera nem exclui regras.
-   Vinculos existentes e aliquotas nao sao modificados. Nao usar em producao. */
+/* MANUTENCAO EXPERIMENTAL DE REGRAS IBS/CBS - HOMOLOGACAO.
+   Alteracao restrita a regra inativa sem vinculo nem historico conhecido.
+   Nao exclui regra. Nao atualiza produtos ou aliquotas. Nao usar em producao. */
 #include "inkey.ch"
 
 FUNCTION IBSRegMenu(nModo)
 LOCAL cTela, cGraf, cCor, nCursor, nRow, nCol, aPaint, aObjects
-// Consulta e somente leitura. Inclusao continua restrita ao modo de teste;
-// o indicador TESTE, sozinho, nao comprova que o banco e de homologacao.
+// Permissoes delegadas ao sistema de menus, conforme fonte do usuario.
+// Conferir manualmente se o banco conectado e de homologacao.
 
 nRow := Row()
 nCol := Col()
@@ -16,11 +16,14 @@ cTela := SaveScreen(0,0,MaxRow(),MaxCol())
 cGraf := Wvt_SaveScreen(0,0,MaxRow(),MaxCol())
 aPaint := WvtSetBlocks({})
 aObjects := WvtSetObjects({})
-IF nModo == 1
+DO CASE
+CASE nModo == 1
    IBSRegLista()
-ELSE
+CASE nModo == 2
    IBSRegIncluir()
-ENDIF
+CASE nModo == 3
+   IBSRegAlterar()
+ENDCASE
 WvtSetBlocks(aPaint)
 WvtSetObjects(aObjects)
 SetColor(cCor)
@@ -359,3 +362,242 @@ IF nArea > 0
    dbSelectArea(nArea)
 ENDIF
 RETURN lConfere
+
+// ALTERACAO EXPERIMENTAL: somente inativas, sem produtos e sem historico.
+// Uso em banco de backup, em janela sem outros usuarios gravando.
+STATIC FUNCTION IBSRegAlterar()
+LOCAL nCodigo := 0, nArea := Select(), cConsulta, oErro
+LOCAL cTela, cCor, aPaint, lCarregou := .f., lSalvar := .f.
+LOCAL cDesc := Space(120), cCst := Space(3), cClass := Space(6)
+LOCAL nRedI := 0, nRedC := 0, dIni := CToD(""), dFim := CToD("")
+LOCAL cAtivo := "N", nProd := 0, nRetr := 0, nNota := 0
+LOCAL nNulI := 0, nNulC := 0, aAntigo := {}, aNovo := {}, cErro := ""
+
+cTela := SaveScreen(5,10,10,70)
+cCor := SetColor("N/W*,GR+/B*,,,GR+/B")
+aPaint := WvtSetBlocks({})
+@ 06,11 CLEAR TO 09,69
+@ 06,12 SAY "ALTERAR REGRA INATIVA SEM USO - SOMENTE HOMOLOGACAO"
+@ 08,12 SAY "Codigo (Esc cancela):"
+SetColor("N/W")
+@ 08,35 GET nCodigo PICTURE "9999999999"
+READ
+lSalvar := LastKey() != 27
+SetColor(cCor)
+RestScreen(5,10,10,70,cTela)
+WvtSetBlocks(aPaint)
+IF !lSalvar .or. nCodigo <= 0 .or. nCodigo > 2147483647
+   RETURN ""
+ENDIF
+IF Select("IBSALT01") > 0
+   msgbox1("Alias de consulta ja esta em uso.")
+   RETURN ""
+ENDIF
+cConsulta := "SELECT R.CODIGO,R.DESCRICAO AS DESCR,R.CST_IBSCBS,R.CCLASSTRIB," + ;
+  "R.RED_IBS,R.RED_CBS,R.DT_INICIO,R.DT_FIM,R.ATIVO," + ;
+  "CASE WHEN R.RED_IBS IS NULL THEN 1 ELSE 0 END AS NULRI," + ;
+  "CASE WHEN R.RED_CBS IS NULL THEN 1 ELSE 0 END AS NULRC," + ;
+  "(SELECT COUNT(*) FROM APCA00 P WHERE P.PCAIBSCBS=R.CODIGO) AS QTPROD," + ;
+  "(SELECT COUNT(*) FROM IBSREC01 I WHERE I.CODREGIBS=R.CODIGO) AS QTRETR," + ;
+  "(SELECT COUNT(*) FROM ANFS01 N WHERE N.CODREGIBS=R.CODIGO) AS QTNOTA " + ;
+  "FROM IBSCBS_REGRA R WHERE R.CODIGO=" + AllTrim(Str(nCodigo,10,0))
+TRY
+   dbUseArea(.t.,"SQLMIX",cConsulta,"IBSALT01")
+   IF !IBSALT01->(Eof())
+      cDesc := PadR(AllTrim(IBSALT01->DESCR),120)
+      cCst := IBSALT01->CST_IBSCBS
+      cClass := IBSALT01->CCLASSTRIB
+      nNulI := IBSALT01->NULRI
+      nNulC := IBSALT01->NULRC
+      IF nNulI == 0 .and. nNulC == 0
+         nRedI := IBSALT01->RED_IBS
+         nRedC := IBSALT01->RED_CBS
+      ENDIF
+      dIni := IBSALT01->DT_INICIO
+      IF ValType(IBSALT01->DT_FIM) == "D"
+         dFim := IBSALT01->DT_FIM
+      ENDIF
+      cAtivo := AllTrim(IBSALT01->ATIVO)
+      nProd := IBSALT01->QTPROD
+      nRetr := IBSALT01->QTRETR
+      nNota := IBSALT01->QTNOTA
+      lCarregou := .t.
+   ENDIF
+CATCH oErro
+   lCarregou := .f.
+END
+IF Select("IBSALT01") > 0
+   IBSALT01->(dbCloseArea())
+ENDIF
+IF nArea > 0
+   dbSelectArea(nArea)
+ENDIF
+IF !lCarregou
+   msgbox1("Regra nao encontrada ou erro na consulta. Nada foi alterado.")
+   RETURN ""
+ENDIF
+IF cAtivo != "N" .or. nProd > 0 .or. nRetr > 0 .or. nNota > 0
+   msgbox1({"Alteracao bloqueada: regra ativa ou ja utilizada.", ;
+            "Produtos: " + AllTrim(Str(nProd,8,0)) + ;
+            "  Retratos: " + AllTrim(Str(nRetr,8,0)) + ;
+            "  Itens: " + AllTrim(Str(nNota,8,0)), ;
+            "Esta etapa nao altera regras vinculadas ou historicas."})
+   RETURN ""
+ENDIF
+IF nNulI != 0 .or. nNulC != 0 .or. ValType(nRedI) != "N" .or. ValType(nRedC) != "N"
+   msgbox1("Reducao nao informada: alteracao automatica bloqueada.")
+   RETURN ""
+ENDIF
+// Copia para detectar mudancas concorrentes. Fonte e observacao nao sao editadas.
+aAntigo := {nCodigo,AllTrim(cDesc),cCst,cClass,nRedI,nRedC,dIni,dFim,cAtivo}
+cTela := SaveScreen(2,4,21,75)
+cCor := SetColor("N/W*,GR+/B*,,,GR+/B")
+aPaint := WvtSetBlocks({})
+@ 03,05 CLEAR TO 20,74
+@ 03,07 SAY "ALTERAR REGRA SEM USO - HOMOLOGACAO"
+@ 04,07 SAY "Fonte legal e observacao permanecem inalteradas."
+@ 06,07 SAY "Codigo........:"
+@ 06,24 SAY nCodigo PICTURE "9999999999"
+@ 07,07 SAY "Descricao.....:"
+@ 08,07 SAY "CST...........:"
+@ 09,07 SAY "Classificacao.:"
+@ 10,07 SAY "Reducao IBS %.:"
+@ 11,07 SAY "Reducao CBS %.:"
+@ 12,07 SAY "Data inicio...:"
+@ 13,07 SAY "Data fim......:"
+@ 14,07 SAY "Ativo S/N.....:"
+@ 18,07 SAY "Esc cancela. Valores fiscais exigem revisao responsavel."
+SetColor("N/W")
+@ 07,24 GET cDesc PICTURE "@!@S48"
+@ 08,24 GET cCst PICTURE "@!"
+@ 09,24 GET cClass PICTURE "@!"
+@ 10,24 GET nRedI PICTURE "999.9999"
+@ 11,24 GET nRedC PICTURE "999.9999"
+@ 12,24 GET dIni
+@ 13,24 GET dFim
+@ 14,24 GET cAtivo PICTURE "@!"
+READ
+lSalvar := LastKey() != 27
+SetColor(cCor)
+RestScreen(2,4,21,75,cTela)
+WvtSetBlocks(aPaint)
+IF !lSalvar
+   RETURN ""
+ENDIF
+IF Empty(AllTrim(cDesc)) .or. Upper(AllTrim(cDesc)) == "NULL" .or. ;
+   !IBSRegDigitos(cCst,3) .or. !IBSRegDigitos(cClass,6)
+   msgbox1("Confira descricao, CST de 3 e classificacao de 6 digitos.")
+   RETURN ""
+ENDIF
+IF nRedI < 0 .or. nRedI > 100 .or. nRedC < 0 .or. nRedC > 100
+   msgbox1("Reducao deve estar entre 0 e 100.")
+   RETURN ""
+ENDIF
+IF Empty(dIni) .or. (!Empty(dFim) .and. dFim < dIni) .or. ;
+   !(cAtivo == "S" .or. cAtivo == "N")
+   msgbox1("Confira datas e situacao ativa S ou N.")
+   RETURN ""
+ENDIF
+aNovo := {nCodigo,AllTrim(cDesc),cCst,cClass,nRedI,nRedC,dIni,dFim,cAtivo}
+IF aNovo[2] == aAntigo[2] .and. aNovo[3] == aAntigo[3] .and. ;
+   aNovo[4] == aAntigo[4] .and. aNovo[5] == aAntigo[5] .and. ;
+   aNovo[6] == aAntigo[6] .and. aNovo[7] == aAntigo[7] .and. ;
+   aNovo[8] == aAntigo[8] .and. aNovo[9] == aAntigo[9]
+   msgbox1("Nenhum dado foi alterado.")
+   RETURN ""
+ENDIF
+IF cAtivo == "S"
+   msgbox1("Atencao: apos ativar, esta tela nao permitira nova alteracao.")
+ENDIF
+IF !IBSAltConfirma()
+   RETURN ""
+ENDIF
+cErro := IBSAltGravar(aNovo,aAntigo)
+IF Empty(cErro)
+   msgbox1({"Campos principais conferidos apos alteracao.", ;
+            "Reconecte ao banco e confirme novamente.", ;
+            "Revisao fiscal continua necessaria."})
+ELSE
+   msgbox1({"Alteracao NAO confirmada.",Left(cErro,60), ;
+            "Consulte a regra antes de tentar novamente."})
+ENDIF
+RETURN ""
+
+STATIC FUNCTION IBSAltConfirma()
+LOCAL aOp := {"NAO - CANCELAR","SIM - ALTERAR REGRA EM HOMOLOGACAO"}
+LOCAL scr, clr, aPaint, nOpc
+scr := SaveScreen(7,15,13,65)
+clr := SetColor("N/W*,GR+/B*,,,GR+/B")
+Wvt_DrawBoxRaised(9,17,10,62)
+aPaint := WvtSetBlocks({})
+@ 08,17 SAY "Confirmar alteracao da regra sem uso?"
+nOpc := AChoice(9,17,10,62,aOp)
+SetColor(clr)
+RestScreen(7,15,13,65,scr)
+WvtSetBlocks(aPaint)
+RETURN nOpc == 2
+
+// Aspas somente para condicoes SQL fixas montadas a partir de valores ja lidos.
+STATIC FUNCTION IBSAltAspas(cTexto)
+RETURN "'" + StrTran(cTexto,"'","''") + "'"
+
+STATIC FUNCTION IBSAltGravar(aNovo,aAntigo)
+LOCAL cWhere, cFim, cDataFim, lExecutou := .f., oErro, cErro := ""
+IF Upper(AllTrim(aNovo[2])) == "NULL"
+   RETURN "Nao use NULL isolado como descricao."
+ENDIF
+IF Empty(aNovo[8])
+   cFim := "NULL"
+ELSE
+   cFim := formatdta(aNovo[8])
+ENDIF
+IF Empty(aAntigo[8])
+   cDataFim := " AND DT_FIM IS NULL"
+ELSE
+   cDataFim := " AND DT_FIM=" + IBSAltAspas(formatdta(aAntigo[8]))
+ENDIF
+// O WHERE revalida a regra original, situacao e uso na mesma instrucao.
+// Esta condicao nao substitui controle concorrente/serializacao no banco.
+cWhere := "CODIGO=" + AllTrim(Str(aAntigo[1],10,0)) + ;
+  " AND ATIVO='N' AND TRIM(DESCRICAO)=" + IBSAltAspas(aAntigo[2]) + ;
+  " AND CST_IBSCBS=" + IBSAltAspas(aAntigo[3]) + ;
+  " AND CCLASSTRIB=" + IBSAltAspas(aAntigo[4]) + ;
+  " AND RED_IBS=" + IBSAltAspas(str1(aAntigo[5],4)) + ;
+  " AND RED_CBS=" + IBSAltAspas(str1(aAntigo[6],4)) + ;
+  " AND DT_INICIO=" + IBSAltAspas(formatdta(aAntigo[7])) + cDataFim + ;
+  " AND NOT EXISTS (SELECT 1 FROM APCA00 P WHERE P.PCAIBSCBS=IBSCBS_REGRA.CODIGO)" + ;
+  " AND NOT EXISTS (SELECT 1 FROM IBSREC01 I WHERE I.CODREGIBS=IBSCBS_REGRA.CODIGO)" + ;
+  " AND NOT EXISTS (SELECT 1 FROM ANFS01 N WHERE N.CODREGIBS=IBSCBS_REGRA.CODIGO)"
+TRY
+   sqlORDEM := {}
+   sqlRETOR := ""
+   sqlCAMPO := {}
+   sqlCHAVE := {}
+   sqlARQUI := {"IBSCBS_REGRA","UPDATE"}
+   AAdd(sqlCHAVE,{"CONDICAO",cWhere})
+   AAdd(sqlCAMPO,{"DESCRICAO",StrTran(aNovo[2],"'","''"),.t.})
+   AAdd(sqlCAMPO,{"CST_IBSCBS",aNovo[3],.t.})
+   AAdd(sqlCAMPO,{"CCLASSTRIB",aNovo[4],.t.})
+   AAdd(sqlCAMPO,{"RED_IBS",str1(aNovo[5],4),.t.})
+   AAdd(sqlCAMPO,{"RED_CBS",str1(aNovo[6],4),.t.})
+   AAdd(sqlCAMPO,{"DT_INICIO",formatdta(aNovo[7]),.t.})
+   AAdd(sqlCAMPO,{"DT_FIM",cFim,.t.})
+   AAdd(sqlCAMPO,{"ATIVO",aNovo[9],.t.})
+   lExecutou := executasql()
+   IF ValType(lExecutou) != "L"
+      cErro := "Retorno invalido de executasql."
+   ELSEIF !lExecutou
+      cErro := "executasql informou erro. Verifique mensagem SQL."
+   ENDIF
+CATCH oErro
+   cErro := "Excecao ao alterar. Resultado incerto."
+END
+IF !Empty(cErro)
+   RETURN cErro
+ENDIF
+// executasql nao informa linhas afetadas nem verifica FBCommit.
+// A consulta indica apenas o estado observado, nao prova durabilidade.
+IF !IBSRegConfere(aNovo)
+   RETURN "Regra mudou, passou a ter uso ou gravacao nao confirmada."
+ENDIF
+RETURN ""

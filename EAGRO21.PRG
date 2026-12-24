@@ -1569,6 +1569,7 @@ LOCAL cInf:=""   // Variavel de Resposta das Informacoes Geradas.
 // Estado valido somente para esta chamada de EMISSAO.
 LOCAL lIBSAtivo := .F., aIBSMapa := {}, nIBSPos := 0
 LOCAL nIBSArea := 0, nIBSRec := 0, aIBSCalc := {}
+LOCAL aIBSRec := {}
 
 private M_CGCNFS,;
         M_LP    ,;
@@ -2146,11 +2147,35 @@ endif
         replace NFSVCBS   with aTesteItensIBS[7]
         dbSelectArea(nIBSArea)
         lIBSAtivo := .T.
-        M_NOAR = ""  // se retornar 100 grava normal
+
+        // Homologacao: gravar retrato antes de transmitir.
+        // Commits sao separados; falha pode deixar retrato parcial.
+        aIBSRec := IBSSalvaRetrato(M_NFSEMP, M_NFSNUM, M_NFSSER, ;
+                         M_NFSDTE, aIBSMapa, M_NFSMAT, aTesteItensIBS)
+        IF ValType(aIBSRec) != "A"
+           msgbox1("IBS/CBS: retorno invalido do retrato. Nao enviar.")
+           RETURN ""
+        ENDIF
+        IF Len(aIBSRec) < 2
+           msgbox1("IBS/CBS: retorno incompleto do retrato. Nao enviar.")
+           RETURN ""
+        ENDIF
+        IF ValType(aIBSRec[1]) != "L"
+           msgbox1("IBS/CBS: situacao do retrato invalida. Nao enviar.")
+           RETURN ""
+        ENDIF
+        IF !aIBSRec[1]
+           msgbox1({"Falha ao gravar retrato IBS/CBS.", ;
+                    "Nao foi enviado; verifique retrato parcial."})
+           IF ValType(aIBSRec[2]) == "C"
+              msgbox1("IBS/CBS: " + aIBSRec[2])
+           ENDIF
+           RETURN ""
+        ENDIF
+        M_NOAR = ""
         if !novo_xml()
-          if !lTemerro  // se tiver erro gravamos na empres 66 para pegar depois
-            return ""
-          endif
+          // Nao continuar vendas/financeiro se retorno nao foi confirmado.
+          return ""
         endif
 
       // ATUALIZAR EMPRESA

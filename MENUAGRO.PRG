@@ -3791,6 +3791,7 @@ AddDownItem( mOut, "&CFOP Fiscal",,mFisCfop ,,,,,457)
   mFisIBS := NewDownMenu()
   AddDownItem( mFisIBS, "&Consulta regras" ,, { || IBSRegMenu(1) },,,,,471)
   AddDownItem( mFisIBS, "&Incluir regra"   ,, { || IBSRegMenu(2) },,,,,472)
+  AddDownItem( mFisIBS, "&Alterar regra"   ,, { || IBSRegMenu(3) },,,,,473)
   AddDownItem( mFisCfop, "&IBS/CBS regras",,mFisIBS,,,,,470)
 AddDownItem( mOut, "&Fiscal",,mFisCfop ,,,,,463)
 
